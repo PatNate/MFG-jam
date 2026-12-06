@@ -1,5 +1,6 @@
 extends Node2D
 
+@onready var d = $Dupes
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -10,8 +11,4 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
-	#if Input.is_action_just_pressed("Lclick"):
-	if Input.is_action_pressed("Lclick"):
-		var copy := $Sprite0001.duplicate()
-		$Dupes.add_child(copy)
-		$Sprite0001.position = get_local_mouse_position()
+	pass

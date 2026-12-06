@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bqp3vkeoks5jt"]
+
+[ext_resource type="Script" uid="uid://drxlgf7fsl5ou" path="res://scripts/main.gd" id="1_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://cdsh12ih1eqbp" path="res://scenes/ui.tscn" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://c7j7676vshuvj" path="res://assets/layout.png" id="2_0wfyh"]
+[ext_resource type="Texture2D" uid="uid://dkslk7r172qt1" path="res://assets/Sprite-0001.png" id="3_sugp2"]
+
+[node name="Main" type="Node2D" unique_id=1402701451]
+script = ExtResource("1_jyhfs")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2078964554]
+
+[node name="UI" parent="." unique_id=186203482 instance=ExtResource("1_o5qli")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" parent="UI" index="0" unique_id=39075954]
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="Layout" type="Sprite2D" parent="." unique_id=994456039]
+scale = Vector2(5, 5)
+texture = ExtResource("2_0wfyh")
+
+[node name="Sprite0001" type="Sprite2D" parent="." unique_id=572581909]
+position = Vector2(-153, -200)
+scale = Vector2(4, 4)
+texture = ExtResource("3_sugp2")
+
+[node name="Dupes" type="Node" parent="." unique_id=1852611425]
+
+[editable path="UI"]
