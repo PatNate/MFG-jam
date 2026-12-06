@@ -4,9 +4,9 @@
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=601197773]
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=306089313]
-offset_left = -624.0
-offset_top = -366.0
-offset_right = 618.0
-offset_bottom = 363.0
-color = Color(0.26666668, 0.5019608, 0.41960785, 1)
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2091467508]
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.2784314, 0.34509805, 0.3764706, 1)
