@@ -3,12 +3,37 @@
 [ext_resource type="Script" uid="uid://drxlgf7fsl5ou" path="res://scripts/main.gd" id="1_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://cdsh12ih1eqbp" path="res://scenes/ui.tscn" id="1_o5qli"]
 [ext_resource type="Texture2D" uid="uid://c7j7676vshuvj" path="res://assets/layout.png" id="2_0wfyh"]
-[ext_resource type="Texture2D" uid="uid://dkslk7r172qt1" path="res://assets/Sprite-0001.png" id="3_sugp2"]
+[ext_resource type="PackedScene" uid="uid://bvl0leycw6m0x" path="res://scenes/gramps.tscn" id="4_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://bhlqowb4wk7l4" path="res://assets/tiles.png" id="5_tbgi4"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tefeu"]
+texture = ExtResource("5_tbgi4")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:0/0 = 0
+5:1/0 = 0
+5:2/0 = 0
+4:2/0 = 0
+3:2/0 = 0
+2:2/0 = 0
+1:2/0 = 0
+0:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_nl88d"]
+tile_size = Vector2i(32, 32)
+sources/1 = SubResource("TileSetAtlasSource_tefeu")
 
 [node name="Main" type="Node2D" unique_id=1402701451]
 script = ExtResource("1_jyhfs")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=2078964554]
 
 [node name="UI" parent="." unique_id=186203482 instance=ExtResource("1_o5qli")]
 anchors_preset = 0
@@ -24,15 +49,17 @@ offset_top = -360.0
 offset_right = 640.0
 offset_bottom = 360.0
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2078964554]
+
 [node name="Layout" type="Sprite2D" parent="." unique_id=994456039]
 scale = Vector2(5, 5)
 texture = ExtResource("2_0wfyh")
 
-[node name="Sprite0001" type="Sprite2D" parent="." unique_id=572581909]
-position = Vector2(-153, -200)
-scale = Vector2(4, 4)
-texture = ExtResource("3_sugp2")
+[node name="Gramps" parent="." unique_id=1271515021 instance=ExtResource("4_jyhfs")]
+position = Vector2(-480, -160)
 
-[node name="Dupes" type="Node" parent="." unique_id=1852611425]
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=778898567]
+scale = Vector2(2, 2)
+tile_set = SubResource("TileSet_nl88d")
 
 [editable path="UI"]
