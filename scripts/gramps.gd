@@ -15,6 +15,10 @@ const JUMP_VELOCITY = -400.0
 
 func _ready() -> void:
 	sprite.play("Idle")
+	
+func _process(delta: float) -> void:
+	if velocity == Vector2(0, 0):
+		$Animation.play("idle")
 
 func _physics_process(delta: float) -> void:
 	#tetra pls make it so that when hit wall he go different direction or something idk
