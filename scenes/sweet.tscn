@@ -6,7 +6,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_cogka"]
 radius = 20.0
 
-[node name="Sweet" type="Area2D" unique_id=1279529039]
+[node name="Sweet" type="Area2D" unique_id=1279529039 groups=["Edibles", "Sweets"]]
 collision_layer = 8
 script = ExtResource("1_4lktd")
 

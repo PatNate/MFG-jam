@@ -11,10 +11,14 @@ extends CharacterBody2D
 
 
 var speed = 20.0
-const JUMP_VELOCITY = -400.0
+
+const shuffleSpeed = 20.0
+const runSpeed = 35.0
+
+var diabetesLevel = 0.0
 
 
-var nearestFood: Node = null
+var nearestFood: Node
 
 #states
 var isWandering :bool = false
@@ -33,11 +37,32 @@ func _physics_process(delta: float) -> void:
 	#var direction = Input.get_vector("left", "right", "up", "down")
 	#velocity = direction * speed
 
-	move_and_slide()
 	
-	if $SurroundEdiblesDetector.get_overlapping_areas().is_empty() == false:
+	if isEating:
+		speed = 0
+		velocity = Vector2.ZERO
+		isExcited = false
+	elif isExcited:
+		speed = runSpeed
+		isWandering = false
+	elif isWandering:
+		speed = shuffleSpeed
+	
+	
+	if $SurroundEdiblesDetector.get_overlapping_areas().is_empty() == false and !isEating:
 		findNearestFood()
 		$EdiblesDetector.look_at(nearestFood.global_position)
+		
+		if $EdiblesDetector.is_colliding():
+			if $EdiblesDetector.get_collider() != null:
+				if $EdiblesDetector.get_collider().is_in_group("Sweets"):
+					isExcited = true
+					isWandering = false
+					velocity = global_position.direction_to(nearestFood.global_position) * speed
+			
+			
+	move_and_slide()
+	
 
 
 func findNearestFood():
@@ -56,22 +81,35 @@ func _on_wander_timer_timeout() -> void:
 	const RIGHT = 1
 	const DOWN = 2
 	const LEFT = 3
-	if isWandering:
-		$WanderTimer.wait_time = randf_range(1 , 2)
-		velocity = Vector2.ZERO
-		isWandering = false
-		return
-	elif !isWandering:
-		$WanderTimer.wait_time = randf_range(7 , 15)
-		match randDirection:
-			UP:
-				velocity = Vector2(0 , -speed)
-			RIGHT:
-				velocity = Vector2(speed , 0)
-			DOWN:
-				velocity = Vector2(0 , speed)
-			LEFT:
-				velocity = Vector2(-speed , 0)
-		isWandering = true
-		return
+	if !isExcited and !isEating:
+		if isWandering:
+			$WanderTimer.wait_time = randf_range(1 , 2)
+			velocity = Vector2.ZERO
+			isWandering = false
+			return
+		elif !isWandering:
+			$WanderTimer.wait_time = randf_range(7 , 15)
+			match randDirection:
+				UP:
+					velocity = Vector2(0 , -speed)
+				RIGHT:
+					velocity = Vector2(speed , 0)
+				DOWN:
+					velocity = Vector2(0 , speed)
+				LEFT:
+					velocity = Vector2(-speed , 0)
+			isWandering = true
+			return
 	
+
+
+func _on_eating_timer_timeout() -> void:
+	isEating = false
+
+
+func _on_collectibles_detector_area_entered(area: Area2D) -> void:
+	if area.is_in_group("Edibles"):
+		isExcited = false
+		isEating = true
+		velocity = Vector2.ZERO
+		$EatingTimer.start()

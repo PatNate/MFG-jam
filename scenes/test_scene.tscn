@@ -109,7 +109,7 @@ tile_set = SubResource("TileSet_xs1xf")
 position = Vector2(509, 377)
 
 [node name="Sweet" parent="." unique_id=1279529039 instance=ExtResource("3_nd71p")]
-position = Vector2(617, 126)
+position = Vector2(334, 257)
 
 [node name="Sweet2" parent="." unique_id=1549564430 instance=ExtResource("3_nd71p")]
 position = Vector2(626, 469)
