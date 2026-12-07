@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var animation: AnimationPlayer = $Animation
 
 #raycasts
 @onready var cast_up: RayCast2D = $RayCast_up
@@ -25,12 +25,10 @@ var isWandering :bool = false
 var isExcited :bool = false
 var isEating :bool = false
 
-func _ready() -> void:
-	sprite.play("Idle")
-	
+
 func _process(delta: float) -> void:
 	if velocity == Vector2(0, 0):
-		$Animation.play("idle")
+		animation.play("idle")
 
 func _physics_process(delta: float) -> void:
 	#tetra pls make it so that when hit wall he go different direction or something idk
