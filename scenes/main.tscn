@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cdsh12ih1eqbp" path="res://scenes/ui.tscn" id="1_o5qli"]
 [ext_resource type="Texture2D" uid="uid://c7j7676vshuvj" path="res://assets/layout.png" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://bvl0leycw6m0x" path="res://scenes/gramps.tscn" id="4_jyhfs"]
-[ext_resource type="PackedScene" uid="uid://v7hir83hc4pf" path="res://scenes/level_1.tscn" id="6_tefeu"]
+[ext_resource type="PackedScene" uid="uid://v7hir83hc4pf" path="res://scenes/test_level.tscn" id="6_tefeu"]
 
 [node name="Main" type="Node2D" unique_id=1402701451]
 script = ExtResource("1_jyhfs")

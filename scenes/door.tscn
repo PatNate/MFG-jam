@@ -1,22 +1,83 @@
 [gd_scene format=3 uid="uid://ct3ugn3bn2u0y"]
 
 [ext_resource type="Script" uid="uid://bsv8jf4ubiha3" path="res://scripts/door.gd" id="1_hpvv5"]
+[ext_resource type="Texture2D" uid="uid://b7w52cdcyloeb" path="res://assets/door.png" id="2_uvdjg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ke0wg"]
 size = Vector2(32, 32)
 
-[node name="Door" type="AnimatableBody2D" unique_id=680745317]
+[sub_resource type="Animation" id="Animation_83dcw"]
+resource_name = "Close"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-32, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-32, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_hpvv5"]
+resource_name = "Open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-32, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-32, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_83dcw"]
+_data = {
+&"Close": SubResource("Animation_83dcw"),
+&"Open": SubResource("Animation_hpvv5")
+}
+
+[node name="Door" type="AnimatableBody2D" unique_id=680745317 groups=["Doors"]]
+scale = Vector2(2, 2)
 collision_layer = 2
 script = ExtResource("1_hpvv5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1410702641]
+visible = false
 z_index = 1
 shape = SubResource("RectangleShape2D_ke0wg")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1434199984]
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 15.0
-offset_bottom = 16.0
-
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=799002207]
+texture = ExtResource("2_uvdjg")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1604784833]
+libraries/ = SubResource("AnimationLibrary_83dcw")

@@ -1,13 +1,16 @@
 extends AnimatableBody2D
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+var doors_open :bool = false
 
 func open():
-	pass
+	if !doors_open:
+		animation_player.play("Open")
+		doors_open = true
+
+func close():
+	if doors_open:
+		print("door closing")
+		animation_player.play("Close")
+		doors_open = false

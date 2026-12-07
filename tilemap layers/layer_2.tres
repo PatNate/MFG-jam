@@ -1,11 +1,23 @@
 [gd_resource type="TileSet" format=3 uid="uid://bni1i3dkgy0cc"]
 
 [ext_resource type="PackedScene" uid="uid://c0hohmwhwk2gk" path="res://scenes/sweet.tscn" id="1_gl61r"]
+[ext_resource type="PackedScene" uid="uid://ct3ugn3bn2u0y" path="res://scenes/door.tscn" id="2_67cwj"]
+[ext_resource type="PackedScene" uid="uid://kre6i7f8u8sg" path="res://scenes/timer_door.tscn" id="3_y4b8a"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_bswci"]
 resource_name = "Sweet"
 scenes/1/scene = ExtResource("1_gl61r")
 
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_y4b8a"]
+resource_name = "Door"
+scenes/1/scene = ExtResource("2_67cwj")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_pg3u4"]
+resource_name = "Timer Door"
+scenes/1/scene = ExtResource("3_y4b8a")
+
 [resource]
 tile_size = Vector2i(64, 64)
 sources/0 = SubResource("TileSetScenesCollectionSource_bswci")
+sources/1 = SubResource("TileSetScenesCollectionSource_y4b8a")
+sources/2 = SubResource("TileSetScenesCollectionSource_pg3u4")

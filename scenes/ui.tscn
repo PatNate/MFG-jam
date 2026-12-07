@@ -35,17 +35,17 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="Button" type="Button" parent="MarginContainer/Button Container/VBoxContainer" unique_id=306710358]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-text = "Close Doors"
-
-[node name="Button2" type="Button" parent="MarginContainer/Button Container/VBoxContainer" unique_id=1134285765]
+[node name="OpenDoorsButton" type="Button" parent="MarginContainer/Button Container/VBoxContainer" unique_id=306710358]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
 text = "Open Doors"
+
+[node name="CloseDoorsButton" type="Button" parent="MarginContainer/Button Container/VBoxContainer" unique_id=1134285765]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+text = "Close Doors"
 
 [node name="Button3" type="Button" parent="MarginContainer/Button Container/VBoxContainer" unique_id=2065849658]
 layout_mode = 2
@@ -64,3 +64,6 @@ layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
 text = "Button 5"
+
+[connection signal="pressed" from="MarginContainer/Button Container/VBoxContainer/OpenDoorsButton" to="." method="_on_open_doors_button_pressed"]
+[connection signal="pressed" from="MarginContainer/Button Container/VBoxContainer/CloseDoorsButton" to="." method="_on_close_doors_button_pressed"]

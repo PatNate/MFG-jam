@@ -12,8 +12,8 @@ extends CharacterBody2D
 
 var speed = 20.0
 
-const shuffleSpeed = 20.0
-const runSpeed = 35.0
+const shuffleSpeed = 10.0 #change back to 20
+const runSpeed = 100.0 # change back to 35
 
 var diabetesLevel = 0.0
 

@@ -1,26 +1,90 @@
 [gd_scene format=3 uid="uid://kre6i7f8u8sg"]
 
-[ext_resource type="Script" uid="uid://cw7gxww00iyqf" path="res://scenes/timer_door.gd" id="1_qi1oa"]
+[ext_resource type="Script" uid="uid://cw7gxww00iyqf" path="res://scripts/timer_door.gd" id="1_qi1oa"]
+[ext_resource type="Texture2D" uid="uid://b7w52cdcyloeb" path="res://assets/door.png" id="2_fkq31"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ke0wg"]
-size = Vector2(40, 40)
+size = Vector2(32, 32)
 
-[node name="TimerDoor" type="AnimatableBody2D" unique_id=680745317]
+[sub_resource type="Animation" id="Animation_qi1oa"]
+resource_name = "Close"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-32, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-32, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_fkq31"]
+resource_name = "Open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-32, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-32, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i8tpp"]
+_data = {
+&"Close": SubResource("Animation_qi1oa"),
+&"Open": SubResource("Animation_fkq31")
+}
+
+[node name="TimerDoor" type="AnimatableBody2D" unique_id=680745317 groups=["Doors"]]
+scale = Vector2(2, 2)
 collision_layer = 2
 script = ExtResource("1_qi1oa")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1410702641]
+visible = false
 z_index = 1
 shape = SubResource("RectangleShape2D_ke0wg")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1434199984]
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=799002207]
+modulate = Color(2.117753e-06, 0.7111231, 0.71920246, 1)
+texture = ExtResource("2_fkq31")
 
-[node name="OpenTime" type="Timer" parent="." unique_id=266321657]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1857562208]
+libraries/ = SubResource("AnimationLibrary_i8tpp")
+
+[node name="OpenTime" type="Timer" parent="." unique_id=266321657 groups=["Doors"]]
+wait_time = 5.0
+one_shot = true
 
 [connection signal="timeout" from="OpenTime" to="." method="_on_open_time_timeout"]
