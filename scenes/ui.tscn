@@ -39,16 +39,28 @@ size_flags_vertical = 4
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
-text = "Button 1"
+text = "Close Doors"
 
 [node name="Button2" type="Button" parent="MarginContainer/Button Container/VBoxContainer" unique_id=1134285765]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
-text = "Button 2"
+text = "Open Doors"
 
 [node name="Button3" type="Button" parent="MarginContainer/Button Container/VBoxContainer" unique_id=2065849658]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
 text = "Button 3"
+
+[node name="Button4" type="Button" parent="MarginContainer/Button Container/VBoxContainer" unique_id=1183349696]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+text = "Button 4"
+
+[node name="Button5" type="Button" parent="MarginContainer/Button Container/VBoxContainer" unique_id=229336126]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+text = "Button 5"

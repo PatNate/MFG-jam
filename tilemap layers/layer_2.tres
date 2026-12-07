@@ -1,11 +1,11 @@
 [gd_resource type="TileSet" format=3 uid="uid://bni1i3dkgy0cc"]
 
-[ext_resource type="PackedScene" uid="uid://c0hohmwhwk2gk" path="res://scenes/sweet.tscn" id="1_uada8"]
+[ext_resource type="PackedScene" uid="uid://c0hohmwhwk2gk" path="res://scenes/sweet.tscn" id="1_gl61r"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_bswci"]
 resource_name = "Sweet"
-scenes/1/scene = ExtResource("1_uada8")
+scenes/1/scene = ExtResource("1_gl61r")
 
 [resource]
-tile_size = Vector2i(32, 32)
+tile_size = Vector2i(64, 64)
 sources/0 = SubResource("TileSetScenesCollectionSource_bswci")

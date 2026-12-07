@@ -54,49 +54,13 @@ radius = 24.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_nl88d"]
 radius = 700.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_jd3pn"]
-atlas = ExtResource("2_nl88d")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ksebh"]
-atlas = ExtResource("2_nl88d")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_sfvir"]
-atlas = ExtResource("2_nl88d")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vusgd"]
-atlas = ExtResource("2_nl88d")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_jyhfs"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jd3pn")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ksebh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_sfvir")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vusgd")
-}],
-"loop": 1,
-"name": &"Idle",
-"speed": 5.0
-}]
-
 [node name="Gramps" type="CharacterBody2D" unique_id=1271515021]
+z_index = 10
 collision_mask = 2
 motion_mode = 1
 script = ExtResource("1_mobct")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=369447961]
-z_index = 10
 scale = Vector2(2, 2)
 texture = ExtResource("2_nl88d")
 hframes = 4
@@ -154,14 +118,6 @@ target_position = Vector2(700, 0)
 collision_mask = 10
 hit_from_inside = true
 collide_with_areas = true
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=762855454]
-visible = false
-scale = Vector2(2, 2)
-sprite_frames = SubResource("SpriteFrames_jyhfs")
-animation = &"Idle"
-frame = 1
-frame_progress = 0.02147703
 
 [connection signal="area_entered" from="CollectiblesDetector" to="." method="_on_collectibles_detector_area_entered"]
 [connection signal="timeout" from="WanderTimer" to="." method="_on_wander_timer_timeout"]

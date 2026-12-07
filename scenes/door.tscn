@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ct3ugn3bn2u0y"]
+
+[ext_resource type="Script" uid="uid://bsv8jf4ubiha3" path="res://scripts/door.gd" id="1_hpvv5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ke0wg"]
+size = Vector2(32, 32)
+
+[node name="Door" type="AnimatableBody2D" unique_id=680745317]
+collision_layer = 2
+script = ExtResource("1_hpvv5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1410702641]
+z_index = 1
+shape = SubResource("RectangleShape2D_ke0wg")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1434199984]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 15.0
+offset_bottom = 16.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=799002207]

@@ -25,6 +25,8 @@ var isWandering :bool = false
 var isExcited :bool = false
 var isEating :bool = false
 
+func _ready() -> void:
+	animation.play("idle")
 
 func _process(delta: float) -> void:
 	if velocity == Vector2(0, 0):

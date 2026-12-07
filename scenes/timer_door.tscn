@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://kre6i7f8u8sg"]
+
+[ext_resource type="Script" uid="uid://cw7gxww00iyqf" path="res://scenes/timer_door.gd" id="1_qi1oa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ke0wg"]
+size = Vector2(40, 40)
+
+[node name="TimerDoor" type="AnimatableBody2D" unique_id=680745317]
+collision_layer = 2
+script = ExtResource("1_qi1oa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1410702641]
+z_index = 1
+shape = SubResource("RectangleShape2D_ke0wg")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1434199984]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=799002207]
+
+[node name="OpenTime" type="Timer" parent="." unique_id=266321657]
+
+[connection signal="timeout" from="OpenTime" to="." method="_on_open_time_timeout"]
