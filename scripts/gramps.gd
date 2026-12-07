@@ -17,7 +17,7 @@ func _ready() -> void:
 	sprite.play("Idle")
 
 func _physics_process(delta: float) -> void:
-	
+	#tetra pls make it so that when hit wall he go different direction or something idk
 	var direction = Input.get_vector("left", "right", "up", "down")
 	velocity = direction * speed
 

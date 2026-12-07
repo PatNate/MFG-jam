@@ -53,7 +53,7 @@ shape = SubResource("RectangleShape2D_ke0wg")
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_jyhfs")
 animation = &"Idle"
-frame_progress = 0.5289651
+frame_progress = 0.3174462
 
 [node name="RayCast_up" type="RayCast2D" parent="." unique_id=1210843169]
 target_position = Vector2(0, -50)
