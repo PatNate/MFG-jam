@@ -13,6 +13,9 @@ extends CharacterBody2D
 var speed = 20.0
 const JUMP_VELOCITY = -400.0
 
+#states
+var isWandering :bool = false
+
 func _ready() -> void:
 	sprite.play("Idle")
 	
@@ -22,7 +25,34 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	#tetra pls make it so that when hit wall he go different direction or something idk
-	var direction = Input.get_vector("left", "right", "up", "down")
-	velocity = direction * speed
+	#var direction = Input.get_vector("left", "right", "up", "down")
+	#velocity = direction * speed
 
 	move_and_slide()
+
+
+func _on_wander_timer_timeout() -> void:
+	var randDirection = randi_range(0 , 3)
+	const UP = 0
+	const RIGHT = 1
+	const DOWN = 2
+	const LEFT = 3
+	if isWandering:
+		$WanderTimer.wait_time = randf_range(1 , 2)
+		velocity = Vector2.ZERO
+		isWandering = false
+		return
+	elif !isWandering:
+		$WanderTimer.wait_time = randf_range(7 , 15)
+		match randDirection:
+			UP:
+				velocity = Vector2(0 , -speed)
+			RIGHT:
+				velocity = Vector2(speed , 0)
+			DOWN:
+				velocity = Vector2(0 , speed)
+			LEFT:
+				velocity = Vector2(-speed , 0)
+		isWandering = true
+		return
+	

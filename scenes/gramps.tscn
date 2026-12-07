@@ -96,7 +96,7 @@ hframes = 4
 [node name="Animation" type="AnimationPlayer" parent="." unique_id=728849040]
 libraries/ = SubResource("AnimationLibrary_ksebh")
 
-[node name="EnvironmentCollisions" type="CollisionShape2D" parent="." unique_id=374702792]
+[node name="WallCollisions" type="CollisionShape2D" parent="." unique_id=374702792]
 z_index = 1
 shape = SubResource("RectangleShape2D_ke0wg")
 
@@ -117,6 +117,9 @@ target_position = Vector2(-50, 0)
 [node name="RayCast_right" type="RayCast2D" parent="." unique_id=742811863]
 target_position = Vector2(50, 0)
 
+[node name="WanderTimer" type="Timer" parent="." unique_id=445713879]
+autostart = true
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=762855454]
 visible = false
 scale = Vector2(2, 2)
@@ -124,3 +127,5 @@ sprite_frames = SubResource("SpriteFrames_jyhfs")
 animation = &"Idle"
 frame = 1
 frame_progress = 0.02147703
+
+[connection signal="timeout" from="WanderTimer" to="." method="_on_wander_timer_timeout"]
