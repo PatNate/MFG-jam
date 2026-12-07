@@ -11,8 +11,8 @@ tile_map_data = PackedByteArray("AAAAAAAAAQAEAAEAAAADAAAAAQAEAAEAAAAEAAAAAQABAAE
 tile_set = ExtResource("1_014kd")
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=413475971]
-tile_map_data = PackedByteArray("AAD///z/AAAAAAAAAQACAPz/AAAAAAAAAQAAAP3/AgAAAAAAAWAAAPz/AQAAAAAAAUA=")
+tile_map_data = PackedByteArray("AAD///z/AAAAAAAAAQACAPz/AAAAAAAAAQAAAP3/AgAAAAAAAWAAAPz/AgAAAAAAAVA=")
 tile_set = ExtResource("2_rus8k")
 
 [connection signal="body_entered" from="TileMapLayer2/Sweet" to="TileMapLayer2/Sweet" method="_on_body_entered"]
-[connection signal="body_entered" from="TileMapLayer2/@Area2D@116831" to="TileMapLayer2/@Area2D@116831" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@122039" to="TileMapLayer2/@Area2D@122039" method="_on_body_entered"]
