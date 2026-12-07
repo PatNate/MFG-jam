@@ -96,6 +96,7 @@ motion_mode = 1
 script = ExtResource("1_mobct")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=369447961]
+z_index = 10
 scale = Vector2(2, 2)
 texture = ExtResource("2_nl88d")
 hframes = 4

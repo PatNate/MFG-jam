@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://vimxl37k2xyg" path="res://scripts/ui.gd" id="1_nt7q6"]
 
 [node name="UI" type="Control" unique_id=186203482]
+z_index = 50
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
