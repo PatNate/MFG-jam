@@ -23,6 +23,10 @@ window/size/mode=3
 window/size/resizable=false
 window/stretch/mode="viewport"
 
+[global_group]
+
+Edibles=""
+
 [input]
 
 Lclick={

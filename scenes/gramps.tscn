@@ -48,6 +48,9 @@ size = Vector2(50, 50)
 [sub_resource type="CircleShape2D" id="CircleShape2D_xs1xf"]
 radius = 24.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_nl88d"]
+radius = 700.0
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_jd3pn"]
 atlas = ExtResource("2_nl88d")
 region = Rect2(0, 0, 32, 32)
@@ -119,6 +122,19 @@ target_position = Vector2(50, 0)
 
 [node name="WanderTimer" type="Timer" parent="." unique_id=445713879]
 autostart = true
+
+[node name="SurroundEdiblesDetector" type="Area2D" parent="." unique_id=1258565587]
+collision_layer = 0
+collision_mask = 8
+
+[node name="collision" type="CollisionShape2D" parent="SurroundEdiblesDetector" unique_id=1659351740]
+shape = SubResource("CircleShape2D_nl88d")
+debug_color = Color(0.6392157, 0.5254902, 0.047058824, 0.101960786)
+
+[node name="EdiblesDetector" type="RayCast2D" parent="." unique_id=2017731025]
+target_position = Vector2(700, 0)
+collision_mask = 10
+collide_with_areas = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=762855454]
 visible = false

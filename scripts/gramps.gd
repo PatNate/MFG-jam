@@ -13,8 +13,13 @@ extends CharacterBody2D
 var speed = 20.0
 const JUMP_VELOCITY = -400.0
 
+
+var nearestFood: Node = null
+
 #states
 var isWandering :bool = false
+var isExcited :bool = false
+var isEating :bool = false
 
 func _ready() -> void:
 	sprite.play("Idle")
@@ -29,7 +34,21 @@ func _physics_process(delta: float) -> void:
 	#velocity = direction * speed
 
 	move_and_slide()
+	
+	if $SurroundEdiblesDetector.get_overlapping_areas().is_empty() == false:
+		findNearestFood()
+		$EdiblesDetector.look_at(nearestFood.global_position)
 
+
+func findNearestFood():
+	var surroundingFood :Array = $SurroundEdiblesDetector.get_overlapping_areas()
+	var currShortestDistance = INF
+	
+	if surroundingFood.is_empty() == false:
+		for i in surroundingFood:
+			if global_position.distance_squared_to(i.global_position) < currShortestDistance:
+				currShortestDistance = global_position.distance_squared_to(i.global_position)
+				nearestFood = i
 
 func _on_wander_timer_timeout() -> void:
 	var randDirection = randi_range(0 , 3)
