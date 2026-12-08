@@ -12,7 +12,7 @@ extends CharacterBody2D
 var speed = 20.0
 
 const shuffleSpeed = 20.0
-const runSpeed = 35.0
+const runSpeed = 40.0
 
 var diabetesLevel = 0.0
 
@@ -35,6 +35,7 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	#var direction = Input.get_vector("left", "right", "up", "down")
 	#velocity = direction * speed
+	$DebugLabel.text = "Wandering: " + var_to_str(isWandering) + "\n Excited: " + var_to_str(isExcited) + "\n Eating: " + var_to_str(isEating)
 
 	if isEating:
 		speed = 0
