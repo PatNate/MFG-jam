@@ -11,12 +11,12 @@ tile_map_data = PackedByteArray("AAAAAAAAAQAEAAEAAAADAAAAAQAEAAEAAAAEAAAAAQAEAAE
 tile_set = ExtResource("1_014kd")
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=413475971]
-tile_map_data = PackedByteArray("AAD8//z/AAAAAAAAAQD+//z/AQAAAAAAAVD+//3/AQAAAAAAAXACAP//AgAAAAAAAUACAAAAAgAAAAAAAWD9/wAAAgAAAAAAAWD9////AgAAAAAAAUD7//z/AQAAAAAAAVD7//3/AQAAAAAAAXD///7/AwAAAAAAAQAAAP7/AwAAAAAAAQAAAP//AwAAAAAAAQD/////AwAAAAAAAQABAPz/BAAAAAAAAQADAPz/BAAAAAAAAQAGAPz/AAAAAAAAAQA=")
+tile_map_data = PackedByteArray("AAD8//z/AAAAAAAAAQD+//z/AQAAAAAAAVD+//3/AQAAAAAAAXACAP//AgAAAAAAAUACAAAAAgAAAAAAAWD9/wAAAgAAAAAAAWD9////AgAAAAAAAUD7//z/AQAAAAAAAVD7//3/AQAAAAAAAXD///7/AwAAAAAAAQAAAP7/AwAAAAAAAQAAAP//AwAAAAAAAQD/////AwAAAAAAAQAAAPz/BAAAAAAAAQABAPz/AAAAAAAAAQA=")
 tile_set = ExtResource("2_rus8k")
 
 [connection signal="body_entered" from="TileMapLayer2/Sweet" to="TileMapLayer2/Sweet" method="_on_body_entered"]
 [connection signal="body_entered" from="TileMapLayer2/Spikes" to="TileMapLayer2/Spikes" method="_on_body_entered"]
-[connection signal="body_entered" from="TileMapLayer2/@Area2D@224025" to="TileMapLayer2/@Area2D@224025" method="_on_body_entered"]
-[connection signal="body_entered" from="TileMapLayer2/@Area2D@224026" to="TileMapLayer2/@Area2D@224026" method="_on_body_entered"]
-[connection signal="body_entered" from="TileMapLayer2/@Area2D@224027" to="TileMapLayer2/@Area2D@224027" method="_on_body_entered"]
-[connection signal="body_entered" from="TileMapLayer2/@Area2D@224030" to="TileMapLayer2/@Area2D@224030" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@233739" to="TileMapLayer2/@Area2D@233739" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@233740" to="TileMapLayer2/@Area2D@233740" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@233741" to="TileMapLayer2/@Area2D@233741" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@233744" to="TileMapLayer2/@Area2D@233744" method="_on_body_entered"]

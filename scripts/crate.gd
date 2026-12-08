@@ -1,9 +1,13 @@
 class_name MovableObject
 extends CharacterBody2D
 
-func _physics_process(_delta: float) -> void:
-	if move_and_slide():
-		resolve_collisions()
+@export_range(0.0, 10.0) var drag := 10.0
+
+func _physics_process(delta: float) -> void:
+	if velocity.length_squared() > 1.0:
+		velocity *= 1.0 - drag * delta
+		if move_and_slide():
+			resolve_collisions()
 
 func apply_impact(impact_velocity: Vector2) -> void:
 	velocity = impact_velocity
