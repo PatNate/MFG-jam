@@ -9,7 +9,7 @@ size = Vector2(64, 64)
 [sub_resource type="CircleShape2D" id="CircleShape2D_cogka"]
 radius = 20.0
 
-[node name="MovableObject" type="CharacterBody2D" unique_id=1468038008 groups=["Sweets"]]
+[node name="Sweet" type="CharacterBody2D" unique_id=1468038008 groups=["Sweets"]]
 collision_layer = 8
 collision_mask = 18
 script = ExtResource("1_4lktd")
@@ -18,14 +18,14 @@ metadata/_custom_type_script = "uid://ca0tfcmnnfd5w"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2089746092]
 shape = SubResource("RectangleShape2D_ke0wg")
 
-[node name="Sweet" type="Area2D" parent="." unique_id=1279529039 groups=["Edibles", "Sweets"]]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1779535429]
+texture = ExtResource("1_g7idc")
+
+[node name="GrampsDetector" type="Area2D" parent="." unique_id=1279529039 groups=["Edibles", "Sweets"]]
 z_index = 2
 collision_layer = 8
 
-[node name="Sprite" type="Sprite2D" parent="Sweet" unique_id=1779535429]
-texture = ExtResource("1_g7idc")
-
-[node name="GrampsDetector" type="CollisionShape2D" parent="Sweet" unique_id=2073663455]
+[node name="Collision" type="CollisionShape2D" parent="GrampsDetector" unique_id=2073663455]
 shape = SubResource("CircleShape2D_cogka")
 
-[connection signal="body_entered" from="Sweet" to="." method="_on_sweet_body_entered"]
+[connection signal="body_entered" from="GrampsDetector" to="." method="_on_sweet_body_entered"]

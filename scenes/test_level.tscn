@@ -11,8 +11,5 @@ tile_map_data = PackedByteArray("AAAAAAAAAQAEAAEAAAADAAAAAQAEAAEAAAAEAAAAAQAEAAE
 tile_set = ExtResource("1_014kd")
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=413475971]
-tile_map_data = PackedByteArray("AAD8//z/AAAAAAAAAQD+//z/AQAAAAAAAVD+//3/AQAAAAAAAXACAP//AgAAAAAAAUACAAAAAgAAAAAAAWD9/wAAAgAAAAAAAWD9////AgAAAAAAAUD7//z/AQAAAAAAAVD7//3/AQAAAAAAAXD///7/AwAAAAAAAQAAAP7/AwAAAAAAAQAAAP//BAAAAAAAAQD/////BAAAAAAAAQAAAPz/AAAAAAAAAQD7/wMAAAAAAAAAAQD4////AAAAAAAAAQA=")
+tile_map_data = PackedByteArray("AAD8//z/AAAAAAAAAQD+//z/AQAAAAAAAVD+//3/AQAAAAAAAXACAP//AgAAAAAAAUACAAAAAgAAAAAAAWD9/wAAAgAAAAAAAWD9////AgAAAAAAAUD7//z/AQAAAAAAAVD7//3/AQAAAAAAAXD///7/AwAAAAAAAQAAAP7/AwAAAAAAAQAAAP//BAAAAAAAAQD/////BAAAAAAAAQAAAPz/AAAAAAAAAQD7/wMAAAAAAAAAAQD4////AAAAAAAAAQD+/wAAAAAAAAAAAQA=")
 tile_set = ExtResource("2_rus8k")
-
-[connection signal="body_entered" from="TileMapLayer2/Spikes" to="TileMapLayer2/Spikes" method="_on_body_entered"]
-[connection signal="body_entered" from="TileMapLayer2/@Area2D@22279" to="TileMapLayer2/@Area2D@22279" method="_on_body_entered"]
