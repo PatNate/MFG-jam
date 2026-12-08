@@ -74,10 +74,11 @@ script = ExtResource("1_qi1oa")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1410702641]
 visible = false
 z_index = 1
+position = Vector2(-32, 0)
 shape = SubResource("RectangleShape2D_ke0wg")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=799002207]
-modulate = Color(2.117753e-06, 0.7111231, 0.71920246, 1)
+position = Vector2(-32, 0)
 texture = ExtResource("2_fkq31")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1857562208]

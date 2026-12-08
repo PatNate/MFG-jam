@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfshe77gs8rqg"
-path="res://.godot/imported/old_guy_idle.png-cbd8d7d8a55d6c8e2705a94f10da7158.ctex"
+uid="uid://cojgjbmxbhiqt"
+path="res://.godot/imported/gramps.png-9052f5721a1a7ec7cc3b4ce21b151ed8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/old_guy_idle.png"
-dest_files=["res://.godot/imported/old_guy_idle.png-cbd8d7d8a55d6c8e2705a94f10da7158.ctex"]
+source_file="res://assets/gramps.png"
+dest_files=["res://.godot/imported/gramps.png-9052f5721a1a7ec7cc3b4ce21b151ed8.ctex"]
 
 [params]
 

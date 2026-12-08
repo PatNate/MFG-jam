@@ -27,7 +27,6 @@ resource_name = "Crate"
 scenes/1/scene = ExtResource("5_wf1ps")
 
 [resource]
-tile_size = Vector2i(64, 64)
 sources/0 = SubResource("TileSetScenesCollectionSource_bswci")
 sources/1 = SubResource("TileSetScenesCollectionSource_y4b8a")
 sources/2 = SubResource("TileSetScenesCollectionSource_pg3u4")

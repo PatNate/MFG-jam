@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://bhk3lbgrp0ryk"]
 
 [ext_resource type="Script" uid="uid://ca0tfcmnnfd5w" path="res://scripts/crate.gd" id="1_b66cd"]
+[ext_resource type="Texture2D" uid="uid://bhlqowb4wk7l4" path="res://assets/tiles.png" id="2_dwt0d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ke0wg"]
-size = Vector2(32, 32)
+size = Vector2(16, 16)
 
 [node name="crate" type="CharacterBody2D" unique_id=1712730491]
 z_index = 2
@@ -14,6 +15,10 @@ safe_margin = 0.001
 script = ExtResource("1_b66cd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1321796145]
-scale = Vector2(2, 2)
 shape = SubResource("RectangleShape2D_ke0wg")
 debug_color = Color(0.64851314, 0.44464317, 0.2468754, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1798057432]
+texture = ExtResource("2_dwt0d")
+region_enabled = true
+region_rect = Rect2(48, 64, 16, 16)

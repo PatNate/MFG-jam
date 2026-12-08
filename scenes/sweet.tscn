@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://c0hohmwhwk2gk"]
 
 [ext_resource type="Script" uid="uid://fnekhngtpnw2" path="res://scripts/edibles.gd" id="1_4lktd"]
-[ext_resource type="Texture2D" uid="uid://xyaua0ngc8x1" path="res://assets/Sweet  Placeholder.png" id="1_g7idc"]
+[ext_resource type="Texture2D" uid="uid://bhlqowb4wk7l4" path="res://assets/tiles.png" id="2_4lktd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ke0wg"]
-size = Vector2(64, 64)
+size = Vector2(16, 16)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cogka"]
-radius = 20.0
+radius = 6.0
 
 [node name="Sweet" type="CharacterBody2D" unique_id=1468038008 groups=["Sweets"]]
 collision_layer = 8
@@ -19,7 +19,9 @@ metadata/_custom_type_script = "uid://ca0tfcmnnfd5w"
 shape = SubResource("RectangleShape2D_ke0wg")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1779535429]
-texture = ExtResource("1_g7idc")
+texture = ExtResource("2_4lktd")
+region_enabled = true
+region_rect = Rect2(16, 96, 16, 16)
 
 [node name="GrampsDetector" type="Area2D" parent="." unique_id=1279529039 groups=["Edibles", "Sweets"]]
 z_index = 2

@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://bvl0leycw6m0x"]
 
 [ext_resource type="Script" uid="uid://d0pqwigpim7wa" path="res://scripts/gramps.gd" id="1_mobct"]
-[ext_resource type="Texture2D" uid="uid://bfshe77gs8rqg" path="res://assets/old_guy_idle.png" id="2_nl88d"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mobct"]
+load_path = "res://.godot/imported/old_guy_idle.png-cbd8d7d8a55d6c8e2705a94f10da7158.ctex"
 
 [sub_resource type="Animation" id="Animation_nl88d"]
 length = 0.001
@@ -61,9 +63,10 @@ motion_mode = 1
 script = ExtResource("1_mobct")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=369447961]
-scale = Vector2(2, 2)
-texture = ExtResource("2_nl88d")
+scale = Vector2(0.5, 0.5)
+texture = SubResource("CompressedTexture2D_mobct")
 hframes = 4
+region_rect = Rect2(0, 0, 24, 24)
 
 [node name="Animation" type="AnimationPlayer" parent="." unique_id=728849040]
 libraries/ = SubResource("AnimationLibrary_ksebh")
