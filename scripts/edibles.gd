@@ -12,5 +12,6 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	body.diabetesLevel += 0.5
-	queue_free()
+	if body.is_in_group("Gramps"):
+		body.diabetesLevel += 0.5
+		get_parent().queue_free()
