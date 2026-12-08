@@ -69,22 +69,27 @@ hframes = 4
 libraries/ = SubResource("AnimationLibrary_ksebh")
 
 [node name="WallCollisions" type="CollisionShape2D" parent="." unique_id=374702792]
+visible = false
 z_index = 1
 shape = SubResource("RectangleShape2D_ke0wg")
 
 [node name="CollectiblesDetector" type="Area2D" parent="." unique_id=1766237654]
+visible = false
 collision_layer = 0
 collision_mask = 8
 priority = 1
 
 [node name="collision" type="CollisionShape2D" parent="CollectiblesDetector" unique_id=222307837]
+visible = false
 shape = SubResource("RectangleShape2D_nd71p")
 debug_color = Color(0.23865789, 0.63717127, 0, 0.41960785)
 
 [node name="OuchieDetector" type="Area2D" parent="." unique_id=1838521174]
+visible = false
 collision_mask = 4
 
 [node name="OuchieCollisions" type="CollisionShape2D" parent="OuchieDetector" unique_id=1936065464]
+visible = false
 shape = SubResource("CircleShape2D_xs1xf")
 debug_color = Color(0.9810534, 0, 0.3784418, 0.41960785)
 

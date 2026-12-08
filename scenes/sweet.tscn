@@ -10,7 +10,9 @@ size = Vector2(64, 64)
 [sub_resource type="CircleShape2D" id="CircleShape2D_cogka"]
 radius = 20.0
 
-[node name="MovableObject" type="CharacterBody2D" unique_id=1468038008 groups=["Doesn\'t Crush"]]
+[node name="MovableObject" type="CharacterBody2D" unique_id=1468038008 groups=["Doesn\'t Crush", "Sweets"]]
+collision_layer = 8
+collision_mask = 0
 script = ExtResource("3_kr18o")
 metadata/_custom_type_script = "uid://ca0tfcmnnfd5w"
 

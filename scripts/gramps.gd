@@ -49,6 +49,7 @@ func _physics_process(delta: float) -> void:
 	
 	if $SurroundEdiblesDetector.get_overlapping_areas().is_empty() == false and !isEating:
 		findNearestFood()
+		
 		$EdiblesDetector.look_at(nearestFood.global_position)
 		
 		if $EdiblesDetector.is_colliding():
@@ -72,10 +73,27 @@ func resolve_collisions() -> void:
 
 func findNearestFood():
 	var surroundingFood :Array = $SurroundEdiblesDetector.get_overlapping_areas()
+	var visibleSurroundingSweets :Array = []
+	var surroundingPies :Array = []
 	var currShortestDistance = INF
 	
 	if surroundingFood.is_empty() == false:
 		for i in surroundingFood:
+			$EdiblesDetector.look_at(i.global_position)
+			$EdiblesDetector.force_raycast_update()
+			if $EdiblesDetector.is_colliding():
+				if $EdiblesDetector.get_collider() != null:
+					if $EdiblesDetector.get_collider().is_in_group("Sweets"):
+						visibleSurroundingSweets.append(i)
+			if i.is_in_group("Pies"):
+				surroundingPies.append(i)
+		
+		for i in visibleSurroundingSweets:
+			if global_position.distance_squared_to(i.global_position) < currShortestDistance:
+				currShortestDistance = global_position.distance_squared_to(i.global_position)
+				nearestFood = i
+		
+		for i in surroundingPies:
 			if global_position.distance_squared_to(i.global_position) < currShortestDistance:
 				currShortestDistance = global_position.distance_squared_to(i.global_position)
 				nearestFood = i
