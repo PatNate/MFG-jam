@@ -116,5 +116,5 @@ position = Vector2(184, 308)
 script = ExtResource("4_7ddre")
 
 [node name="Sweet2" parent="." unique_id=1549564430 groups=["Edibles"] instance=ExtResource("3_nd71p")]
-position = Vector2(698, 115)
+position = Vector2(755, 127)
 script = ExtResource("4_7ddre")

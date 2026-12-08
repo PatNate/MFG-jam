@@ -123,7 +123,6 @@ debug_color = Color(0.6392157, 0.5254902, 0.047058824, 0.101960786)
 [node name="EdiblesDetector" type="RayCast2D" parent="." unique_id=2017731025]
 target_position = Vector2(700, 0)
 collision_mask = 10
-hit_from_inside = true
 collide_with_areas = true
 
 [node name="DebugLabel" type="TextEdit" parent="." unique_id=1464914665]

@@ -44,6 +44,7 @@ func _physics_process(delta: float) -> void:
 	elif isExcited:
 		speed = runSpeed
 		isWandering = false
+		velocity = global_position.direction_to(nearestFood.global_position) * speed
 	elif isWandering:
 		speed = shuffleSpeed
 	
@@ -51,14 +52,15 @@ func _physics_process(delta: float) -> void:
 	if $SurroundEdiblesDetector.get_overlapping_areas().is_empty() == false and !isEating:
 		findNearestFood()
 		
-		$EdiblesDetector.look_at(nearestFood.global_position)
+		if nearestFood != null:
+			$EdiblesDetector.look_at(nearestFood.global_position)
 		
-		if $EdiblesDetector.is_colliding():
+		'''if $EdiblesDetector.is_colliding():
+			print($EdiblesDetector.get_collider())
 			if $EdiblesDetector.get_collider() != null:
 				if $EdiblesDetector.get_collider().is_in_group("Sweets"):
 					isExcited = true
-					isWandering = false
-					velocity = global_position.direction_to(nearestFood.global_position) * speed
+					isWandering = false'''
 			
 			
 	
@@ -86,8 +88,12 @@ func findNearestFood():
 				if $EdiblesDetector.get_collider() != null:
 					if $EdiblesDetector.get_collider().is_in_group("Sweets"):
 						visibleSurroundingSweets.append(i)
+						isExcited = true
 			if i.is_in_group("Pies"):
 				surroundingPies.append(i)
+				isExcited = true
+		if visibleSurroundingSweets.is_empty() and surroundingPies.is_empty():
+			isExcited = false
 		
 		for i in visibleSurroundingSweets:
 			if global_position.distance_squared_to(i.global_position) < currShortestDistance:
