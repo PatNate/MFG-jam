@@ -5,7 +5,8 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ke0wg"]
 size = Vector2(32, 32)
 
-[node name="crate" type="CharacterBody2D" unique_id=1712730491]
+[node name="crate" type="CharacterBody2D" unique_id=1712730491 groups=["Doesn\'t Crush"]]
+z_index = 2
 collision_layer = 16
 collision_mask = 19
 motion_mode = 1

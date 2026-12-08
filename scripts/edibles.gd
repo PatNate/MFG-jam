@@ -15,3 +15,9 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Gramps"):
 		body.diabetesLevel += 0.5
 		get_parent().queue_free()
+	elif body.is_in_group("Doesn't Crush"):
+		pass
+	else:
+		get_parent().queue_free()
+		print("poor ol' gramps just crushed his sweet :(")
+	

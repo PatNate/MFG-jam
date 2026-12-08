@@ -10,14 +10,14 @@ size = Vector2(64, 64)
 [sub_resource type="CircleShape2D" id="CircleShape2D_cogka"]
 radius = 20.0
 
-[node name="MovableObject" type="CharacterBody2D" unique_id=1468038008]
+[node name="MovableObject" type="CharacterBody2D" unique_id=1468038008 groups=["Doesn\'t Crush"]]
 script = ExtResource("3_kr18o")
 metadata/_custom_type_script = "uid://ca0tfcmnnfd5w"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2089746092]
 shape = SubResource("RectangleShape2D_ke0wg")
 
-[node name="Sweet" type="Area2D" parent="." unique_id=1279529039 groups=["Edibles", "Sweets"]]
+[node name="Sweet" type="Area2D" parent="." unique_id=1279529039 groups=["Doesn\'t Crush", "Edibles", "Sweets"]]
 z_index = 2
 collision_layer = 8
 script = ExtResource("1_4lktd")

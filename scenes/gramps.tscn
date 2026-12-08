@@ -54,7 +54,7 @@ radius = 24.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_nl88d"]
 radius = 700.0
 
-[node name="Gramps" type="CharacterBody2D" unique_id=1271515021 groups=["Gramps"]]
+[node name="Gramps" type="CharacterBody2D" unique_id=1271515021 groups=["Doesn\'t Crush", "Gramps"]]
 z_index = 10
 collision_mask = 18
 motion_mode = 1
