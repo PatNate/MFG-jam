@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bvl0leycw6m0x" path="res://scenes/gramps.tscn" id="1_g7g4h"]
 [ext_resource type="Texture2D" uid="uid://bhlqowb4wk7l4" path="res://assets/tiles.png" id="1_j8ivh"]
 [ext_resource type="PackedScene" uid="uid://c0hohmwhwk2gk" path="res://scenes/sweet.tscn" id="3_nd71p"]
-[ext_resource type="Script" path="res://scenes/edibles.gd" id="4_7ddre"]
+[ext_resource type="Script" uid="uid://dbwrtea66wvu3" path="res://scripts/edibles.gd" id="4_7ddre"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nd71p"]
 texture = ExtResource("1_j8ivh")
