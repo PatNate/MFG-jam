@@ -84,7 +84,7 @@ texture = ExtResource("2_fkq31")
 libraries/ = SubResource("AnimationLibrary_i8tpp")
 
 [node name="OpenTime" type="Timer" parent="." unique_id=266321657 groups=["Doors"]]
-wait_time = 5.0
+wait_time = 10.0
 one_shot = true
 
 [connection signal="timeout" from="OpenTime" to="." method="_on_open_time_timeout"]

@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://c0hohmwhwk2gk" path="res://scenes/sweet.tscn" id="1_gl61r"]
 [ext_resource type="PackedScene" uid="uid://ct3ugn3bn2u0y" path="res://scenes/door.tscn" id="2_67cwj"]
 [ext_resource type="PackedScene" uid="uid://kre6i7f8u8sg" path="res://scenes/timer_door.tscn" id="3_y4b8a"]
+[ext_resource type="PackedScene" uid="uid://1s4bf1xhnf3b" path="res://scenes/spikes.tscn" id="4_pg3u4"]
+[ext_resource type="PackedScene" uid="uid://bhk3lbgrp0ryk" path="res://scenes/crate.tscn" id="5_wf1ps"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_bswci"]
 resource_name = "Sweet"
@@ -16,8 +18,18 @@ scenes/1/scene = ExtResource("2_67cwj")
 resource_name = "Timer Door"
 scenes/1/scene = ExtResource("3_y4b8a")
 
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_wf1ps"]
+resource_name = "Spikes"
+scenes/1/scene = ExtResource("4_pg3u4")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_slju0"]
+resource_name = "Crate"
+scenes/1/scene = ExtResource("5_wf1ps")
+
 [resource]
 tile_size = Vector2i(64, 64)
 sources/0 = SubResource("TileSetScenesCollectionSource_bswci")
 sources/1 = SubResource("TileSetScenesCollectionSource_y4b8a")
 sources/2 = SubResource("TileSetScenesCollectionSource_pg3u4")
+sources/3 = SubResource("TileSetScenesCollectionSource_wf1ps")
+sources/4 = SubResource("TileSetScenesCollectionSource_slju0")

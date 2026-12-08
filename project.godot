@@ -29,6 +29,8 @@ Edibles=""
 Sweets=""
 Pies=""
 Doors=""
+Traps=""
+Gramps=""
 
 [input]
 
@@ -47,8 +49,9 @@ delete={
 
 2d_physics/layer_1="Gramps"
 2d_physics/layer_2="Walls"
-2d_physics/layer_3="Stuff the Hurts Gramps"
+2d_physics/layer_3="Stuff that Hurts Gramps"
 2d_physics/layer_4="Stuff for Gramps to Collect"
+2d_physics/layer_5="crate"
 
 [physics]
 

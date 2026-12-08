@@ -21,10 +21,10 @@ offset_left = -3.0
 offset_right = -3.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 30
-theme_override_constants/margin_top = 30
-theme_override_constants/margin_right = 30
-theme_override_constants/margin_bottom = 30
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 40
 
 [node name="Button Container" type="BoxContainer" parent="MarginContainer" unique_id=607945835]
 layout_mode = 2
@@ -47,11 +47,11 @@ size_flags_horizontal = 8
 size_flags_vertical = 4
 text = "Close Doors"
 
-[node name="Button3" type="Button" parent="MarginContainer/Button Container/VBoxContainer" unique_id=2065849658]
+[node name="DisableTraps" type="Button" parent="MarginContainer/Button Container/VBoxContainer" unique_id=2065849658]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
-text = "Button 3"
+text = "Disable Traps"
 
 [node name="Button4" type="Button" parent="MarginContainer/Button Container/VBoxContainer" unique_id=1183349696]
 layout_mode = 2
@@ -67,3 +67,4 @@ text = "Button 5"
 
 [connection signal="pressed" from="MarginContainer/Button Container/VBoxContainer/OpenDoorsButton" to="." method="_on_open_doors_button_pressed"]
 [connection signal="pressed" from="MarginContainer/Button Container/VBoxContainer/CloseDoorsButton" to="." method="_on_close_doors_button_pressed"]
+[connection signal="pressed" from="MarginContainer/Button Container/VBoxContainer/DisableTraps" to="." method="_on_disable_traps_pressed"]

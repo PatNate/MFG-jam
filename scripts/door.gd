@@ -11,6 +11,5 @@ func open():
 
 func close():
 	if doors_open:
-		print("door closing")
 		animation_player.play("Close")
 		doors_open = false

@@ -9,7 +9,6 @@ extends CharacterBody2D
 @onready var cast_right: RayCast2D = $RayCast_right
 
 
-
 var speed = 20.0
 
 const shuffleSpeed = 20.0
@@ -17,6 +16,7 @@ const runSpeed = 35.0
 
 var diabetesLevel = 0.0
 
+var healthPoints = 100.0 #someone (PatNate/Tetra) needs to add dying at some point
 
 var nearestFood: Node
 
@@ -33,7 +33,6 @@ func _process(delta: float) -> void:
 		animation.play("idle")
 
 func _physics_process(delta: float) -> void:
-	#tetra pls make it so that when hit wall he go different direction or something idk
 	#var direction = Input.get_vector("left", "right", "up", "down")
 	#velocity = direction * speed
 
@@ -61,9 +60,16 @@ func _physics_process(delta: float) -> void:
 					velocity = global_position.direction_to(nearestFood.global_position) * speed
 			
 			
-	move_and_slide()
 	
+	if move_and_slide():
+		resolve_collisions()
 
+func resolve_collisions() -> void:
+	for i in get_slide_collision_count():
+		var collision := get_slide_collision(i)
+		var body := collision.get_collider() as MovableObject
+		if body:
+			body.apply_impact(velocity)
 
 func findNearestFood():
 	var surroundingFood :Array = $SurroundEdiblesDetector.get_overlapping_areas()
@@ -105,7 +111,6 @@ func _on_wander_timer_timeout() -> void:
 
 func _on_eating_timer_timeout() -> void:
 	isEating = false
-
 
 func _on_collectibles_detector_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Edibles"):
