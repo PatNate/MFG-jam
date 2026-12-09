@@ -169,8 +169,8 @@ _data = {
 &"walk": SubResource("Animation_ksebh")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ke0wg"]
-size = Vector2(12, 12)
+[sub_resource type="CircleShape2D" id="CircleShape2D_jd3pn"]
+radius = 6.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nd71p"]
 size = Vector2(12, 12)
@@ -200,7 +200,7 @@ libraries/ = SubResource("AnimationLibrary_ksebh")
 
 [node name="WallCollisions" type="CollisionShape2D" parent="." unique_id=374702792]
 z_index = 1
-shape = SubResource("RectangleShape2D_ke0wg")
+shape = SubResource("CircleShape2D_jd3pn")
 
 [node name="CollectiblesDetector" type="Area2D" parent="." unique_id=1766237654]
 collision_layer = 0
@@ -270,6 +270,8 @@ one_shot = true
 
 [node name="SniffTimer" type="Timer" parent="." unique_id=1509430924]
 wait_time = 5.0
+
+[node name="Navigation" type="NavigationAgent2D" parent="." unique_id=1365454878]
 
 [connection signal="area_entered" from="CollectiblesDetector" to="." method="_on_collectibles_detector_area_entered"]
 [connection signal="timeout" from="WanderTimer" to="." method="_on_wander_timer_timeout"]

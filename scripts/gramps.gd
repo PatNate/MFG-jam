@@ -11,8 +11,8 @@ extends CharacterBody2D
 
 var speed = 20.0
 
-const shuffleSpeed = 20.0
-const runSpeed = 40.0
+const shuffleSpeed = 50.0
+const runSpeed = 60.0
 
 var diabetesLevel = 0.0
 
@@ -63,7 +63,10 @@ func _physics_process(delta: float) -> void:
 	elif isExcited:
 		speed = runSpeed
 		isWandering = false
-		velocity = global_position.direction_to(nearestFood.global_position) * speed
+		if nearestFood != null:
+			$Navigation.target_position = nearestFood.global_position
+		#velocity = global_position.direction_to(nearestFood.global_position) * speed
+		velocity = velocity.lerp(global_position.direction_to($Navigation.get_next_path_position()) * speed, delta)
 	elif isWandering:
 		speed = shuffleSpeed
 	

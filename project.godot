@@ -31,6 +31,8 @@ Pies=""
 Doors=""
 Traps=""
 Gramps=""
+"Doesn't Crush"=""
+GrampsNavigation=""
 
 [input]
 
@@ -52,10 +54,12 @@ restart={
 [layer_names]
 
 2d_physics/layer_1="Gramps"
+2d_navigation/layer_1="Gramps Navigation"
 2d_physics/layer_2="Walls"
 2d_physics/layer_3="Stuff that Hurts Gramps"
 2d_physics/layer_4="Stuff for Gramps to Collect"
 2d_physics/layer_5="crate"
+2d_physics/layer_6="Gramps Navigation Collidibles"
 
 [physics]
 
