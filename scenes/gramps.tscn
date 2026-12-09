@@ -252,10 +252,11 @@ debug_color = Color(0.6392157, 0.5254902, 0.047058824, 0.101960786)
 
 [node name="EdiblesDetector" type="RayCast2D" parent="." unique_id=2017731025]
 target_position = Vector2(175, 0)
-collision_mask = 10
+collision_mask = 26
 collide_with_areas = true
 
 [node name="DebugLabel" type="TextEdit" parent="." unique_id=1464914665]
+visible = false
 offset_left = -25.75
 offset_top = -32.0
 offset_right = 30.75
@@ -263,6 +264,15 @@ offset_bottom = -7.0
 theme_override_font_sizes/font_size = 4
 placeholder_text = "grg"
 
+[node name="StopSniffing" type="Timer" parent="." unique_id=14091037]
+wait_time = 1.5
+one_shot = true
+
+[node name="SniffTimer" type="Timer" parent="." unique_id=1509430924]
+wait_time = 5.0
+
 [connection signal="area_entered" from="CollectiblesDetector" to="." method="_on_collectibles_detector_area_entered"]
 [connection signal="timeout" from="WanderTimer" to="." method="_on_wander_timer_timeout"]
 [connection signal="timeout" from="EatingTimer" to="." method="_on_eating_timer_timeout"]
+[connection signal="timeout" from="StopSniffing" to="." method="_on_stop_sniffing_timeout"]
+[connection signal="timeout" from="SniffTimer" to="." method="_on_sniff_timer_timeout"]

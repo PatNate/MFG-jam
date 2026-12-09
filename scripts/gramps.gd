@@ -24,6 +24,7 @@ var nearestFood: Node
 var isWandering :bool = false
 var isExcited :bool = false
 var isEating :bool = false
+var isSniffing :bool = false
 
 func _ready() -> void:
 	animation.play("idle")
@@ -55,6 +56,10 @@ func _physics_process(delta: float) -> void:
 		speed = 0
 		velocity = Vector2.ZERO
 		isExcited = false
+	elif isSniffing:
+		speed = 0
+		velocity = Vector2.ZERO
+		isExcited = false
 	elif isExcited:
 		speed = runSpeed
 		isWandering = false
@@ -68,6 +73,10 @@ func _physics_process(delta: float) -> void:
 		
 		if nearestFood != null:
 			$EdiblesDetector.look_at(nearestFood.global_position)
+			
+			if nearestFood.is_in_group("Pies"):
+				if $SniffTimer.is_stopped():
+					$SniffTimer.start()
 		
 		'''if $EdiblesDetector.is_colliding():
 			print($EdiblesDetector.get_collider())
@@ -156,5 +165,17 @@ func _on_collectibles_detector_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Edibles"):
 		isExcited = false
 		isEating = true
+		isSniffing = false
+		$SniffTimer.stop()
+		$StopSniffing.stop()
 		velocity = Vector2.ZERO
 		$EatingTimer.start()
+
+
+func _on_sniff_timer_timeout() -> void:
+	isSniffing = true
+	$StopSniffing.start()
+
+
+func _on_stop_sniffing_timeout() -> void:
+	isSniffing = false
