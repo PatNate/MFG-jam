@@ -111,12 +111,12 @@ func findNearestFood():
 		if visibleSurroundingSweets.is_empty() and surroundingPies.is_empty():
 			isExcited = false
 		
-		for i in visibleSurroundingSweets:
+		for i in surroundingPies:
 			if global_position.distance_squared_to(i.global_position) < currShortestDistance:
 				currShortestDistance = global_position.distance_squared_to(i.global_position)
 				nearestFood = i
 		
-		for i in surroundingPies:
+		for i in visibleSurroundingSweets:
 			if global_position.distance_squared_to(i.global_position) < currShortestDistance:
 				currShortestDistance = global_position.distance_squared_to(i.global_position)
 				nearestFood = i

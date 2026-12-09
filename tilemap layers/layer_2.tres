@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://kre6i7f8u8sg" path="res://scenes/timer_door.tscn" id="3_y4b8a"]
 [ext_resource type="PackedScene" uid="uid://1s4bf1xhnf3b" path="res://scenes/spikes.tscn" id="4_pg3u4"]
 [ext_resource type="PackedScene" uid="uid://bhk3lbgrp0ryk" path="res://scenes/crate.tscn" id="5_wf1ps"]
+[ext_resource type="PackedScene" uid="uid://b3txwatg3fsq6" path="res://scenes/pie.tscn" id="6_slju0"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_bswci"]
 resource_name = "Sweet"
@@ -26,9 +27,13 @@ scenes/1/scene = ExtResource("4_pg3u4")
 resource_name = "Crate"
 scenes/1/scene = ExtResource("5_wf1ps")
 
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_4poig"]
+scenes/1/scene = ExtResource("6_slju0")
+
 [resource]
 sources/0 = SubResource("TileSetScenesCollectionSource_bswci")
 sources/1 = SubResource("TileSetScenesCollectionSource_y4b8a")
 sources/2 = SubResource("TileSetScenesCollectionSource_pg3u4")
 sources/3 = SubResource("TileSetScenesCollectionSource_wf1ps")
 sources/4 = SubResource("TileSetScenesCollectionSource_slju0")
+sources/7 = SubResource("TileSetScenesCollectionSource_4poig")
