@@ -11,8 +11,8 @@ extends CharacterBody2D
 
 var speed = 20.0
 
-const shuffleSpeed = 50.0
-const runSpeed = 60.0
+const shuffleSpeed = 20.0
+const runSpeed = 40.0
 
 var diabetesLevel = 0.0
 
@@ -56,6 +56,7 @@ func _physics_process(delta: float) -> void:
 		speed = 0
 		velocity = Vector2.ZERO
 		isExcited = false
+		$Navigation.target_position = global_position
 	elif isSniffing:
 		speed = 0
 		velocity = Vector2.ZERO
@@ -69,6 +70,7 @@ func _physics_process(delta: float) -> void:
 		velocity = velocity.lerp(global_position.direction_to($Navigation.get_next_path_position()) * speed, delta)
 	elif isWandering:
 		speed = shuffleSpeed
+		
 	
 	
 	if $SurroundEdiblesDetector.get_overlapping_areas().is_empty() == false and !isEating:
@@ -134,30 +136,7 @@ func findNearestFood():
 				nearestFood = i
 
 func _on_wander_timer_timeout() -> void:
-	var randDirection = randi_range(0 , 3)
-	const UP = 0
-	const RIGHT = 1
-	const DOWN = 2
-	const LEFT = 3
-	if !isExcited and !isEating:
-		if isWandering:
-			$WanderTimer.wait_time = randf_range(1 , 2)
-			velocity = Vector2.ZERO
-			isWandering = false
-			return
-		elif !isWandering:
-			$WanderTimer.wait_time = randf_range(7 , 15)
-			match randDirection:
-				UP:
-					velocity = Vector2(0 , -speed)
-				RIGHT:
-					velocity = Vector2(speed , 0)
-				DOWN:
-					velocity = Vector2(0 , speed)
-				LEFT:
-					velocity = Vector2(-speed , 0)
-			isWandering = true
-			return
+	pass
 	
 
 
