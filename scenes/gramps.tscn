@@ -172,8 +172,8 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_jd3pn"]
 radius = 6.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_nd71p"]
-size = Vector2(12, 12)
+[sub_resource type="CircleShape2D" id="CircleShape2D_4lktd"]
+radius = 6.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xs1xf"]
 radius = 6.0
@@ -210,7 +210,7 @@ collision_mask = 8
 priority = 1
 
 [node name="collision" type="CollisionShape2D" parent="CollectiblesDetector" unique_id=222307837]
-shape = SubResource("RectangleShape2D_nd71p")
+shape = SubResource("CircleShape2D_4lktd")
 debug_color = Color(0.23865789, 0.63717127, 0, 0.41960785)
 
 [node name="OuchieDetector" type="Area2D" parent="." unique_id=1838521174]
@@ -220,22 +220,6 @@ collision_mask = 4
 [node name="OuchieCollisions" type="CollisionShape2D" parent="OuchieDetector" unique_id=1936065464]
 shape = SubResource("CircleShape2D_xs1xf")
 debug_color = Color(0.9810534, 0, 0.3784418, 0.41960785)
-
-[node name="RayCast_up" type="RayCast2D" parent="." unique_id=1210843169]
-visible = false
-target_position = Vector2(0, -13)
-
-[node name="RayCast_down" type="RayCast2D" parent="." unique_id=243033136]
-visible = false
-target_position = Vector2(0, 13)
-
-[node name="RayCast_left" type="RayCast2D" parent="." unique_id=1894918337]
-visible = false
-target_position = Vector2(-13, 0)
-
-[node name="RayCast_right" type="RayCast2D" parent="." unique_id=742811863]
-visible = false
-target_position = Vector2(13, 0)
 
 [node name="WanderTimer" type="Timer" parent="." unique_id=445713879]
 wait_time = 0.5

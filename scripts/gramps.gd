@@ -12,7 +12,7 @@ extends CharacterBody2D
 var speed = 20.0
 
 const shuffleSpeed = 20.0
-const runSpeed = 40.0
+const runSpeed = 80.0
 
 var diabetesLevel = 0.0
 
@@ -145,6 +145,7 @@ func _on_eating_timer_timeout() -> void:
 
 func _on_collectibles_detector_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Edibles"):
+		$Navigation.target_position = global_position
 		isExcited = false
 		isEating = true
 		isSniffing = false

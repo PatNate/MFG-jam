@@ -7,7 +7,7 @@
 size = Vector2(16, 16)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cogka"]
-radius = 8.0
+radius = 7.0
 
 [sub_resource type="Animation" id="Animation_dhs8i"]
 length = 0.001
@@ -64,7 +64,6 @@ region_enabled = true
 region_rect = Rect2(32, 96, 48, 16)
 
 [node name="GrampsDetector" type="Area2D" parent="." unique_id=1279529039 groups=["Edibles", "Pies"]]
-visible = false
 z_index = 2
 collision_layer = 8
 
