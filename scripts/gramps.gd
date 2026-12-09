@@ -29,10 +29,22 @@ func _ready() -> void:
 	animation.play("idle")
 
 func _process(delta: float) -> void:
-	if velocity == Vector2(0, 0):
+	if velocity == Vector2(0, 0) and !isEating:
 		animation.play("idle")
-	if velocity >= Vector2(0, 0):
+		animation.speed_scale = 1
+	elif velocity != Vector2(0, 0) and !isExcited:
 		animation.play("walk")
+		animation.speed_scale = 1
+	elif velocity != Vector2(0, 0) and isExcited:
+		animation.play("walk")
+		animation.speed_scale = 2
+		
+	if velocity.x > 0:
+		$Sprite.flip_h = false
+		$Sprite.offset.x = 4
+	elif velocity.x < 0:
+		$Sprite.flip_h = true
+		$Sprite.offset.x = -4
 
 func _physics_process(delta: float) -> void:
 	#var direction = Input.get_vector("left", "right", "up", "down")

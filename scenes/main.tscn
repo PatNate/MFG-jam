@@ -22,12 +22,11 @@ offset_top = -360.0
 offset_right = 640.0
 offset_bottom = 360.0
 
-[node name="Gramps" parent="." unique_id=1271515021 instance=ExtResource("4_jyhfs")]
-position = Vector2(-484, -240)
-
 [node name="Level 1" parent="." unique_id=1858599491 instance=ExtResource("6_tefeu")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2078964554]
 
+[node name="Gramps" parent="." unique_id=1271515021 instance=ExtResource("4_jyhfs")]
+position = Vector2(-473, -207)
+
 [editable path="UI"]
-[editable path="Gramps"]
