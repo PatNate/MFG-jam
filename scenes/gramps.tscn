@@ -58,7 +58,7 @@ tracks/3/keys = {
 resource_name = "idle"
 length = 0.800020011921227
 loop_mode = 1
-step = 0.2
+step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -183,7 +183,7 @@ radius = 175.0
 
 [node name="Gramps" type="CharacterBody2D" unique_id=1271515021 groups=["Gramps"]]
 z_index = 10
-scale = Vector2(2, 2)
+scale = Vector2(4, 4)
 collision_mask = 18
 motion_mode = 1
 script = ExtResource("1_mobct")
@@ -259,10 +259,11 @@ collision_mask = 10
 collide_with_areas = true
 
 [node name="DebugLabel" type="TextEdit" parent="." unique_id=1464914665]
-offset_left = -80.0
-offset_top = -89.0
-offset_right = 88.0
-offset_bottom = -27.0
+visible = false
+offset_left = -49.75
+offset_top = 17.25
+offset_right = 50.0
+offset_bottom = 79.25
 theme_override_font_sizes/font_size = 10
 placeholder_text = "grg"
 

@@ -23,7 +23,7 @@ offset_right = 640.0
 offset_bottom = 360.0
 
 [node name="Gramps" parent="." unique_id=1271515021 instance=ExtResource("4_jyhfs")]
-position = Vector2(-480, -224)
+position = Vector2(-484, -240)
 
 [node name="Level 1" parent="." unique_id=1858599491 instance=ExtResource("6_tefeu")]
 

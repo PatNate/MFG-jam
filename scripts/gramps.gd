@@ -31,6 +31,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if velocity == Vector2(0, 0):
 		animation.play("idle")
+	if velocity >= Vector2(0, 0):
+		animation.play("walk")
 
 func _physics_process(delta: float) -> void:
 	#var direction = Input.get_vector("left", "right", "up", "down")
@@ -62,7 +64,9 @@ func _physics_process(delta: float) -> void:
 					isExcited = true
 					isWandering = false'''
 			
-			
+		
+	if Input.is_action_just_pressed("restart"):
+		get_tree().reload_current_scene()
 	
 	if move_and_slide():
 		resolve_collisions()

@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bhlqowb4wk7l4" path="res://assets/tiles.png" id="2_fkq31"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ke0wg"]
-size = Vector2(0, 16)
+size = Vector2(16, 16)
 
 [sub_resource type="Animation" id="Animation_qi1oa"]
 resource_name = "Close"
@@ -104,6 +104,7 @@ tracks/0/keys = {
 [sub_resource type="Animation" id="Animation_aeine"]
 resource_name = "Timer"
 loop_mode = 1
+step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -126,14 +127,12 @@ _data = {
 }
 
 [node name="TimerDoor" type="AnimatableBody2D" unique_id=680745317 groups=["Doors"]]
-scale = Vector2(2, 2)
 collision_layer = 2
 script = ExtResource("1_qi1oa")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1410702641]
 visible = false
 z_index = 1
-position = Vector2(-8, 0)
 shape = SubResource("RectangleShape2D_ke0wg")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1857562208]
@@ -145,14 +144,14 @@ wait_time = 10.0
 one_shot = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1863615326]
+z_index = 1
 texture = ExtResource("2_fkq31")
 hframes = 5
-frame = 4
 region_enabled = true
 region_rect = Rect2(64, 64, 80, 16)
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1631070570]
-position = Vector2(2, -7.5)
+position = Vector2(0, 1)
 texture = ExtResource("2_fkq31")
 hframes = 11
 vframes = 2
