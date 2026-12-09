@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://drxlgf7fsl5ou" path="res://scripts/main.gd" id="1_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://cdsh12ih1eqbp" path="res://scenes/ui.tscn" id="1_o5qli"]
-[ext_resource type="Texture2D" uid="uid://c7j7676vshuvj" path="res://assets/layout.png" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://bvl0leycw6m0x" path="res://scenes/gramps.tscn" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://v7hir83hc4pf" path="res://scenes/test_level.tscn" id="6_tefeu"]
 
@@ -22,10 +21,6 @@ offset_left = -640.0
 offset_top = -360.0
 offset_right = 640.0
 offset_bottom = 360.0
-
-[node name="Layout" type="Sprite2D" parent="." unique_id=994456039]
-scale = Vector2(5, 5)
-texture = ExtResource("2_0wfyh")
 
 [node name="Gramps" parent="." unique_id=1271515021 instance=ExtResource("4_jyhfs")]
 position = Vector2(-480, -224)

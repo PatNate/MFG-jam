@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://bvl0leycw6m0x"]
 
 [ext_resource type="Script" uid="uid://d0pqwigpim7wa" path="res://scripts/gramps.gd" id="1_mobct"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mobct"]
-load_path = "res://.godot/imported/old_guy_idle.png-cbd8d7d8a55d6c8e2705a94f10da7158.ctex"
+[ext_resource type="Texture2D" uid="uid://cojgjbmxbhiqt" path="res://assets/gramps.png" id="2_nl88d"]
 
 [sub_resource type="Animation" id="Animation_nl88d"]
 length = 0.001
@@ -18,6 +16,42 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:region_rect")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 96, 24)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(4, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_jd3pn"]
@@ -37,36 +71,129 @@ tracks/0/keys = {
 "update": 1,
 "values": [0, 1, 2, 3]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:region_rect")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 8, 96, 16)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(4, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ksebh"]
+resource_name = "walk"
+length = 0.8
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:region_rect")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(96, 6, 192, 18)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(4, 1)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ksebh"]
 _data = {
 &"RESET": SubResource("Animation_nl88d"),
-&"idle": SubResource("Animation_jd3pn")
+&"idle": SubResource("Animation_jd3pn"),
+&"walk": SubResource("Animation_ksebh")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ke0wg"]
-size = Vector2(50, 50)
+size = Vector2(12, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nd71p"]
-size = Vector2(50, 50)
+size = Vector2(12, 12)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xs1xf"]
-radius = 24.0
+radius = 6.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nl88d"]
-radius = 700.0
+radius = 175.0
 
 [node name="Gramps" type="CharacterBody2D" unique_id=1271515021 groups=["Gramps"]]
 z_index = 10
+scale = Vector2(2, 2)
 collision_mask = 18
 motion_mode = 1
 script = ExtResource("1_mobct")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=369447961]
-scale = Vector2(0.5, 0.5)
-texture = SubResource("CompressedTexture2D_mobct")
+texture = ExtResource("2_nl88d")
+offset = Vector2(4, 0)
 hframes = 4
-region_rect = Rect2(0, 0, 24, 24)
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 24)
 
 [node name="Animation" type="AnimationPlayer" parent="." unique_id=728849040]
 libraries/ = SubResource("AnimationLibrary_ksebh")
@@ -83,7 +210,6 @@ collision_mask = 8
 priority = 1
 
 [node name="collision" type="CollisionShape2D" parent="CollectiblesDetector" unique_id=222307837]
-visible = false
 shape = SubResource("RectangleShape2D_nd71p")
 debug_color = Color(0.23865789, 0.63717127, 0, 0.41960785)
 
@@ -92,20 +218,24 @@ visible = false
 collision_mask = 4
 
 [node name="OuchieCollisions" type="CollisionShape2D" parent="OuchieDetector" unique_id=1936065464]
-visible = false
 shape = SubResource("CircleShape2D_xs1xf")
 debug_color = Color(0.9810534, 0, 0.3784418, 0.41960785)
 
 [node name="RayCast_up" type="RayCast2D" parent="." unique_id=1210843169]
-target_position = Vector2(0, -50)
+visible = false
+target_position = Vector2(0, -13)
 
 [node name="RayCast_down" type="RayCast2D" parent="." unique_id=243033136]
+visible = false
+target_position = Vector2(0, 13)
 
 [node name="RayCast_left" type="RayCast2D" parent="." unique_id=1894918337]
-target_position = Vector2(-50, 0)
+visible = false
+target_position = Vector2(-13, 0)
 
 [node name="RayCast_right" type="RayCast2D" parent="." unique_id=742811863]
-target_position = Vector2(50, 0)
+visible = false
+target_position = Vector2(13, 0)
 
 [node name="WanderTimer" type="Timer" parent="." unique_id=445713879]
 wait_time = 0.5
@@ -124,7 +254,7 @@ shape = SubResource("CircleShape2D_nl88d")
 debug_color = Color(0.6392157, 0.5254902, 0.047058824, 0.101960786)
 
 [node name="EdiblesDetector" type="RayCast2D" parent="." unique_id=2017731025]
-target_position = Vector2(700, 0)
+target_position = Vector2(175, 0)
 collision_mask = 10
 collide_with_areas = true
 
