@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dvvalccbf7lhj"]
+
+[ext_resource type="Script" uid="uid://djxgrgbyxcjgg" path="res://scripts/enemies_base_class.gd" id="1_pyrq5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2c47c"]
+radius = 192.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pyrq5"]
+radius = 40.0
+
+[node name="EnemiesBaseClass" type="Node2D" unique_id=1594253564]
+script = ExtResource("1_pyrq5")
+
+[node name="NearbyEnemyDetectorArea" type="Area2D" parent="." unique_id=265874398]
+collision_layer = 0
+collision_mask = 64
+
+[node name="Collision" type="CollisionShape2D" parent="NearbyEnemyDetectorArea" unique_id=1597894600]
+shape = SubResource("CircleShape2D_2c47c")
+debug_color = Color(0.5635277, 0.5476619, 0.32158068, 0.41960785)
+
+[node name="NearestEnemyFinder" type="RayCast2D" parent="." unique_id=326102420]
+target_position = Vector2(192, 0)
+collision_mask = 64
+collide_with_areas = true
+
+[node name="DetectibleAreaForOtherEnemy" type="Area2D" parent="." unique_id=79584182 groups=["Enemies"]]
+collision_layer = 64
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="DetectibleAreaForOtherEnemy" unique_id=1797407189]
+shape = SubResource("CircleShape2D_pyrq5")
