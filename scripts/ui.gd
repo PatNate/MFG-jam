@@ -7,7 +7,7 @@ func _ready() -> void:
 	update_health_bar()
 
 func hurt_spikes():
-	healthPoints -= 0.25
+	healthPoints -= 0.5
 	update_health_bar()
 
 func hurt():
