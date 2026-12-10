@@ -242,15 +242,6 @@ target_position = Vector2(175, 0)
 collision_mask = 26
 collide_with_areas = true
 
-[node name="DebugLabel" type="TextEdit" parent="." unique_id=1464914665]
-visible = false
-offset_left = -57.0
-offset_top = -68.75
-offset_right = 30.75
-offset_bottom = -7.0
-theme_override_font_sizes/font_size = 4
-placeholder_text = "grg"
-
 [node name="StopSniffing" type="Timer" parent="." unique_id=14091037]
 wait_time = 1.5
 one_shot = true
@@ -263,6 +254,16 @@ debug_enabled = true
 debug_use_custom = true
 debug_path_custom_color = Color(1, 0.17254902, 0.18431373, 0.41960785)
 debug_path_custom_line_width = 2.0
+
+[node name="debug" type="CanvasLayer" parent="." unique_id=642096578]
+
+[node name="DebugLabel" type="TextEdit" parent="debug" unique_id=1464914665]
+offset_left = 65.0
+offset_top = 49.0
+offset_right = 311.25
+offset_bottom = 181.75
+theme_override_font_sizes/font_size = 12
+placeholder_text = "grg"
 
 [connection signal="area_entered" from="CollectiblesDetector" to="." method="_on_collectibles_detector_area_entered"]
 [connection signal="timeout" from="WanderTimer" to="." method="_on_wander_timer_timeout"]

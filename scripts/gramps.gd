@@ -41,7 +41,7 @@ func _process(delta: float) -> void:
 		$Sprite.offset.x = -4
 
 func _physics_process(delta: float) -> void:
-	$DebugLabel.text = "Wandering: " + var_to_str(isWandering) + "\n Excited: " + var_to_str(isExcited) + "\n Eating: " + var_to_str(isEating)
+	$debug/DebugLabel.text = "Wandering: " + var_to_str(isWandering) + "\n Excited: " + var_to_str(isExcited) + "\n Eating: " + var_to_str(isEating) + "\n Sniffing: " + var_to_str(isSniffing)
 
 	if isEating:
 		speed = 0
@@ -61,10 +61,12 @@ func _physics_process(delta: float) -> void:
 		#velocity = velocity.lerp(global_position.direction_to($Navigation.get_next_path_position()) * speed, delta)
 	elif isWandering:
 		speed = shuffleSpeed
-		if $Navigation.target_reached:
-			isWandering = false
-		else:
+		if $Navigation.distance_to_target() > $Navigation.target_desired_distance:
 			velocity = global_position.direction_to($Navigation.get_next_path_position()) * speed
+		else:
+			isWandering = false
+	elif !isWandering:
+		velocity = Vector2.ZERO
 		
 	
 	
@@ -140,6 +142,10 @@ func _on_wander_timer_timeout() -> void:
 		isWandering = true
 		$WanderTimer.wait_time = randf_range(5 , 10)
 		$Navigation.target_position = randPos
+	elif isWandering:
+		isWandering = false
+		velocity = Vector2.ZERO
+		$WanderTimer.wait_time = randf_range(1 , 3)
 	
 
 
