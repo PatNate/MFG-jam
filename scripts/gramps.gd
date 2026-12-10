@@ -87,9 +87,6 @@ func _physics_process(delta: float) -> void:
 					isExcited = true
 					isWandering = false'''
 			
-		
-	if Input.is_action_just_pressed("restart"):
-		get_tree().reload_current_scene()
 	
 	if move_and_slide():
 		resolve_collisions()
@@ -171,3 +168,6 @@ func _on_sniff_timer_timeout() -> void:
 
 func _on_stop_sniffing_timeout() -> void:
 	isSniffing = false
+
+func step_sound():
+	$Step.play()

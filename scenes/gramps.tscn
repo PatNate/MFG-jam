@@ -2,6 +2,21 @@
 
 [ext_resource type="Script" uid="uid://d0pqwigpim7wa" path="res://scripts/gramps.gd" id="1_mobct"]
 [ext_resource type="Texture2D" uid="uid://cojgjbmxbhiqt" path="res://assets/gramps.png" id="2_nl88d"]
+[ext_resource type="AudioStream" uid="uid://cfo73kkjodrcp" path="res://assets/sfx/step1.wav" id="3_gja8k"]
+[ext_resource type="AudioStream" uid="uid://cn3vrhmr62xq6" path="res://assets/sfx/step2.wav" id="4_224ae"]
+[ext_resource type="AudioStream" uid="uid://rryn6er61jf0" path="res://assets/sfx/step11.wav" id="5_u8bkw"]
+[ext_resource type="AudioStream" uid="uid://b05xkesa7s71f" path="res://assets/sfx/step12.wav" id="6_qq412"]
+[ext_resource type="AudioStream" uid="uid://f0w42c45viv8" path="res://assets/sfx/step13.wav" id="7_3agun"]
+[ext_resource type="AudioStream" uid="uid://di3fv65lb8cgt" path="res://assets/sfx/step14.wav" id="8_6a4d6"]
+[ext_resource type="AudioStream" uid="uid://cak6k6rxe4cf7" path="res://assets/sfx/step15.wav" id="9_o1jyl"]
+[ext_resource type="AudioStream" uid="uid://bqvrcwwmffoex" path="res://assets/sfx/step3.wav" id="10_k8maw"]
+[ext_resource type="AudioStream" uid="uid://c7147j72uaepo" path="res://assets/sfx/step4.wav" id="11_bbdw1"]
+[ext_resource type="AudioStream" uid="uid://ba0fk0ty7j2hk" path="res://assets/sfx/step5.wav" id="12_7tc55"]
+[ext_resource type="AudioStream" uid="uid://dpsjdb1q001xn" path="res://assets/sfx/step6.wav" id="13_0rsnl"]
+[ext_resource type="AudioStream" uid="uid://cr7ps0jar5uhq" path="res://assets/sfx/step7.wav" id="14_0d8sv"]
+[ext_resource type="AudioStream" uid="uid://cn2mflaj5g2wu" path="res://assets/sfx/step8.wav" id="15_ypjj5"]
+[ext_resource type="AudioStream" uid="uid://tko4c1nab5q7" path="res://assets/sfx/step9.wav" id="16_w2lgn"]
+[ext_resource type="AudioStream" uid="uid://r8fdy2d1icar" path="res://assets/sfx/step10.wav" id="17_sjh8k"]
 
 [sub_resource type="Animation" id="Animation_nl88d"]
 length = 0.001
@@ -161,6 +176,23 @@ tracks/3/keys = {
 "update": 0,
 "values": [Vector2(4, 1)]
 }
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.1, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"step_sound"
+}, {
+"args": [],
+"method": &"step_sound"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ksebh"]
 _data = {
@@ -180,6 +212,24 @@ radius = 6.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nl88d"]
 radius = 175.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ke0wg"]
+streams_count = 15
+stream_0/stream = ExtResource("3_gja8k")
+stream_1/stream = ExtResource("4_224ae")
+stream_2/stream = ExtResource("10_k8maw")
+stream_3/stream = ExtResource("11_bbdw1")
+stream_4/stream = ExtResource("12_7tc55")
+stream_5/stream = ExtResource("13_0rsnl")
+stream_6/stream = ExtResource("14_0d8sv")
+stream_7/stream = ExtResource("15_ypjj5")
+stream_8/stream = ExtResource("16_w2lgn")
+stream_9/stream = ExtResource("17_sjh8k")
+stream_10/stream = ExtResource("5_u8bkw")
+stream_11/stream = ExtResource("6_qq412")
+stream_12/stream = ExtResource("7_3agun")
+stream_13/stream = ExtResource("8_6a4d6")
+stream_14/stream = ExtResource("9_o1jyl")
 
 [node name="Gramps" type="CharacterBody2D" unique_id=1271515021 groups=["Gramps"]]
 z_index = 10
@@ -264,6 +314,10 @@ offset_right = 311.25
 offset_bottom = 181.75
 theme_override_font_sizes/font_size = 12
 placeholder_text = "grg"
+
+[node name="Step" type="AudioStreamPlayer2D" parent="." unique_id=151167399]
+stream = SubResource("AudioStreamRandomizer_ke0wg")
+volume_db = 10.0
 
 [connection signal="area_entered" from="CollectiblesDetector" to="." method="_on_collectibles_detector_area_entered"]
 [connection signal="timeout" from="WanderTimer" to="." method="_on_wander_timer_timeout"]
