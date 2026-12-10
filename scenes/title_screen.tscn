@@ -35,9 +35,9 @@ tracks/0/keys = {
 "values": [Vector2(0, 0), Vector2(0, 5000), Vector2(0, 5000), Vector2(0, 0)]
 }
 
-[sub_resource type="Animation" id="Animation_dc4i4"]
-resource_name = "no_credits"
-length = 5.0
+[sub_resource type="Animation" id="Animation_e54dn"]
+resource_name = "no_more_credits"
+length = 19.0333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -45,7 +45,7 @@ tracks/0/path = NodePath("Camera:offset")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1, 4.9, 5),
+"times": PackedFloat32Array(0, 8.55, 19, 19.033333),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(0, 1425), Vector2(0, 1425), Vector2(0, 0)]
@@ -55,7 +55,7 @@ tracks/0/keys = {
 _data = {
 &"RESET": SubResource("Animation_mgrm8"),
 &"credits": SubResource("Animation_s4lrb"),
-&"no_credits": SubResource("Animation_dc4i4")
+&"no_more_credits": SubResource("Animation_e54dn")
 }
 
 [node name="Title Screen" type="Control" unique_id=773536917]
@@ -122,7 +122,6 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="CreditsTimer" type="Timer" parent="Credits" unique_id=384446352]
-wait_time = 15.0
 
 [node name="CreditsPlayer" type="AnimationPlayer" parent="Credits" unique_id=1013672987]
 root_node = NodePath("../..")

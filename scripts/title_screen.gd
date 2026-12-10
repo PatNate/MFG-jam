@@ -4,33 +4,55 @@ extends Control
 @onready var credits_timer: Timer = $Credits/CreditsTimer
 
 var playing_credits = false
-var credits_counter = 10
+var credits_counter = 0
+var default_credits_time = 31.0
+var no_more_credits_time = 19.03
+
 
 func _on_texture_button_pressed() -> void:
 	print(credits_counter)
 	if !playing_credits:
-		if credits_counter == 10:
-			no_more_credits()
-			credits_player.play("no_credits")
-			credits_counter += 1
-			pass
-		credits_player.play("credits")
-		playing_credits = true
-		credits_timer.start()
 		credits_counter += 1
-		
-	else:
-		pass
+		playing_credits = true
+		if credits_counter == 11:
+			no_more_credits()
+		else:
+			default_credits()
 
 func _on_credits_finished() -> void:
 	playing_credits = false
 
+func default_credits():
+	credits_player.play("credits")
+	credits_timer.wait_time == default_credits_time
+	credits_timer.start()
+	$Credits/Label.text = "
+	insert default credits
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	BOTTOM TEXT
+	"
+
 func no_more_credits():
-	$Credits/Label.text = "You dont need to see the credits again
+	credits_timer.wait_time == no_more_credits_time
+	credits_timer.start()
+	credits_player.play("no_more_credits")
+	$Credits/Label.text = "
+	You dont need to see the credits again
 	
 	for you have already seen them 10 whole times
 	
-	you know what role PatNate played and how Tetra is to blame for the missing buttons
+	you know what role PatNate played and how Tetra is to blame for the missing UI buttons
 	
 	
 	

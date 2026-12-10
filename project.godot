@@ -35,6 +35,10 @@ Gramps=""
 GrampsNavigation=""
 UI=""
 
+[gui]
+
+theme/default_font_antialiasing=0
+
 [input]
 
 Lclick={
