@@ -83,5 +83,13 @@ wait_time = 5.0
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2054745102]
 libraries/ = SubResource("AnimationLibrary_kd5gq")
 
+[node name="Button" type="Button" parent="." unique_id=1625696850]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+flat = true
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="DeactivatedTime" to="." method="_on_deactivated_time_timeout"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

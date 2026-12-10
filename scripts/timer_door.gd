@@ -8,7 +8,6 @@ func open():
 	if !doors_open:
 		animation_player.play("Open")
 		$OpenTime.start()
-		close()
 		doors_open = true
 
 func close():
@@ -18,3 +17,9 @@ func close():
 
 func _on_open_time_timeout() -> void:
 	close()
+
+func _on_button_pressed() -> void:
+		if !doors_open:
+			get_tree().call_group("Doors", "open")
+		else:
+			get_tree().call_group("Doors", "close")

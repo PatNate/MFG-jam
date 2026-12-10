@@ -9,7 +9,7 @@ const runSpeed = 80.0
 
 var diabetesLevel = 0.0
 
-var healthPoints = 90.0 #someone (PatNate/Tetra) needs to add dying at some point
+var healthPoints = 6.0 #someone (PatNate/Tetra) needs to add dying at some point
 
 var nearestFood: Node
 

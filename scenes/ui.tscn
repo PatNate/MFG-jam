@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://vimxl37k2xyg" path="res://scripts/ui.gd" id="1_nt7q6"]
 [ext_resource type="Texture2D" uid="uid://c2oy26ksj67kp" path="res://assets/heart_placeholder.png" id="2_x4jx1"]
-[ext_resource type="Theme" uid="uid://crqbeajf1c1jk" path="res://assets/Default_theme.tres" id="3_yev5y"]
 
 [node name="UI" type="Control" unique_id=186203482 groups=["UI"]]
 z_index = 50
@@ -42,37 +41,3 @@ theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 40
-
-[node name="Button Container" type="BoxContainer" parent="MarginContainer" unique_id=607945835]
-layout_mode = 2
-size_flags_horizontal = 8
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Button Container" unique_id=1529901113]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="OpenDoorsButton" type="Button" parent="MarginContainer/Button Container/VBoxContainer" unique_id=306710358]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-theme = ExtResource("3_yev5y")
-text = "Open Doors"
-
-[node name="CloseDoorsButton" type="Button" parent="MarginContainer/Button Container/VBoxContainer" unique_id=1134285765]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-theme = ExtResource("3_yev5y")
-text = "Close Doors"
-
-[node name="DisableTraps" type="Button" parent="MarginContainer/Button Container/VBoxContainer" unique_id=2065849658]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-theme = ExtResource("3_yev5y")
-text = "Disable Traps"
-
-[connection signal="pressed" from="MarginContainer/Button Container/VBoxContainer/OpenDoorsButton" to="." method="_on_open_doors_button_pressed"]
-[connection signal="pressed" from="MarginContainer/Button Container/VBoxContainer/CloseDoorsButton" to="." method="_on_close_doors_button_pressed"]
-[connection signal="pressed" from="MarginContainer/Button Container/VBoxContainer/DisableTraps" to="." method="_on_disable_traps_pressed"]

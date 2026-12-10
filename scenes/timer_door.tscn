@@ -158,4 +158,12 @@ vframes = 2
 region_enabled = true
 region_rect = Rect2(0, 80, 144, 32)
 
+[node name="Button" type="Button" parent="." unique_id=466249603]
+offset_left = -9.0
+offset_top = -7.0
+offset_right = 9.0
+offset_bottom = 7.0
+flat = true
+
 [connection signal="timeout" from="OpenTime" to="." method="_on_open_time_timeout"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

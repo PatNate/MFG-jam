@@ -150,3 +150,12 @@ region_rect = Rect2(64, 64, 80, 16)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1604784833]
 libraries/ = SubResource("AnimationLibrary_83dcw")
+
+[node name="Button" type="Button" parent="." unique_id=1620887945]
+offset_left = -9.0
+offset_top = -7.0
+offset_right = 9.0
+offset_bottom = 7.0
+flat = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

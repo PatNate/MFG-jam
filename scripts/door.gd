@@ -13,3 +13,9 @@ func close():
 	if doors_open:
 		animation_player.play("Close")
 		doors_open = false
+
+func _on_button_pressed() -> void:
+		if !doors_open:
+			get_tree().call_group("Doors", "open")
+		else:
+			get_tree().call_group("Doors", "close")
