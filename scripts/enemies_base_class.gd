@@ -16,13 +16,14 @@ func scanForNearEnemy():
 	var visibleSurrEnemies :Array = []
 	
 	for i in surroundingEnemies:
-		$NearestEnemyFinder.look_at(i.global_position)
-		$NearestEnemyFinder.force_raycast_update()
-		if $NearestEnemyFinder.is_colliding():
-			if $NearestEnemyFinder.get_collider() != null:
-				if $NearestEnemyFinder.get_collider().is_in_group("Enemies"):
-					isIsolated = false
-					visibleSurrEnemies.append(i)
-					
-		if visibleSurrEnemies.is_empty():
-			isIsolated = true
+		if i != $DetectibleAreaForOtherEnemy:
+			$NearestEnemyFinder.look_at(i.global_position)
+			$NearestEnemyFinder.force_raycast_update()
+			if $NearestEnemyFinder.is_colliding():
+				if $NearestEnemyFinder.get_collider() != null:
+					if $NearestEnemyFinder.get_collider().is_in_group("Enemies"):
+						isIsolated = false
+						visibleSurrEnemies.append(i)
+						
+			if visibleSurrEnemies.is_empty():
+				isIsolated = true
