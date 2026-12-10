@@ -16,7 +16,13 @@ grow_horizontal = 1
 grow_vertical = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="MarginContainer" parent="UI" index="0" unique_id=39075954]
+[node name="HealthBar" parent="UI" index="0" unique_id=555224062]
+offset_left = 534.0
+offset_top = -87.0
+offset_right = 582.0
+offset_bottom = -71.0
+
+[node name="MarginContainer" parent="UI" index="1" unique_id=39075954]
 offset_left = -640.0
 offset_top = -360.0
 offset_right = 640.0

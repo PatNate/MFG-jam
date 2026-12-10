@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://b2p2nhlg8o6ro"]
+
+[ext_resource type="Theme" uid="uid://crqbeajf1c1jk" path="res://assets/Default_theme.tres" id="1_fgkus"]
+[ext_resource type="Script" uid="uid://dhrg4rdt406td" path="res://scripts/title_screen.gd" id="1_s4lrb"]
+[ext_resource type="Texture2D" uid="uid://biy1bflxc2lp7" path="res://assets/pfps/PFPs.png" id="2_sa3yf"]
+
+[node name="Title Screen" type="Control" unique_id=773536917]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+script = ExtResource("1_s4lrb")
+
+[node name="Margins" type="MarginContainer" parent="." unique_id=482035299]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -646.0
+offset_top = -360.0
+offset_right = -640.0
+offset_bottom = -360.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 887
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Container" type="VBoxContainer" parent="Margins" unique_id=169326526]
+layout_mode = 2
+alignment = 2
+
+[node name="Credits" type="Label" parent="Margins/Container" unique_id=195854524]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("1_fgkus")
+theme_override_font_sizes/font_size = 128
+text = "CREDITS"
+horizontal_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="Margins/Container" unique_id=2121333085]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme = ExtResource("1_fgkus")
+texture_normal = ExtResource("2_sa3yf")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=693879496]
+
+[connection signal="pressed" from="Margins/Container/TextureButton" to="." method="_on_texture_button_pressed"]

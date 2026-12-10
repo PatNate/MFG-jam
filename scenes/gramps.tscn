@@ -244,8 +244,8 @@ collide_with_areas = true
 
 [node name="DebugLabel" type="TextEdit" parent="." unique_id=1464914665]
 visible = false
-offset_left = -25.75
-offset_top = -32.0
+offset_left = -57.0
+offset_top = -68.75
 offset_right = 30.75
 offset_bottom = -7.0
 theme_override_font_sizes/font_size = 4
@@ -261,7 +261,7 @@ wait_time = 5.0
 [node name="Navigation" type="NavigationAgent2D" parent="." unique_id=1365454878]
 debug_enabled = true
 debug_use_custom = true
-debug_path_custom_color = Color(0.9999998, 0.17369914, 0.18301988, 1)
+debug_path_custom_color = Color(1, 0.17254902, 0.18431373, 0.41960785)
 debug_path_custom_line_width = 2.0
 
 [connection signal="area_entered" from="CollectiblesDetector" to="." method="_on_collectibles_detector_area_entered"]

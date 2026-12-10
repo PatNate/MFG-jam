@@ -8,7 +8,8 @@ var spikes_disabled = false
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Gramps"):
-		body.healthPoints -= 5
+		body.healthPoints -= 15.0
+		get_tree().call_group("UI", "hurt")
 		print(body.healthPoints)
 
 func disable():

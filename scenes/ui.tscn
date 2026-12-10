@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://cdsh12ih1eqbp"]
 
 [ext_resource type="Script" uid="uid://vimxl37k2xyg" path="res://scripts/ui.gd" id="1_nt7q6"]
+[ext_resource type="Texture2D" uid="uid://c2oy26ksj67kp" path="res://assets/heart_placeholder.png" id="2_x4jx1"]
+[ext_resource type="Theme" uid="uid://crqbeajf1c1jk" path="res://assets/Default_theme.tres" id="3_yev5y"]
 
-[node name="UI" type="Control" unique_id=186203482]
+[node name="UI" type="Control" unique_id=186203482 groups=["UI"]]
 z_index = 50
 layout_mode = 3
 anchors_preset = 15
@@ -11,6 +13,21 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_nt7q6")
+
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=555224062]
+layout_mode = 0
+offset_left = 1171.0
+offset_top = 273.0
+offset_right = 1219.0
+offset_bottom = 289.0
+scale = Vector2(2, 2)
+size_flags_horizontal = 8
+size_flags_vertical = 4
+max_value = 90.0
+step = 15.0
+value = 45.0
+fill_mode = 1
+texture_progress = ExtResource("2_x4jx1")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=39075954]
 layout_mode = 1
@@ -39,31 +56,22 @@ size_flags_vertical = 4
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
+theme = ExtResource("3_yev5y")
 text = "Open Doors"
 
 [node name="CloseDoorsButton" type="Button" parent="MarginContainer/Button Container/VBoxContainer" unique_id=1134285765]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
+theme = ExtResource("3_yev5y")
 text = "Close Doors"
 
 [node name="DisableTraps" type="Button" parent="MarginContainer/Button Container/VBoxContainer" unique_id=2065849658]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
+theme = ExtResource("3_yev5y")
 text = "Disable Traps"
-
-[node name="Button4" type="Button" parent="MarginContainer/Button Container/VBoxContainer" unique_id=1183349696]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-text = "Button 4"
-
-[node name="Button5" type="Button" parent="MarginContainer/Button Container/VBoxContainer" unique_id=229336126]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-text = "Button 5"
 
 [connection signal="pressed" from="MarginContainer/Button Container/VBoxContainer/OpenDoorsButton" to="." method="_on_open_doors_button_pressed"]
 [connection signal="pressed" from="MarginContainer/Button Container/VBoxContainer/CloseDoorsButton" to="." method="_on_close_doors_button_pressed"]

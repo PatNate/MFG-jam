@@ -2,13 +2,6 @@ extends CharacterBody2D
 
 @onready var animation: AnimationPlayer = $Animation
 
-#raycasts
-@onready var cast_up: RayCast2D = $RayCast_up
-@onready var cast_down: RayCast2D = $RayCast_down
-@onready var cast_left: RayCast2D = $RayCast_left
-@onready var cast_right: RayCast2D = $RayCast_right
-
-
 var speed = 20.0
 
 const shuffleSpeed = 20.0
@@ -16,7 +9,7 @@ const runSpeed = 80.0
 
 var diabetesLevel = 0.0
 
-var healthPoints = 100.0 #someone (PatNate/Tetra) needs to add dying at some point
+var healthPoints = 90.0 #someone (PatNate/Tetra) needs to add dying at some point
 
 var nearestFood: Node
 
@@ -48,8 +41,6 @@ func _process(delta: float) -> void:
 		$Sprite.offset.x = -4
 
 func _physics_process(delta: float) -> void:
-	#var direction = Input.get_vector("left", "right", "up", "down")
-	#velocity = direction * speed
 	$DebugLabel.text = "Wandering: " + var_to_str(isWandering) + "\n Excited: " + var_to_str(isExcited) + "\n Eating: " + var_to_str(isEating)
 
 	if isEating:

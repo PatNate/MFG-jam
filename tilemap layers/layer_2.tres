@@ -28,6 +28,7 @@ resource_name = "Crate"
 scenes/1/scene = ExtResource("5_wf1ps")
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_4poig"]
+resource_name = "Pie"
 scenes/1/scene = ExtResource("6_slju0")
 
 [resource]
