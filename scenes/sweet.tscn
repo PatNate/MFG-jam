@@ -9,7 +9,7 @@ size = Vector2(14, 14)
 [sub_resource type="CircleShape2D" id="CircleShape2D_cogka"]
 radius = 6.0
 
-[node name="Sweet" type="CharacterBody2D" unique_id=1468038008 groups=["Sweets"]]
+[node name="Sweet" type="CharacterBody2D" unique_id=1468038008 groups=["Edibles", "Sweets"]]
 collision_layer = 8
 collision_mask = 18
 script = ExtResource("1_4lktd")

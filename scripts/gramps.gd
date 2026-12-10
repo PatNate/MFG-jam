@@ -47,20 +47,24 @@ func _physics_process(delta: float) -> void:
 		speed = 0
 		velocity = Vector2.ZERO
 		isExcited = false
-		$Navigation.target_position = global_position
+		#$Navigation.target_position = global_position
 	elif isSniffing:
 		speed = 0
 		velocity = Vector2.ZERO
 		isExcited = false
 	elif isExcited:
 		speed = runSpeed
-		isWandering = false
+		#isWandering = false
 		if nearestFood != null:
 			$Navigation.target_position = nearestFood.global_position
-		#velocity = global_position.direction_to(nearestFood.global_position) * speed
-		velocity = velocity.lerp(global_position.direction_to($Navigation.get_next_path_position()) * speed, delta)
+			velocity = global_position.direction_to($Navigation.get_next_path_position()) * speed
+		#velocity = velocity.lerp(global_position.direction_to($Navigation.get_next_path_position()) * speed, delta)
 	elif isWandering:
 		speed = shuffleSpeed
+		if $Navigation.target_reached:
+			isWandering = false
+		else:
+			velocity = global_position.direction_to($Navigation.get_next_path_position()) * speed
 		
 	
 	
@@ -110,9 +114,11 @@ func findNearestFood():
 					if $EdiblesDetector.get_collider().is_in_group("Sweets"):
 						visibleSurroundingSweets.append(i)
 						isExcited = true
+						isWandering = false
 			if i.is_in_group("Pies"):
 				surroundingPies.append(i)
 				isExcited = true
+				isWandering = false
 		if visibleSurroundingSweets.is_empty() and surroundingPies.is_empty():
 			isExcited = false
 		
@@ -127,7 +133,13 @@ func findNearestFood():
 				nearestFood = i
 
 func _on_wander_timer_timeout() -> void:
-	pass
+	var randPos :Vector2
+	randPos.x = randf_range(global_position.x + 60, global_position.x - 60)
+	randPos.y = randf_range(global_position.y + 60, global_position.y - 60)
+	if !isExcited and !isEating and !isWandering:
+		isWandering = true
+		$WanderTimer.wait_time = randf_range(5 , 10)
+		$Navigation.target_position = randPos
 	
 
 
