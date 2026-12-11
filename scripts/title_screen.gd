@@ -31,6 +31,8 @@ func _on_credits_finished() -> void:
 	playing_credits = false
 
 func default_credits():
+	for i in [$"0",$"2",$"3",$"4",$"5",$"6",$"7",$"8",$"9",$"10"]:
+		pass
 	credits_player.play("credits")
 	credits_timer.wait_time == default_credits_time
 	credits_timer.start()
@@ -87,57 +89,7 @@ Twaz
 
 
 And now for some random 
-screenshots from our dev discord server
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-BOTTOM TEXT
-"
+screenshots from our dev discord server"
 
 func no_more_credits():
 	credits_timer.wait_time == no_more_credits_time
@@ -145,12 +97,21 @@ func no_more_credits():
 	credits_player.play("no_more_credits")
 	$Credits/Images.hide()
 	$Credits/Label.text = "
+	
+	
+	
+	
+	
 	You dont need to see the credits again
 	
 	for you have already seen them 10 whole times
 	
 	you know what role PatNate played and how Tetra is to blame for the missing UI buttons
 	
+	and about the increased efficiency of our team
 	
 	
+	
+	
+	if you really want though you can watch them again i don't actually care lol
 	"

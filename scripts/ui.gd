@@ -38,3 +38,4 @@ func update_bars():
 
 func _on_diabetes_hurt_timeout() -> void:
 	DiabetesCanHurt = true
+	update_bars()

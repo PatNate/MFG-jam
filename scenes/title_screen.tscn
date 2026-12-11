@@ -232,56 +232,19 @@ Twaz
 
 And now for some random
 screenshots from our dev discord server
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-BOTTOM TEXT"
+"
 horizontal_alignment = 1
+
+[node name="BOTTOM TEXT" type="Label" parent="Credits" unique_id=1173544100]
+layout_mode = 0
+offset_top = 4902.0
+offset_right = 1280.0
+offset_bottom = 4960.0
+theme = ExtResource("1_fgkus")
+theme_override_font_sizes/font_size = 128
+text = "BOTTOM TEXT"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Images" type="Node2D" parent="Credits" unique_id=428162244]
 
