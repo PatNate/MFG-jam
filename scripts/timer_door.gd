@@ -4,9 +4,6 @@ extends AnimatableBody2D
 
 var doors_open :bool = false
 
-func _ready() -> void:
-	$AnimationPlayer.play("Timer")
-
 func open():
 	if !doors_open:
 		animation_player.play("Open")
