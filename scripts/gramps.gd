@@ -25,13 +25,12 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if velocity == Vector2(0, 0) and !isEating:
 		animation.play("idle")
-		animation.speed_scale = 1
+	elif isEating:
+		animation.play("eat")
 	elif velocity != Vector2(0, 0) and !isExcited:
 		animation.play("walk")
-		animation.speed_scale = 1
 	elif velocity != Vector2(0, 0) and isExcited:
-		animation.play("walk")
-		animation.speed_scale = 2
+		animation.play("excited")
 		
 	if velocity.x > 0:
 		$Sprite.flip_h = false

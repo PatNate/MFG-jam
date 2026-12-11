@@ -34,7 +34,7 @@ tracks/0/keys = {
 }
 tracks/1/type = "value"
 tracks/1/imported = false
-tracks/1/enabled = true
+tracks/1/enabled = false
 tracks/1/path = NodePath("Sprite:hframes")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
@@ -46,7 +46,7 @@ tracks/1/keys = {
 }
 tracks/2/type = "value"
 tracks/2/imported = false
-tracks/2/enabled = true
+tracks/2/enabled = false
 tracks/2/path = NodePath("Sprite:region_rect")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
@@ -58,7 +58,7 @@ tracks/2/keys = {
 }
 tracks/3/type = "value"
 tracks/3/imported = false
-tracks/3/enabled = true
+tracks/3/enabled = false
 tracks/3/path = NodePath("Sprite:offset")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
@@ -68,6 +68,63 @@ tracks/3/keys = {
 "update": 0,
 "values": [Vector2(4, 0)]
 }
+
+[sub_resource type="Animation" id="Animation_gja8k"]
+resource_name = "eat"
+length = 1.000020014901459
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [45, 46, 47, 48, 49]
+}
+
+[sub_resource type="Animation" id="Animation_224ae"]
+resource_name = "excited"
+length = 0.4
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [32, 33, 34, 35]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"step_sound"
+}, {
+"args": [],
+"method": &"step_sound"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_u8bkw"]
+resource_name = "hurt"
+step = 0.1
 
 [sub_resource type="Animation" id="Animation_jd3pn"]
 resource_name = "idle"
@@ -88,7 +145,7 @@ tracks/0/keys = {
 }
 tracks/1/type = "value"
 tracks/1/imported = false
-tracks/1/enabled = true
+tracks/1/enabled = false
 tracks/1/path = NodePath("Sprite:hframes")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
@@ -100,7 +157,7 @@ tracks/1/keys = {
 }
 tracks/2/type = "value"
 tracks/2/imported = false
-tracks/2/enabled = true
+tracks/2/enabled = false
 tracks/2/path = NodePath("Sprite:region_rect")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
@@ -123,6 +180,10 @@ tracks/3/keys = {
 "values": [Vector2(4, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_qq412"]
+resource_name = "sniff"
+step = 0.1
+
 [sub_resource type="Animation" id="Animation_ksebh"]
 resource_name = "walk"
 length = 0.8
@@ -138,11 +199,11 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7]
+"values": [4, 5, 6, 7, 8, 9, 10, 11]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
-tracks/1/enabled = true
+tracks/1/enabled = false
 tracks/1/path = NodePath("Sprite:hframes")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
@@ -154,7 +215,7 @@ tracks/1/keys = {
 }
 tracks/2/type = "value"
 tracks/2/imported = false
-tracks/2/enabled = true
+tracks/2/enabled = false
 tracks/2/path = NodePath("Sprite:region_rect")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
@@ -197,7 +258,11 @@ tracks/4/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ksebh"]
 _data = {
 &"RESET": SubResource("Animation_nl88d"),
+&"eat": SubResource("Animation_gja8k"),
+&"excited": SubResource("Animation_224ae"),
+&"hurt": SubResource("Animation_u8bkw"),
 &"idle": SubResource("Animation_jd3pn"),
+&"sniff": SubResource("Animation_qq412"),
 &"walk": SubResource("Animation_ksebh")
 }
 
@@ -241,8 +306,7 @@ script = ExtResource("1_mobct")
 [node name="Sprite" type="Sprite2D" parent="." unique_id=369447961]
 texture = ExtResource("2_nl88d")
 offset = Vector2(4, 0)
-hframes = 4
-region_enabled = true
+hframes = 53
 region_rect = Rect2(0, 0, 96, 24)
 
 [node name="Animation" type="AnimationPlayer" parent="." unique_id=728849040]
