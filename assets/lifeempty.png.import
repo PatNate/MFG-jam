@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2oy26ksj67kp"
-path="res://.godot/imported/heart_placeholder.png-34e0e55839d583d141183f8e2144a0e1.ctex"
+uid="uid://ch37ed77puswa"
+path="res://.godot/imported/lifeempty.png-8ac024082838777374d90b45b1e40f4d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/heart_placeholder.png"
-dest_files=["res://.godot/imported/heart_placeholder.png-34e0e55839d583d141183f8e2144a0e1.ctex"]
+source_file="res://assets/lifeempty.png"
+dest_files=["res://.godot/imported/lifeempty.png-8ac024082838777374d90b45b1e40f4d.ctex"]
 
 [params]
 

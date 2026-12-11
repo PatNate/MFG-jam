@@ -26,27 +26,96 @@ func default_credits():
 	credits_player.play("credits")
 	credits_timer.wait_time == default_credits_time
 	credits_timer.start()
+	$Credits/Images.show()
 	$Credits/Label.text = "
-	insert default credits
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	BOTTOM TEXT
-	"
+
+[font_size=512]CREDITS[/font_size]
+
+
+[b]Devs[/b] 
+
+
+PatNate
+
+Tetra
+
+
+[b]Ideas[/b] 
+
+
+NeoKnight
+
+PatNate
+
+Twaz
+
+Tetra
+
+Appletar
+
+
+[b]Art[/b] 
+
+
+Twaz
+
+Appletar
+
+
+[b]Testing[/b] 
+
+
+Appletar
+
+PatNate
+
+Tetra
+
+
+[b]SFX/Music[/b] 
+
+
+Twaz
+
+
+And now for some screenshots
+from our dev discord server
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+BOTTOM TEXT
+"
 
 func no_more_credits():
 	credits_timer.wait_time == no_more_credits_time
 	credits_timer.start()
 	credits_player.play("no_more_credits")
+	$Credits/Images.hide()
 	$Credits/Label.text = "
 	You dont need to see the credits again
 	

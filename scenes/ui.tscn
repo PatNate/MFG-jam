@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://cdsh12ih1eqbp"]
 
 [ext_resource type="Script" uid="uid://vimxl37k2xyg" path="res://scripts/ui.gd" id="1_nt7q6"]
-[ext_resource type="Texture2D" uid="uid://c2oy26ksj67kp" path="res://assets/heart_placeholder.png" id="2_x4jx1"]
+[ext_resource type="Texture2D" uid="uid://ch37ed77puswa" path="res://assets/lifeempty.png" id="2_yev5y"]
+[ext_resource type="Texture2D" uid="uid://b2gyub8nd4v47" path="res://assets/lifefull.png" id="3_gdt2y"]
 
 [node name="UI" type="Control" unique_id=186203482 groups=["UI"]]
 z_index = 50
@@ -15,29 +16,16 @@ script = ExtResource("1_nt7q6")
 
 [node name="HealthBar" type="TextureProgressBar" parent="." unique_id=555224062]
 layout_mode = 0
-offset_left = 1171.0
-offset_top = 273.0
-offset_right = 1219.0
-offset_bottom = 289.0
+offset_left = 1154.0
+offset_top = 30.0
+offset_right = 1202.0
+offset_bottom = 46.0
 scale = Vector2(2, 2)
 size_flags_horizontal = 8
 size_flags_vertical = 4
 max_value = 6.0
 step = 0.5
-value = 1.0
+value = 3.0
 fill_mode = 1
-texture_progress = ExtResource("2_x4jx1")
-
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=39075954]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -3.0
-offset_right = -3.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 40
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 40
+texture_under = ExtResource("2_yev5y")
+texture_progress = ExtResource("3_gdt2y")

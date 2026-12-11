@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://crqbeajf1c1jk"]
 
-[ext_resource type="FontFile" uid="uid://ck4o0xpkx3iox" path="res://assets/OSPixelSans.ttf" id="1_73kpl"]
+[ext_resource type="FontFile" uid="uid://ck4o0xpkx3iox" path="res://assets/themes/OSPixelSans.ttf" id="1_73kpl"]
 
 [resource]
 default_font = ExtResource("1_73kpl")

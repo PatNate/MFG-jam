@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://ck4o0xpkx3iox"
-path="res://.godot/imported/OSPixelSans.ttf-16c4cdd314330fcde0190a7fb598d263.fontdata"
+path="res://.godot/imported/OSPixelSans.ttf-276565352ea4f2b9d597943a186e2b10.fontdata"
 
 [deps]
 
-source_file="res://assets/OSPixelSans.ttf"
-dest_files=["res://.godot/imported/OSPixelSans.ttf-16c4cdd314330fcde0190a7fb598d263.fontdata"]
+source_file="res://assets/themes/OSPixelSans.ttf"
+dest_files=["res://.godot/imported/OSPixelSans.ttf-276565352ea4f2b9d597943a186e2b10.fontdata"]
 
 [params]
 

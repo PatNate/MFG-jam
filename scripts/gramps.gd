@@ -171,3 +171,6 @@ func _on_stop_sniffing_timeout() -> void:
 
 func step_sound():
 	$Step.play()
+
+func apply_knockback(direction: Vector2, strength: float):
+	velocity = direction.normalized() * strength

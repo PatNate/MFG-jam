@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cu51dq3jt2gr7"
-path="res://.godot/imported/Twaz.jpg-0a925a618603afc72863d14dde37bafa.ctex"
+uid="uid://dcel3ivgwl8ym"
+path="res://.godot/imported/sugarempty.png-4919979125c20905dd76c519c064f11b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/pfps/Twaz.jpg"
-dest_files=["res://.godot/imported/Twaz.jpg-0a925a618603afc72863d14dde37bafa.ctex"]
+source_file="res://assets/sugarempty.png"
+dest_files=["res://.godot/imported/sugarempty.png-4919979125c20905dd76c519c064f11b.ctex"]
 
 [params]
 

@@ -10,6 +10,9 @@ func _on_body_entered(body: Node2D) -> void:
 		body.healthPoints -= 0.25
 		get_tree().call_group("UI", "hurt")
 		print(body.healthPoints)
+		
+		var knockback_direction = (body.global_position).normalized()
+		body.apply_knockback(knockback_direction, 300.0)
 
 func disable():
 	if !spikes_disabled:
