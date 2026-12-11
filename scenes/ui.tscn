@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://vimxl37k2xyg" path="res://scripts/ui.gd" id="1_nt7q6"]
 [ext_resource type="Texture2D" uid="uid://cslw5gangqynm" path="res://assets/life3help.png" id="2_x4jx1"]
+[ext_resource type="Texture2D" uid="uid://dcel3ivgwl8ym" path="res://assets/sugarempty.png" id="3_gdt2y"]
+[ext_resource type="Texture2D" uid="uid://bf5xh3xid8ixc" path="res://assets/sugarfull.png" id="4_wm3ai"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vmhi6"]
 atlas = ExtResource("2_x4jx1")
@@ -24,9 +26,9 @@ script = ExtResource("1_nt7q6")
 [node name="HealthBar" type="TextureProgressBar" parent="." unique_id=555224062]
 layout_mode = 0
 offset_left = 1154.0
-offset_top = 30.0
+offset_top = 88.0
 offset_right = 1202.0
-offset_bottom = 46.0
+offset_bottom = 104.0
 scale = Vector2(2, 2)
 size_flags_horizontal = 8
 size_flags_vertical = 4
@@ -36,3 +38,22 @@ value = 3.0
 fill_mode = 1
 texture_under = SubResource("AtlasTexture_vmhi6")
 texture_progress = SubResource("AtlasTexture_vrmwn")
+
+[node name="SugarBar" type="TextureProgressBar" parent="." unique_id=828867239]
+layout_mode = 0
+offset_left = 1122.0
+offset_top = 20.0
+offset_right = 1186.0
+offset_bottom = 52.0
+scale = Vector2(2, 2)
+size_flags_horizontal = 8
+size_flags_vertical = 4
+max_value = 5.0
+step = 0.5
+texture_under = ExtResource("3_gdt2y")
+texture_progress = ExtResource("4_wm3ai")
+
+[node name="DiabetesHurt" type="Timer" parent="." unique_id=532017607]
+one_shot = true
+
+[connection signal="timeout" from="DiabetesHurt" to="." method="_on_diabetes_hurt_timeout"]

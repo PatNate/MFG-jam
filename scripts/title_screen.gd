@@ -86,8 +86,28 @@ Tetra
 Twaz
 
 
-And now for some screenshots
-from our dev discord server
+And now for some random 
+screenshots from our dev discord server
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

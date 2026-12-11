@@ -20,11 +20,17 @@ grow_vertical = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="HealthBar" parent="UI" index="0" unique_id=555224062]
-offset_left = 384.0
+offset_left = 252.0
 offset_top = -320.0
-offset_right = 432.0
+offset_right = 300.0
 offset_bottom = -304.0
 scale = Vector2(4, 4)
+
+[node name="SugarBar" parent="UI" index="1" unique_id=828867239]
+offset_left = 444.0
+offset_top = -320.0
+offset_right = 508.0
+offset_bottom = -288.0
 
 [node name="Level 1" parent="." unique_id=1858599491 instance=ExtResource("6_tefeu")]
 

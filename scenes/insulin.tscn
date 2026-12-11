@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://diapubf5ry704"]
+
+[ext_resource type="Script" uid="uid://bxtm4j57lvb8a" path="res://scripts/Insulin.gd" id="1_uqtcx"]
+[ext_resource type="Texture2D" uid="uid://bhlqowb4wk7l4" path="res://assets/tiles.png" id="2_0yuog"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t185e"]
+size = Vector2(14, 14)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xjikr"]
+radius = 6.0
+
+[node name="Insulin" type="CharacterBody2D" unique_id=197611911 groups=["Edibles", "Insulin"]]
+script = ExtResource("1_uqtcx")
+metadata/_custom_type_script = "uid://ca0tfcmnnfd5w"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=418464965]
+shape = SubResource("RectangleShape2D_t185e")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1587134548]
+texture = ExtResource("2_0yuog")
+region_enabled = true
+region_rect = Rect2(32, 112, 16, 16)
+
+[node name="GrampsDetector" type="Area2D" parent="." unique_id=1685377228 groups=["Edibles", "Insulin"]]
+z_index = 2
+collision_layer = 8
+
+[node name="Collision" type="CollisionShape2D" parent="GrampsDetector" unique_id=988581138]
+shape = SubResource("CircleShape2D_xjikr")
+
+[node name="DespawnTimer" type="Timer" parent="." unique_id=1721957033]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="body_entered" from="GrampsDetector" to="." method="_on_gramps_detector_entered"]
+[connection signal="timeout" from="DespawnTimer" to="." method="_on_despawn_timer_timeout"]

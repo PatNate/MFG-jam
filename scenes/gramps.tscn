@@ -383,8 +383,12 @@ placeholder_text = "grg"
 stream = SubResource("AudioStreamRandomizer_ke0wg")
 volume_db = 10.0
 
+[node name="DiabetesHurt" type="Timer" parent="." unique_id=1902123476]
+one_shot = true
+
 [connection signal="area_entered" from="CollectiblesDetector" to="." method="_on_collectibles_detector_area_entered"]
 [connection signal="timeout" from="WanderTimer" to="." method="_on_wander_timer_timeout"]
 [connection signal="timeout" from="EatingTimer" to="." method="_on_eating_timer_timeout"]
 [connection signal="timeout" from="StopSniffing" to="." method="_on_stop_sniffing_timeout"]
 [connection signal="timeout" from="SniffTimer" to="." method="_on_sniff_timer_timeout"]
+[connection signal="timeout" from="DiabetesHurt" to="." method="_on_diabetes_hurt_timeout"]

@@ -8,8 +8,10 @@ const shuffleSpeed = 20.0
 const runSpeed = 80.0
 
 var diabetesLevel = 0.0
+var maxDiabetes = 5.0
+var DiabetesCanHurt = true
 
-var healthPoints = 6.0 #someone (PatNate/Tetra) needs to add dying at some point
+var healthPoints = 6.0
 
 var nearestFood: Node
 
@@ -41,6 +43,12 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	$debug/DebugLabel.text = "Wandering: " + var_to_str(isWandering) + "\n Excited: " + var_to_str(isExcited) + "\n Eating: " + var_to_str(isEating) + "\n Sniffing: " + var_to_str(isSniffing)
+
+	if diabetesLevel >= maxDiabetes:
+		if DiabetesCanHurt:
+			healthPoints -= 0.5
+			DiabetesCanHurt = false
+			$DiabetesHurt.start()
 
 	if healthPoints <= 0.0:
 		die()
@@ -177,3 +185,7 @@ func step_sound():
 
 func die():
 	get_tree().reload_current_scene()
+
+
+func _on_diabetes_hurt_timeout() -> void:
+	DiabetesCanHurt = true
