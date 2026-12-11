@@ -3,10 +3,13 @@
 [ext_resource type="Script" uid="uid://drxlgf7fsl5ou" path="res://scripts/main.gd" id="1_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://cdsh12ih1eqbp" path="res://scenes/ui.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://bvl0leycw6m0x" path="res://scenes/gramps.tscn" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://dwra83r5h8i4s" path="res://scenes/camera.tscn" id="4_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://v7hir83hc4pf" path="res://scenes/test_level.tscn" id="6_tefeu"]
 
 [node name="Main" type="Node2D" unique_id=1402701451]
 script = ExtResource("1_jyhfs")
+
+[node name="Camera" parent="." unique_id=485350711 instance=ExtResource("4_tbgi4")]
 
 [node name="UI" parent="." unique_id=186203482 instance=ExtResource("1_o5qli")]
 anchors_preset = 0
@@ -24,8 +27,6 @@ offset_bottom = -304.0
 scale = Vector2(4, 4)
 
 [node name="Level 1" parent="." unique_id=1858599491 instance=ExtResource("6_tefeu")]
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=2078964554]
 
 [node name="Gramps" parent="." unique_id=1271515021 instance=ExtResource("4_jyhfs")]
 position = Vector2(-473, -207)

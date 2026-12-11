@@ -43,6 +43,9 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	$debug/DebugLabel.text = "Wandering: " + var_to_str(isWandering) + "\n Excited: " + var_to_str(isExcited) + "\n Eating: " + var_to_str(isEating) + "\n Sniffing: " + var_to_str(isSniffing)
 
+	if healthPoints <= 0.0:
+		die()
+
 	if isEating:
 		speed = 0
 		velocity = Vector2.ZERO
@@ -171,6 +174,7 @@ func _on_stop_sniffing_timeout() -> void:
 
 func step_sound():
 	$Step.play()
+	
 
-func apply_knockback(direction: Vector2, strength: float):
-	velocity = direction.normalized() * strength
+func die():
+	get_tree().reload_current_scene()

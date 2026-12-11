@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ch37ed77puswa"
-path="res://.godot/imported/lifeempty.png-8ac024082838777374d90b45b1e40f4d.ctex"
+uid="uid://cslw5gangqynm"
+path="res://.godot/imported/life3help.png-5dcd649790a4820f354ec93eeaab793a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/lifeempty.png"
-dest_files=["res://.godot/imported/lifeempty.png-8ac024082838777374d90b45b1e40f4d.ctex"]
+source_file="res://assets/life3help.png"
+dest_files=["res://.godot/imported/life3help.png-5dcd649790a4820f354ec93eeaab793a.ctex"]
 
 [params]
 

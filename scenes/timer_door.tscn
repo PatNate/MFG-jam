@@ -88,42 +88,12 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_i8tpp"]
 length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D2:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-
-[sub_resource type="Animation" id="Animation_aeine"]
-resource_name = "Timer"
-loop_mode = 1
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D2:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_i8tpp"]
 _data = {
 &"Close": SubResource("Animation_qi1oa"),
 &"Open": SubResource("Animation_fkq31"),
-&"RESET": SubResource("Animation_i8tpp"),
-&"Timer": SubResource("Animation_aeine")
+&"RESET": SubResource("Animation_i8tpp")
 }
 
 [node name="TimerDoor" type="AnimatableBody2D" unique_id=680745317 groups=["Doors"]]
@@ -137,7 +107,6 @@ shape = SubResource("RectangleShape2D_ke0wg")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1857562208]
 libraries/ = SubResource("AnimationLibrary_i8tpp")
-autoplay = &"Timer"
 
 [node name="OpenTime" type="Timer" parent="." unique_id=266321657 groups=["Doors"]]
 wait_time = 10.0
@@ -151,12 +120,10 @@ region_enabled = true
 region_rect = Rect2(64, 64, 80, 16)
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1631070570]
-position = Vector2(0, 1)
+position = Vector2(0, -2)
 texture = ExtResource("2_fkq31")
-hframes = 11
-vframes = 2
 region_enabled = true
-region_rect = Rect2(0, 80, 144, 32)
+region_rect = Rect2(66, 82, 5, 7)
 
 [node name="Button" type="Button" parent="." unique_id=466249603]
 offset_left = -9.0

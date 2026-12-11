@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bhlqowb4wk7l4" path="res://assets/tiles.png" id="2_xbcdo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k2gm0"]
-size = Vector2(16, 16)
+size = Vector2(14, 13)
 
 [sub_resource type="Animation" id="Animation_xbcdo"]
 length = 0.001
@@ -67,6 +67,7 @@ collision_layer = 4
 script = ExtResource("1_5pg7g")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1571780702 groups=["Traps"]]
+position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_k2gm0")
 debug_color = Color(1, 0.16470589, 0.08235294, 0.41960785)
 
@@ -90,6 +91,11 @@ offset_right = 8.0
 offset_bottom = 8.0
 flat = true
 
+[node name="HurtCooldown" type="Timer" parent="." unique_id=1826361009]
+wait_time = 0.5
+one_shot = true
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="DeactivatedTime" to="." method="_on_deactivated_time_timeout"]
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="HurtCooldown" to="." method="_on_hurt_cooldown_timeout"]

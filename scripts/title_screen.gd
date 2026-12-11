@@ -3,11 +3,16 @@ extends Control
 @onready var credits_player: AnimationPlayer = $Credits/CreditsPlayer
 @onready var credits_timer: Timer = $Credits/CreditsTimer
 
+@onready var fade_player: AnimationPlayer = $Camera/FadePlayer
+
 var playing_credits = false
 var credits_counter = 0
 var default_credits_time = 31.0
 var no_more_credits_time = 19.03
 
+func _on_play_button_pressed() -> void:
+	$FadeWait.start()
+	fade_player.play("Fade_out")
 
 func _on_texture_button_pressed() -> void:
 	print(credits_counter)
@@ -18,6 +23,9 @@ func _on_texture_button_pressed() -> void:
 			no_more_credits()
 		else:
 			default_credits()
+
+func _on_fade_wait_timeout() -> void:
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func _on_credits_finished() -> void:
 	playing_credits = false

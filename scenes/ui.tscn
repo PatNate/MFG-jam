@@ -1,8 +1,15 @@
 [gd_scene format=3 uid="uid://cdsh12ih1eqbp"]
 
 [ext_resource type="Script" uid="uid://vimxl37k2xyg" path="res://scripts/ui.gd" id="1_nt7q6"]
-[ext_resource type="Texture2D" uid="uid://ch37ed77puswa" path="res://assets/lifeempty.png" id="2_yev5y"]
-[ext_resource type="Texture2D" uid="uid://b2gyub8nd4v47" path="res://assets/lifefull.png" id="3_gdt2y"]
+[ext_resource type="Texture2D" uid="uid://cslw5gangqynm" path="res://assets/life3help.png" id="2_x4jx1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vmhi6"]
+atlas = ExtResource("2_x4jx1")
+region = Rect2(48, 0, 48, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vrmwn"]
+atlas = ExtResource("2_x4jx1")
+region = Rect2(0, 0, 48, 16)
 
 [node name="UI" type="Control" unique_id=186203482 groups=["UI"]]
 z_index = 50
@@ -27,5 +34,5 @@ max_value = 6.0
 step = 0.5
 value = 3.0
 fill_mode = 1
-texture_under = ExtResource("2_yev5y")
-texture_progress = ExtResource("3_gdt2y")
+texture_under = SubResource("AtlasTexture_vmhi6")
+texture_progress = SubResource("AtlasTexture_vrmwn")

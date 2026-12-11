@@ -1,7 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://crqbeajf1c1jk"]
 
-[ext_resource type="FontFile" uid="uid://ck4o0xpkx3iox" path="res://assets/themes/OSPixelSans.ttf" id="1_73kpl"]
+[ext_resource type="FontFile" uid="uid://ck4o0xpkx3iox" path="res://assets/themes/OSPixelSans.ttf" id="1_tv602"]
 
 [resource]
-default_font = ExtResource("1_73kpl")
+default_font = ExtResource("1_tv602")
 default_font_size = 32
