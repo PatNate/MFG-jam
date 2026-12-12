@@ -14,6 +14,7 @@ var DiabetesCanHurt = true
 var healthPoints = 6.0
 
 var nearestFood: Node
+var threat :Node
 
 #states
 var isWandering :bool = false
@@ -23,17 +24,22 @@ var isSniffing :bool = false
 var isShot :bool = false
 var isDead :bool = false
 var isHurt :bool = false
+@export var isAttack :bool = false
 
 func _ready() -> void:
 	animation.play("idle")
 
 func _process(delta: float) -> void:
-	if velocity == Vector2(0, 0) and !isEating and !isShot and !isSniffing and !isDead and !isHurt:
+	if velocity == Vector2(0, 0) and !isEating and !isShot and !isSniffing and !isDead and !isHurt and !isAttack:
 		animation.play("idle")
 	elif isDead:
 		animation.play("die")
 	elif isHurt:
 		animation.play("hurt")
+	elif isAttack:
+		animation.play("bonk")
+	elif threat != null:
+		animation.play("scared")
 	elif isShot:
 		animation.play("shot")
 	elif isEating:
@@ -85,6 +91,8 @@ func _physics_process(delta: float) -> void:
 		speed = 0
 		velocity = Vector2.ZERO
 		isExcited = false
+	elif threat != null:
+		velocity = runSpeed * global_position.direction_to(threat.global_position)
 	elif isExcited:
 		speed = runSpeed
 		#isWandering = false
@@ -121,6 +129,7 @@ func _physics_process(delta: float) -> void:
 					isWandering = false'''
 			
 	
+	
 	if move_and_slide():
 		resolve_collisions()
 
@@ -134,8 +143,11 @@ func resolve_collisions() -> void:
 func findNearestFood():
 	var surroundingFood :Array = $SurroundEdiblesDetector.get_overlapping_areas()
 	var visibleSurroundingSweets :Array = []
+	var visibleSurroundingEnemies :Array = []
+	var visibleSurroundingEnemiesDanger :Array = []
 	var surroundingPies :Array = []
 	var currShortestDistance = INF
+	var runAwayDist = 64
 	
 	if surroundingFood.is_empty() == false:
 		for i in surroundingFood:
@@ -151,8 +163,23 @@ func findNearestFood():
 				surroundingPies.append(i)
 				isExcited = true
 				isWandering = false
+				
+		for i in surroundingFood:
+			$EdiblesDetector.look_at(i.global_position)
+			$EdiblesDetector.force_raycast_update()
+			if $EdiblesDetector.is_colliding():
+				if $EdiblesDetector.get_collider() != null:
+					if $EdiblesDetector.get_collider().is_in_group("Enemies"):
+						if $EdiblesDetector.get_collider().isIsolated:
+							visibleSurroundingEnemies.append(i)
+						else:
+							visibleSurroundingEnemiesDanger.append(i)
+		
 		if visibleSurroundingSweets.is_empty() and surroundingPies.is_empty():
 			isExcited = false
+			
+		if visibleSurroundingEnemiesDanger.is_empty():
+			threat = null
 		
 		for i in surroundingPies:
 			if global_position.distance_squared_to(i.global_position) < currShortestDistance:
@@ -160,6 +187,15 @@ func findNearestFood():
 				nearestFood = i
 		
 		for i in visibleSurroundingSweets:
+			if global_position.distance_squared_to(i.global_position) < currShortestDistance:
+				currShortestDistance = global_position.distance_squared_to(i.global_position)
+				nearestFood = i
+				
+		for i in visibleSurroundingEnemiesDanger:
+			if global_position.distance_squared_to(i.global_position) < runAwayDist:
+				threat = i
+		
+		for i in visibleSurroundingEnemies:
 			if global_position.distance_squared_to(i.global_position) < currShortestDistance:
 				currShortestDistance = global_position.distance_squared_to(i.global_position)
 				nearestFood = i
@@ -228,3 +264,9 @@ func _on_shot_timer_timeout() -> void:
 
 func _on_hurt_timer_timeout() -> void:
 	isHurt = false
+
+
+func _on_attack_area_area_entered(area: Area2D) -> void:
+	if area.is_in_group("Enemies"):
+		if area.isIsolated:
+			isAttack = true

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dvvalccbf7lhj"]
 
 [ext_resource type="Script" uid="uid://djxgrgbyxcjgg" path="res://scripts/enemies_base_class.gd" id="1_pyrq5"]
+[ext_resource type="Texture2D" uid="uid://ctv3ra2kah11x" path="res://assets/pillbug.png" id="2_w5um6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2c47c"]
 radius = 192.0
@@ -30,3 +31,9 @@ collision_mask = 0
 
 [node name="Collision" type="CollisionShape2D" parent="DetectibleAreaForOtherEnemy" unique_id=1797407189]
 shape = SubResource("CircleShape2D_pyrq5")
+
+[node name="debugVisual" type="Sprite2D" parent="." unique_id=2080671738]
+scale = Vector2(4, 4)
+texture = ExtResource("2_w5um6")
+offset = Vector2(4, -2)
+hframes = 26
