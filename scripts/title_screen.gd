@@ -54,7 +54,6 @@ func no_more_credits():
 func _on_button_pressed() -> void:
 	if pannel <= 3:
 		$Intro/Intro_cutscene.play("pannel " + str(pannel))
-		print("switching to pannel " + str(pannel))
 		pannel += 1
 	else:
 		$Intro.hide()

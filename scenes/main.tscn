@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dwra83r5h8i4s" path="res://scenes/camera.tscn" id="4_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://7a1ashee3fdu" path="res://scenes/levels/level_0.tscn" id="6_o6xl0"]
 
-[node name="Main" type="Node2D" unique_id=1402701451]
+[node name="Main" type="Node2D" unique_id=1402701451 groups=["main"]]
 script = ExtResource("1_jyhfs")
 
 [node name="UI" parent="." unique_id=186203482 instance=ExtResource("1_o5qli")]

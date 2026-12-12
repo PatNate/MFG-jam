@@ -143,13 +143,6 @@ func _physics_process(delta: float) -> void:
 				if $SniffTimer.is_stopped():
 					$SniffTimer.start()
 		
-		'''if $EdiblesDetector.is_colliding():
-			print($EdiblesDetector.get_collider())
-			if $EdiblesDetector.get_collider() != null:
-				if $EdiblesDetector.get_collider().is_in_group("Sweets"):
-					isExcited = true
-					isWandering = false'''
-			
 	if isAttack:
 		isExcited = false
 	
@@ -236,6 +229,10 @@ func _on_wander_timer_timeout() -> void:
 		$WanderTimer.wait_time = randf_range(5 , 10)
 		$Navigation.target_position = randPos
 	elif isWandering:
+		if nearestFood == null:
+			print("food is null, next lvl")
+			get_tree().call_group("main", "next_level")
+		
 		isWandering = false
 		velocity = Vector2.ZERO
 		$WanderTimer.wait_time = randf_range(1 , 3)
@@ -297,10 +294,6 @@ func _on_enemy_detector_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Enemies"):
 		if area.get_parent().isIsolated:
 			isAttack = true
-
-func level_end():
-	if nearestFood == null:
-		get_tree().call_group("Level", "change_level")
 
 func diabetes() -> float:
 	return diabetesLevel

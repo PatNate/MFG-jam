@@ -38,6 +38,7 @@ Enemies=""
 Insulin=""
 Level=""
 Potion=""
+main=""
 
 [gui]
 

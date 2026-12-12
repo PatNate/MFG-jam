@@ -5,8 +5,8 @@
 [ext_resource type="TileSet" uid="uid://bni1i3dkgy0cc" path="res://tilemap layers/layer_2.tres" id="3_6761a"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_fcfvj"]
-vertices = PackedVector2Array(-53, -11, 75, -11, 75, 11, -75, 11, -75, -59, -53, -37, 123, -59, 101, -37, 123, 59, 101, 37, -123, 59, -101, 37, -123, -59, -101, -59, 181, 117, 199.28125, 129.47656, -203.96094, 128.25781, -181, 117, 200.96094, -126.46875, 181, -117, -202.03125, -124.77344, -181, -117)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(0, 3, 4, 5), PackedInt32Array(5, 4, 6, 7), PackedInt32Array(7, 6, 8, 9), PackedInt32Array(9, 8, 10, 11), PackedInt32Array(11, 10, 12, 13), PackedInt32Array(14, 15, 16, 17), PackedInt32Array(18, 15, 14, 19), PackedInt32Array(20, 18, 19, 21), PackedInt32Array(17, 16, 20, 21)])
+vertices = PackedVector2Array(181, 117, 199.28125, 129.47656, -203.96094, 128.25781, -181, 117, 200.96094, -126.46875, 181, -117, -202.03125, -124.77344, -181, -117, 21, -11, 21, -37, 123, -59, 123, 59, -123, -59, -5, -37, -123, 59, -5, -11, -27, -11, -53, -11, -53, -37, -27, -37)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 1, 0, 5), PackedInt32Array(6, 4, 5, 7), PackedInt32Array(3, 2, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 10, 9, 13), PackedInt32Array(8, 11, 14, 15), PackedInt32Array(16, 15, 14), PackedInt32Array(17, 16, 14), PackedInt32Array(17, 14, 12, 18), PackedInt32Array(13, 15, 16, 19), PackedInt32Array(12, 13, 19), PackedInt32Array(18, 12, 19)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-207, -129.75, 206, -131.5, 204.25, 134.5, -209, 133.25)])
 parsed_collision_mask = 4294901794
 source_geometry_mode = 2
@@ -21,12 +21,132 @@ script = ExtResource("1_nsrm0")
 navigation_polygon = SubResource("NavigationPolygon_fcfvj")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=134129594 groups=["GrampsNavigation"]]
-tile_map_data = PackedByteArray("AAAKAAYAAQAIAAIAAAAJAAYAAQAIAAIAAAAIAAYAAQAIAAIAAAAHAAYAAQAIAAIAAAAGAAYAAQAIAAIAAAAFAAYAAQAIAAIAAAAEAAYAAQAIAAIAAAADAAYAAQAIAAIAAAD1/wYAAQAIAAIAAAD2/wYAAQAIAAIAAAD3/wYAAQAIAAIAAAD4/wYAAQAIAAIAAAD5/wYAAQAIAAIAAAD6/wYAAQAIAAIAAAD7/wYAAQAIAAIAAAD8/wYAAQAIAAIAAAABAAYAAQAIAAIAAAAAAAYAAQAIAAIAAAD//wYAAQAIAAIAAAD+/wYAAQAIAAIAAAD9/wYAAQAIAAIAAAACAAYAAQAIAAIAAAD1/wUAAQAIAAIAAAD2/wUAAQAIAAIAAAD3/wUAAQAIAAIAAAD4/wUAAQAIAAIAAAD5/wUAAQAIAAIAAAD6/wUAAQAIAAIAAAD7/wUAAQAIAAIAAAD8/wUAAQAIAAIAAAD9/wUAAQAIAAIAAAD+/wUAAQAIAAIAAAD//wUAAQAIAAIAAAAAAAUAAQAIAAIAAAABAAUAAQAIAAIAAAACAAUAAQAIAAIAAAADAAUAAQAIAAIAAAAEAAUAAQAIAAIAAAAFAAUAAQAIAAIAAAAGAAUAAQAIAAIAAAAHAAUAAQAIAAIAAAAJAAUAAQAIAAIAAAAKAAUAAQAIAAIAAAAIAAUAAQAIAAIAAAAJAPn/AQAIAAIAAAAJAPr/AQAIAAIAAAAJAPv/AQAIAAIAAAAJAPz/AQAIAAIAAAAJAP3/AQAIAAIAAAAJAP7/AQAIAAIAAAAJAP//AQAIAAIAAAAJAAAAAQAIAAIAAAAJAAEAAQAIAAIAAAAJAAIAAQAIAAIAAAAJAAMAAQAIAAIAAAAJAAQAAQAIAAIAAAAKAPn/AQAIAAIAAAAKAPr/AQAIAAIAAAAKAPv/AQAIAAIAAAAKAPz/AQAIAAIAAAAKAP3/AQAIAAIAAAAKAP7/AQAIAAIAAAAKAP//AQAIAAIAAAAKAAAAAQAIAAIAAAAKAAEAAQAIAAIAAAAKAAIAAQAIAAIAAAAKAAMAAQAIAAIAAAAKAAQAAQAIAAIAAAD1//n/AQAIAAIAAAD1//r/AQAIAAIAAAD2//n/AQAIAAIAAAD2//r/AQAIAAIAAAD3//n/AQAIAAIAAAD3//r/AQAIAAIAAAD4//n/AQAIAAIAAAD4//r/AQAIAAIAAAD5//n/AQAIAAIAAAD5//r/AQAIAAIAAAD6//n/AQAIAAIAAAD6//r/AQAIAAIAAAD7//n/AQAIAAIAAAD7//r/AQAIAAIAAAD8//n/AQAIAAIAAAD8//r/AQAIAAIAAAD9//n/AQAIAAIAAAD9//r/AQAIAAIAAAD+//n/AQAIAAIAAAD+//r/AQAIAAIAAAD///n/AQAIAAIAAAD///r/AQAIAAIAAAAAAPn/AQAIAAIAAAAAAPr/AQAIAAIAAAABAPn/AQAIAAIAAAABAPr/AQAIAAIAAAACAPn/AQAIAAIAAAACAPr/AQAIAAIAAAADAPn/AQAIAAIAAAADAPr/AQAIAAIAAAAEAPn/AQAIAAIAAAAEAPr/AQAIAAIAAAAFAPn/AQAIAAIAAAAFAPr/AQAIAAIAAAAGAPn/AQAIAAIAAAAGAPr/AQAIAAIAAAAHAPn/AQAIAAIAAAAHAPr/AQAIAAIAAAAIAPn/AQAIAAIAAAAIAPr/AQAIAAIAAAD2//v/AQAIAAIAAAD2//z/AQAIAAIAAAD2//3/AQAIAAIAAAD2//7/AQAIAAIAAAD2////AQAIAAIAAAD2/wAAAQAIAAIAAAD2/wEAAQAIAAIAAAD2/wIAAQAIAAIAAAD2/wMAAQAIAAIAAAD2/wQAAQAIAAIAAAD1/wQAAQAIAAIAAAD1//v/AQAIAAIAAAD1//z/AQAIAAIAAAD1//3/AQAIAAIAAAD1//7/AQAIAAIAAAD1////AQAIAAIAAAD1/wAAAQAIAAIAAAD1/wEAAQAIAAIAAAD1/wIAAQAIAAIAAAD1/wMAAQAIAAIAAAD4//v/AQACAAAAAAD5//v/AQAFAAMAAAD6//v/AQACAAQAAAD7//v/AQAFAAMAAAD8//v/AQACAAAAAAD9//v/AQAGAAMAAAD+//v/AQAGAAMAAAD///v/AQACAAAAAAAAAPv/AQADAAAAAAABAPv/AQAGAAMAAAACAPv/AQAFAAMAAAADAPv/AQAGAAMAAAAEAPv/AQAFAAMAAAAFAPv/AQADAAAAAAAGAPv/AQAFAAMAAAAHAPv/AQACAAAAAAD3//v/AQAGAAAAAAAIAPv/AQAHAAAAAAAIAPz/AQABAAEAAAAIAP3/AQABAAEAAAAIAP7/AQABAAEAAAAIAP//AQABAAEAAAAIAAAAAQABAAEAAAAIAAEAAQABAAEAAAAIAAIAAQABAAEAAAAIAAMAAQABAAEAAAAIAAQAAQAHAAIAAAD3//z/AQABAAEAAAD3//3/AQABAAEAAAD3//7/AQABAAEAAAD3////AQABAAEAAAD3/wAAAQABAAEAAAD3/wEAAQABAAEAAAD3/wIAAQABAAEAAAD3/wMAAQABAAEAAAD3/wQAAQAGAAIAAAD4/wQAAQAHAAEAAAD5/wQAAQAHAAEAAAD6/wQAAQAGAAEAAAD7/wQAAQAGAAEAAAD8/wQAAQAGAAEAAAD9/wQAAQAGAAEAAAD+/wQAAQAGAAEAAAD//wQAAQAGAAEAAAAAAAQAAQAGAAEAAAABAAQAAQAHAAEAAAACAAQAAQAHAAEAAAADAAQAAQAGAAEAAAAEAAQAAQAHAAEAAAAFAAQAAQAGAAEAAAAGAAQAAQAGAAEAAAAHAAQAAQAHAAEAAAD4//z/AQABAAMAAAD5//z/AQACAAMAAAD5//3/AQAAAAEAAAD7//7/AQAAAAEAAAD8////AQAAAAAAAAD9////AQACAAMAAAD+////AQACAAMAAAD//wAAAQAAAAEAAAAEAAIAAQACAAMAAAAFAAIAAQABAAMAAAAGAAIAAQAAAAAAAAAGAAMAAQAAAAAAAAAHAAMAAQAAAAEAAAAHAAIAAQAAAAAAAAAHAAEAAQAAAAAAAAAHAAAAAQAAAAAAAAAHAP//AQAAAAEAAAAHAP7/AQAAAAEAAAAHAP3/AQAAAAAAAAAHAPz/AQACAAMAAAAGAAEAAQAAAAEAAAAGAAAAAQAAAAAAAAAGAP//AQAAAAAAAAAGAP7/AQAAAAEAAAAGAP3/AQAAAAEAAAAGAPz/AQACAAMAAAAFAAMAAQAAAAEAAAAFAP3/AQAAAAAAAAAFAPz/AQACAAMAAAAEAAMAAQAAAAEAAAAEAAAAAQAAAAEAAAAEAP3/AQAAAAEAAAAEAPz/AQACAAMAAAADAAMAAQAAAAEAAAADAAIAAQABAAMAAAADAAAAAQAAAAAAAAADAP3/AQAAAAEAAAADAPz/AQACAAMAAAACAAMAAQAAAAEAAAACAAIAAQACAAMAAAACAP3/AQAAAAEAAAACAPz/AQABAAMAAAABAAMAAQAAAAAAAAABAAIAAQABAAMAAAABAP//AQABAAMAAAABAP3/AQAAAAAAAAABAPz/AQABAAMAAAAAAAMAAQAAAAAAAAAAAAIAAQABAAMAAAAAAP//AQACAAMAAAAAAP3/AQAAAAEAAAAAAPz/AQABAAMAAAD//wMAAQAAAAEAAAD//wIAAQABAAMAAAD/////AQACAAMAAAD///3/AQAAAAEAAAD///z/AQABAAMAAAD+/wMAAQAAAAAAAAD+/wIAAQABAAMAAAD+/wAAAQAAAAAAAAD+//3/AQAAAAEAAAD+//z/AQABAAMAAAD9/wMAAQAAAAEAAAD9/wAAAQAAAAAAAAD9//3/AQAAAAAAAAD9//z/AQABAAMAAAD8/wMAAQAAAAAAAAD8/wAAAQAAAAAAAAD8//3/AQAAAAAAAAD8//z/AQACAAMAAAD7/wMAAQAAAAAAAAD7/wIAAQABAAMAAAD7////AQAAAAAAAAD7//3/AQAAAAEAAAD7//z/AQACAAMAAAD6/wMAAQAAAAEAAAD6/wIAAQAAAAMAAAD5/wMAAQAAAAEAAAD5/wIAAQAAAAEAAAD5/wEAAQAAAAAAAAD5//7/AQAAAAEAAAD4/wMAAQAAAAAAAAD4/wIAAQAAAAAAAAD4/wEAAQAAAAAAAAD4/wAAAQAAAAAAAAD4////AQAAAAAAAAD4//7/AQAAAAAAAAD4//3/AQAAAAEAAAA=")
+tile_map_data = PackedByteArray("AAAKAAYAAQAIAAIAAAAJAAYAAQAIAAIAAAAIAAYAAQAIAAIAAAAHAAYAAQAIAAIAAAAGAAYAAQAIAAIAAAAFAAYAAQAIAAIAAAAEAAYAAQAIAAIAAAADAAYAAQAIAAIAAAD1/wYAAQAIAAIAAAD2/wYAAQAIAAIAAAD3/wYAAQAIAAIAAAD4/wYAAQAIAAIAAAD5/wYAAQAIAAIAAAD6/wYAAQAIAAIAAAD7/wYAAQAIAAIAAAD8/wYAAQAIAAIAAAABAAYAAQAIAAIAAAAAAAYAAQAIAAIAAAD//wYAAQAIAAIAAAD+/wYAAQAIAAIAAAD9/wYAAQAIAAIAAAACAAYAAQAIAAIAAAD1/wUAAQAIAAIAAAD2/wUAAQAIAAIAAAD3/wUAAQAIAAIAAAD4/wUAAQAIAAIAAAD5/wUAAQAIAAIAAAD6/wUAAQAIAAIAAAD7/wUAAQAIAAIAAAD8/wUAAQAIAAIAAAD9/wUAAQAIAAIAAAD+/wUAAQAIAAIAAAD//wUAAQAIAAIAAAAAAAUAAQAIAAIAAAABAAUAAQAIAAIAAAACAAUAAQAIAAIAAAADAAUAAQAIAAIAAAAEAAUAAQAIAAIAAAAFAAUAAQAIAAIAAAAGAAUAAQAIAAIAAAAHAAUAAQAIAAIAAAAJAAUAAQAIAAIAAAAKAAUAAQAIAAIAAAAIAAUAAQAIAAIAAAAJAPn/AQAIAAIAAAAJAPr/AQAIAAIAAAAJAPv/AQAIAAIAAAAJAPz/AQAIAAIAAAAJAP3/AQAIAAIAAAAJAP7/AQAIAAIAAAAJAP//AQAIAAIAAAAJAAAAAQAIAAIAAAAJAAEAAQAIAAIAAAAJAAIAAQAIAAIAAAAJAAMAAQAIAAIAAAAJAAQAAQAIAAIAAAAKAPn/AQAIAAIAAAAKAPr/AQAIAAIAAAAKAPv/AQAIAAIAAAAKAPz/AQAIAAIAAAAKAP3/AQAIAAIAAAAKAP7/AQAIAAIAAAAKAP//AQAIAAIAAAAKAAAAAQAIAAIAAAAKAAEAAQAIAAIAAAAKAAIAAQAIAAIAAAAKAAMAAQAIAAIAAAAKAAQAAQAIAAIAAAD1//n/AQAIAAIAAAD1//r/AQAIAAIAAAD2//n/AQAIAAIAAAD2//r/AQAIAAIAAAD3//n/AQAIAAIAAAD3//r/AQAIAAIAAAD4//n/AQAIAAIAAAD4//r/AQAIAAIAAAD5//n/AQAIAAIAAAD5//r/AQAIAAIAAAD6//n/AQAIAAIAAAD6//r/AQAIAAIAAAD7//n/AQAIAAIAAAD7//r/AQAIAAIAAAD8//n/AQAIAAIAAAD8//r/AQAIAAIAAAD9//n/AQAIAAIAAAD9//r/AQAIAAIAAAD+//n/AQAIAAIAAAD+//r/AQAIAAIAAAD///n/AQAIAAIAAAD///r/AQAIAAIAAAAAAPn/AQAIAAIAAAAAAPr/AQAIAAIAAAABAPn/AQAIAAIAAAABAPr/AQAIAAIAAAACAPn/AQAIAAIAAAACAPr/AQAIAAIAAAADAPn/AQAIAAIAAAADAPr/AQAIAAIAAAAEAPn/AQAIAAIAAAAEAPr/AQAIAAIAAAAFAPn/AQAIAAIAAAAFAPr/AQAIAAIAAAAGAPn/AQAIAAIAAAAGAPr/AQAIAAIAAAAHAPn/AQAIAAIAAAAHAPr/AQAIAAIAAAAIAPn/AQAIAAIAAAAIAPr/AQAIAAIAAAD2//v/AQAIAAIAAAD2//z/AQAIAAIAAAD2//3/AQAIAAIAAAD2//7/AQAIAAIAAAD2////AQAIAAIAAAD2/wAAAQAIAAIAAAD2/wEAAQAIAAIAAAD2/wIAAQAIAAIAAAD2/wMAAQAIAAIAAAD2/wQAAQAIAAIAAAD1/wQAAQAIAAIAAAD1//v/AQAIAAIAAAD1//z/AQAIAAIAAAD1//3/AQAIAAIAAAD1//7/AQAIAAIAAAD1////AQAIAAIAAAD1/wAAAQAIAAIAAAD1/wEAAQAIAAIAAAD1/wIAAQAIAAIAAAD1/wMAAQAIAAIAAAD4//v/AQACAAAAAAD5//v/AQAFAAMAAAD6//v/AQADAAAAAAD7//v/AQAFAAMAAAD8//v/AQACAAAAAAD9//v/AQAGAAMAAAD+//v/AQAGAAMAAAD///v/AQACAAAAAAAAAPv/AQADAAAAAAABAPv/AQAGAAMAAAACAPv/AQAFAAMAAAADAPv/AQAGAAMAAAAEAPv/AQAFAAMAAAAFAPv/AQADAAAAAAAGAPv/AQAFAAMAAAAHAPv/AQACAAAAAAD3//v/AQAGAAAAAAAIAPv/AQAHAAAAAAAIAPz/AQABAAEAAAAIAP3/AQABAAEAAAAIAP7/AQABAAEAAAAIAP//AQABAAEAAAAIAAAAAQABAAEAAAAIAAEAAQABAAEAAAAIAAIAAQABAAEAAAAIAAMAAQABAAEAAAAIAAQAAQAHAAIAAAD3//z/AQABAAEAAAD3//3/AQABAAEAAAD3//7/AQABAAEAAAD3////AQABAAEAAAD3/wAAAQABAAEAAAD3/wEAAQABAAEAAAD3/wIAAQABAAEAAAD3/wMAAQABAAEAAAD3/wQAAQAGAAIAAAD4/wQAAQAHAAEAAAD5/wQAAQAHAAEAAAD6/wQAAQAGAAEAAAD7/wQAAQAGAAEAAAD8/wQAAQAGAAEAAAD9/wQAAQAGAAEAAAD+/wQAAQAGAAEAAAD//wQAAQAGAAEAAAAAAAQAAQAGAAEAAAABAAQAAQAHAAEAAAACAAQAAQAHAAEAAAADAAQAAQAGAAEAAAAEAAQAAQAHAAEAAAAFAAQAAQAGAAEAAAAGAAQAAQAGAAEAAAAHAAQAAQAHAAEAAAD4//z/AQABAAMAAAD5//z/AQACAAMAAAD5//3/AQAAAAAAAAD7//7/AQAAAAEAAAD8////AQAAAAAAAAD9////AQAAAAAAAAD+////AQAAAAAAAAD//wAAAQAAAAAAAAAEAAIAAQAAAAAAAAAFAAIAAQAAAAAAAAAGAAIAAQAAAAAAAAAGAAMAAQAAAAAAAAAHAAMAAQAAAAEAAAAHAAIAAQAAAAAAAAAHAAEAAQAAAAAAAAAHAAAAAQAAAAAAAAAHAP//AQAAAAEAAAAHAP7/AQAAAAEAAAAHAP3/AQAAAAAAAAAHAPz/AQACAAMAAAAGAAEAAQAAAAEAAAAGAAAAAQAAAAAAAAAGAP//AQAAAAAAAAAGAP7/AQAAAAAAAAAGAP3/AQAAAAEAAAAGAPz/AQACAAMAAAAFAAMAAQAAAAEAAAAFAP3/AQAAAAAAAAAFAPz/AQACAAMAAAAEAAMAAQAAAAEAAAAEAAAAAQAAAAAAAAAEAP3/AQAAAAAAAAAEAPz/AQACAAMAAAADAAMAAQAAAAEAAAADAAIAAQAAAAAAAAADAAAAAQAAAAAAAAADAP3/AQAAAAAAAAADAPz/AQACAAMAAAACAAMAAQAAAAEAAAACAAIAAQAAAAAAAAACAP3/AQAAAAAAAAACAPz/AQABAAMAAAABAAMAAQAAAAAAAAABAAIAAQAAAAAAAAABAP//AQAAAAAAAAABAP3/AQAAAAAAAAABAPz/AQABAAMAAAAAAAMAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAP//AQAAAAAAAAAAAP3/AQAAAAAAAAAAAPz/AQABAAMAAAD//wMAAQAAAAEAAAD//wIAAQAAAAAAAAD/////AQAAAAAAAAD///3/AQAAAAAAAAD///z/AQABAAMAAAD+/wMAAQAAAAAAAAD+/wIAAQAAAAAAAAD+/wAAAQAAAAAAAAD+//3/AQAAAAAAAAD+//z/AQAAAAAAAAD9/wMAAQAAAAEAAAD9/wAAAQAAAAAAAAD9//3/AQAAAAAAAAD9//z/AQAAAAAAAAD8/wMAAQAAAAAAAAD8/wAAAQAAAAAAAAD8//3/AQAAAAAAAAD8//z/AQAAAAAAAAD7/wMAAQAAAAAAAAD7/wIAAQAAAAAAAAD7////AQAAAAAAAAD7//3/AQAAAAEAAAD7//z/AQAAAAAAAAD6/wMAAQAAAAEAAAD6/wIAAQAAAAAAAAD5/wMAAQAAAAEAAAD5/wIAAQAAAAAAAAD5/wEAAQAAAAAAAAD5//7/AQAAAAAAAAD4/wMAAQAAAAAAAAD4/wIAAQAAAAAAAAD4/wEAAQAAAAAAAAD4/wAAAQAAAAAAAAD4////AQAAAAAAAAD4//7/AQAAAAAAAAD4//3/AQAAAAEAAAD6/wEAAQAAAAAAAAD7/wEAAQAAAAAAAAD8/wEAAQAAAAAAAAD8/wIAAQAAAAAAAAD9/wIAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAFAAAAAQAAAAAAAAD6/wAAAQAAAAAAAAD5/wAAAQAAAAAAAAD5////AQAAAAAAAAD6////AQAAAAAAAAD7/wAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAEAAQAAAAAAAAD//wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD9/wEAAQAAAAAAAAD6//7/AQAAAAAAAAD6//3/AQAAAAAAAAD6//z/AQAAAAAAAAAEAP7/AQAAAAAAAAAFAP7/AQAAAAAAAAADAP7/AQAAAAAAAAACAP7/AQAAAAAAAAABAP7/AQAAAAAAAAAAAP7/AQAIAAAAAAD///7/AQAAAAAAAAD+//7/AQAAAAAAAAD9//7/AQAIAAAAAAD8//7/AQAAAAAAAAACAP//AQAAAAAAAAADAP//AQAAAAAAAAAEAP//AQAAAAAAAAAFAP//AQAAAAAAAAACAAAAAQAAAAAAAAABAAAAAQAAAAAAAAA=")
 tile_set = ExtResource("2_x42e6")
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=1926876918 groups=["GrampsNavigation"]]
-tile_map_data = PackedByteArray("AAD5/wMAAAAAAAAAAQAHAAMAAAAAAAAAAQADAAAABwAAAAAAAQD+////AQAAAAAAAVD+/wAAAQAAAAAAAXA=")
+tile_map_data = PackedByteArray("AAABAP3/AwAAAAAAAQABAP7/AwAAAAAAAQABAP//AwAAAAAAAQABAAAAAwAAAAAAAQABAAEAAwAAAAAAAQAAAAEAAwAAAAAAAQD//wEAAwAAAAAAAQD+/wEAAwAAAAAAAQD9/wEAAwAAAAAAAQD9/wAAAwAAAAAAAQD9////AwAAAAAAAQAAAP//AwAAAAAAAQAAAAAAAwAAAAAAAQD//wAAAwAAAAAAAQD+/wAAAwAAAAAAAQD8//z/AwAAAAAAAQABAPz/AwAAAAAAAQACAPz/AwAAAAAAAQADAPz/AwAAAAAAAQAEAPz/AwAAAAAAAQAFAPz/AwAAAAAAAQAFAP3/AwAAAAAAAQAGAP3/AwAAAAAAAQAGAPz/AwAAAAAAAQAHAPz/AwAAAAAAAQAHAP3/AwAAAAAAAQAHAP7/AwAAAAAAAQAHAP//AwAAAAAAAQAHAAAAAwAAAAAAAQAHAAEAAwAAAAAAAQAHAAIAAwAAAAAAAQAGAAIAAwAAAAAAAQAHAAMAAwAAAAAAAQAGAAMAAwAAAAAAAQAFAAMAAwAAAAAAAQAEAAMAAwAAAAAAAQADAAMAAwAAAAAAAQACAAMAAwAAAAAAAQABAAMAAwAAAAAAAQAAAAMAAwAAAAAAAQD//wMAAwAAAAAAAQD+/wMAAwAAAAAAAQD9/wMAAwAAAAAAAQD8/wMAAwAAAAAAAQD7/wMAAwAAAAAAAQD6/wMAAwAAAAAAAQD5/wMAAwAAAAAAAQD4/wMAAwAAAAAAAQD4/wIAAwAAAAAAAQD4/wEAAwAAAAAAAQD4/wAAAwAAAAAAAQD4////AwAAAAAAAQD4//7/AwAAAAAAAQD4//3/AwAAAAAAAQD4//z/AwAAAAAAAQD5//z/AwAAAAAAAQD6//z/AwAAAAAAAQD7//z/AwAAAAAAAQAEAP7/AAAAAAAAAQADAAEAAAAAAAAAAQD6//7/AAAAAAAAAQD7/wAAAAAAAAAAAQD8//3/AwAAAAAAAQD7//3/AwAAAAAAAQD6//3/AwAAAAAAAQD5//3/AwAAAAAAAQD5//7/AwAAAAAAAQD5////AwAAAAAAAQD5/wAAAwAAAAAAAQD5/wEAAwAAAAAAAQD5/wIAAwAAAAAAAQD6/wIAAwAAAAAAAQD7/wIAAwAAAAAAAQD8/wIAAwAAAAAAAQD9/wIAAwAAAAAAAQD+/wIAAwAAAAAAAQD//wIAAwAAAAAAAQAAAAIAAwAAAAAAAQABAAIAAwAAAAAAAQACAAIAAwAAAAAAAQADAAIAAwAAAAAAAQAEAAIAAwAAAAAAAQAFAAIAAwAAAAAAAQAGAAEAAwAAAAAAAQAGAAAAAwAAAAAAAQAGAP//AwAAAAAAAQAGAP7/AwAAAAAAAQAFAP7/AwAAAAAAAQAFAP//AwAAAAAAAQAFAAAAAwAAAAAAAQAFAAEAAwAAAAAAAQAEAAEAAwAAAAAAAQAEAAAAAwAAAAAAAQADAAAAAwAAAAAAAQACAAAAAwAAAAAAAQACAAEAAwAAAAAAAQACAP//AwAAAAAAAQADAP//AwAAAAAAAQAEAP//AwAAAAAAAQACAP7/AwAAAAAAAQADAP7/AwAAAAAAAQADAP3/AwAAAAAAAQAEAP3/AwAAAAAAAQACAP3/AwAAAAAAAQD8//7/AwAAAAAAAQD8////AwAAAAAAAQD8/wAAAwAAAAAAAQD8/wEAAwAAAAAAAQD7/wEAAwAAAAAAAQD6/wEAAwAAAAAAAQD6/wAAAwAAAAAAAQD6////AwAAAAAAAQD7////AwAAAAAAAQD7//7/AwAAAAAAAQD/////AwAAAAAAAQD+////AwAAAAAAAQAAAPz/AQAAAAAAAVAAAP3/AQAAAAAAAXD9//z/AQAAAAAAAUD9//3/AQAAAAAAAWD///7/AQAAAAAAARD+//7/AQAAAAAAAQA=")
 tile_set = ExtResource("3_6761a")
 
 [node name="Spawn" type="Marker2D" parent="." unique_id=1142878916]
-position = Vector2(-116, -53)
+position = Vector2(-17.5, -48.5)
+
+[node name="Label" type="Label" parent="." unique_id=1252303304]
+offset_left = -95.75
+offset_top = 68.5
+offset_right = 102.25
+offset_bottom = 91.5
+text = "you can also click spikes"
+
+[connection signal="body_entered" from="TileMapLayer2/Spikes" to="TileMapLayer2/Spikes" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45464" to="TileMapLayer2/@Area2D@45464" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45465" to="TileMapLayer2/@Area2D@45465" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45466" to="TileMapLayer2/@Area2D@45466" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45467" to="TileMapLayer2/@Area2D@45467" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45468" to="TileMapLayer2/@Area2D@45468" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45469" to="TileMapLayer2/@Area2D@45469" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45470" to="TileMapLayer2/@Area2D@45470" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45471" to="TileMapLayer2/@Area2D@45471" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45472" to="TileMapLayer2/@Area2D@45472" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45473" to="TileMapLayer2/@Area2D@45473" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45474" to="TileMapLayer2/@Area2D@45474" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45475" to="TileMapLayer2/@Area2D@45475" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45476" to="TileMapLayer2/@Area2D@45476" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45477" to="TileMapLayer2/@Area2D@45477" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45478" to="TileMapLayer2/@Area2D@45478" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45479" to="TileMapLayer2/@Area2D@45479" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45480" to="TileMapLayer2/@Area2D@45480" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45481" to="TileMapLayer2/@Area2D@45481" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45482" to="TileMapLayer2/@Area2D@45482" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45483" to="TileMapLayer2/@Area2D@45483" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45484" to="TileMapLayer2/@Area2D@45484" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45485" to="TileMapLayer2/@Area2D@45485" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45486" to="TileMapLayer2/@Area2D@45486" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45487" to="TileMapLayer2/@Area2D@45487" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45488" to="TileMapLayer2/@Area2D@45488" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45489" to="TileMapLayer2/@Area2D@45489" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45490" to="TileMapLayer2/@Area2D@45490" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45491" to="TileMapLayer2/@Area2D@45491" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45492" to="TileMapLayer2/@Area2D@45492" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45493" to="TileMapLayer2/@Area2D@45493" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45494" to="TileMapLayer2/@Area2D@45494" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45495" to="TileMapLayer2/@Area2D@45495" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45496" to="TileMapLayer2/@Area2D@45496" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45497" to="TileMapLayer2/@Area2D@45497" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45498" to="TileMapLayer2/@Area2D@45498" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45499" to="TileMapLayer2/@Area2D@45499" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45500" to="TileMapLayer2/@Area2D@45500" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45501" to="TileMapLayer2/@Area2D@45501" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45502" to="TileMapLayer2/@Area2D@45502" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45503" to="TileMapLayer2/@Area2D@45503" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45504" to="TileMapLayer2/@Area2D@45504" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45505" to="TileMapLayer2/@Area2D@45505" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45506" to="TileMapLayer2/@Area2D@45506" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45507" to="TileMapLayer2/@Area2D@45507" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45508" to="TileMapLayer2/@Area2D@45508" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45509" to="TileMapLayer2/@Area2D@45509" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45510" to="TileMapLayer2/@Area2D@45510" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45511" to="TileMapLayer2/@Area2D@45511" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45512" to="TileMapLayer2/@Area2D@45512" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45513" to="TileMapLayer2/@Area2D@45513" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45514" to="TileMapLayer2/@Area2D@45514" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45515" to="TileMapLayer2/@Area2D@45515" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45516" to="TileMapLayer2/@Area2D@45516" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45517" to="TileMapLayer2/@Area2D@45517" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45518" to="TileMapLayer2/@Area2D@45518" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45519" to="TileMapLayer2/@Area2D@45519" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45520" to="TileMapLayer2/@Area2D@45520" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45524" to="TileMapLayer2/@Area2D@45524" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45525" to="TileMapLayer2/@Area2D@45525" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45526" to="TileMapLayer2/@Area2D@45526" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45527" to="TileMapLayer2/@Area2D@45527" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45528" to="TileMapLayer2/@Area2D@45528" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45529" to="TileMapLayer2/@Area2D@45529" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45530" to="TileMapLayer2/@Area2D@45530" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45531" to="TileMapLayer2/@Area2D@45531" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45532" to="TileMapLayer2/@Area2D@45532" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45533" to="TileMapLayer2/@Area2D@45533" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45534" to="TileMapLayer2/@Area2D@45534" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45535" to="TileMapLayer2/@Area2D@45535" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45536" to="TileMapLayer2/@Area2D@45536" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45537" to="TileMapLayer2/@Area2D@45537" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45538" to="TileMapLayer2/@Area2D@45538" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45539" to="TileMapLayer2/@Area2D@45539" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45540" to="TileMapLayer2/@Area2D@45540" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45541" to="TileMapLayer2/@Area2D@45541" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45542" to="TileMapLayer2/@Area2D@45542" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45543" to="TileMapLayer2/@Area2D@45543" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45544" to="TileMapLayer2/@Area2D@45544" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45545" to="TileMapLayer2/@Area2D@45545" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45546" to="TileMapLayer2/@Area2D@45546" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45547" to="TileMapLayer2/@Area2D@45547" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45548" to="TileMapLayer2/@Area2D@45548" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45549" to="TileMapLayer2/@Area2D@45549" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45550" to="TileMapLayer2/@Area2D@45550" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45551" to="TileMapLayer2/@Area2D@45551" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45552" to="TileMapLayer2/@Area2D@45552" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45553" to="TileMapLayer2/@Area2D@45553" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45554" to="TileMapLayer2/@Area2D@45554" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45555" to="TileMapLayer2/@Area2D@45555" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45556" to="TileMapLayer2/@Area2D@45556" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45557" to="TileMapLayer2/@Area2D@45557" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45558" to="TileMapLayer2/@Area2D@45558" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45559" to="TileMapLayer2/@Area2D@45559" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45560" to="TileMapLayer2/@Area2D@45560" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45561" to="TileMapLayer2/@Area2D@45561" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45562" to="TileMapLayer2/@Area2D@45562" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45563" to="TileMapLayer2/@Area2D@45563" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45564" to="TileMapLayer2/@Area2D@45564" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45565" to="TileMapLayer2/@Area2D@45565" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45566" to="TileMapLayer2/@Area2D@45566" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45567" to="TileMapLayer2/@Area2D@45567" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45568" to="TileMapLayer2/@Area2D@45568" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45569" to="TileMapLayer2/@Area2D@45569" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45570" to="TileMapLayer2/@Area2D@45570" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45571" to="TileMapLayer2/@Area2D@45571" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45572" to="TileMapLayer2/@Area2D@45572" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45573" to="TileMapLayer2/@Area2D@45573" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45574" to="TileMapLayer2/@Area2D@45574" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45575" to="TileMapLayer2/@Area2D@45575" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45576" to="TileMapLayer2/@Area2D@45576" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@45577" to="TileMapLayer2/@Area2D@45577" method="_on_body_entered"]
