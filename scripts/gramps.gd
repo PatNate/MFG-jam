@@ -209,7 +209,8 @@ func step_sound():
 	$Step.play()
 
 func die():
-	$DeathTimer.start()
+	if $DeathTimer.is_stopped():
+		$DeathTimer.start()
 	isDead = true
 
 func _on_diabetes_hurt_timeout() -> void:
