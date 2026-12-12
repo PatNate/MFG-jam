@@ -612,7 +612,6 @@ debug_path_custom_color = Color(1, 0.17254902, 0.18431373, 0.41960785)
 debug_path_custom_line_width = 2.0
 
 [node name="debug" type="CanvasLayer" parent="." unique_id=642096578]
-visible = false
 
 [node name="DebugLabel" type="TextEdit" parent="debug" unique_id=1464914665]
 offset_left = 65.0

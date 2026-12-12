@@ -14,6 +14,8 @@ func _process(delta: float) -> void:
 			healthPoints -= 0.5
 			DiabetesCanHurt = false
 			$DiabetesHurt.start()
+			
+	#diabetesLevel = get_tree().call_group("Gramps")
 
 func _ready() -> void:
 	update_bars()

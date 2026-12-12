@@ -62,7 +62,7 @@ func _process(delta: float) -> void:
 		$Sprite.offset.x = -4
 
 func _physics_process(delta: float) -> void:
-	$debug/DebugLabel.text = "Wandering: " + var_to_str(isWandering) + "\n Excited: " + var_to_str(isExcited) + "\n Eating: " + var_to_str(isEating) + "\n Sniffing: " + var_to_str(isSniffing)
+	$debug/DebugLabel.text = "Wandering: " + var_to_str(isWandering) + "\n Excited: " + var_to_str(isExcited) + "\n Eating: " + var_to_str(isEating) + "\n Sniffing: " + var_to_str(isSniffing) + "\n Diabetes Lv: " + var_to_str(diabetesLevel)
 
 	if diabetesLevel >= maxDiabetes:
 		if DiabetesCanHurt:
