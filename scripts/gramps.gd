@@ -289,3 +289,7 @@ func _on_enemy_detector_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Enemies"):
 		if area.get_parent().isIsolated:
 			isAttack = true
+
+func level_end():
+	if nearestFood == null:
+		pass

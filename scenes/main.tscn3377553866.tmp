@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bqp3vkeoks5jt"]
+
+[ext_resource type="Script" uid="uid://drxlgf7fsl5ou" path="res://scripts/main.gd" id="1_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://cdsh12ih1eqbp" path="res://scenes/ui.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://bvl0leycw6m0x" path="res://scenes/gramps.tscn" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://dwra83r5h8i4s" path="res://scenes/camera.tscn" id="4_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://7a1ashee3fdu" path="res://scenes/levels/level_0.tscn" id="6_o6xl0"]
+
+[node name="Main" type="Node2D" unique_id=1402701451]
+script = ExtResource("1_jyhfs")
+
+[node name="UI" parent="." unique_id=186203482 instance=ExtResource("1_o5qli")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="HealthBar" parent="UI" index="0" unique_id=555224062]
+offset_left = 252.0
+offset_top = -320.0
+offset_right = 300.0
+offset_bottom = -304.0
+scale = Vector2(4, 4)
+
+[node name="SugarBar" parent="UI" index="1" unique_id=828867239]
+offset_left = 444.0
+offset_top = -320.0
+offset_right = 508.0
+offset_bottom = -288.0
+
+[node name="Camera" parent="." unique_id=485350711 instance=ExtResource("4_tbgi4")]
+
+[node name="Gramps" parent="." unique_id=1271515021 instance=ExtResource("4_jyhfs")]
+position = Vector2(-473, -207)
+
+[node name="Level_0" parent="." unique_id=1704873090 instance=ExtResource("6_o6xl0")]
+
+[editable path="UI"]

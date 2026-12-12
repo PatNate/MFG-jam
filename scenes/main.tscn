@@ -9,8 +9,6 @@
 [node name="Main" type="Node2D" unique_id=1402701451]
 script = ExtResource("1_jyhfs")
 
-[node name="Camera" parent="." unique_id=485350711 instance=ExtResource("4_tbgi4")]
-
 [node name="UI" parent="." unique_id=186203482 instance=ExtResource("1_o5qli")]
 anchors_preset = 0
 anchor_right = 0.0
@@ -31,6 +29,8 @@ offset_left = 444.0
 offset_top = -320.0
 offset_right = 508.0
 offset_bottom = -288.0
+
+[node name="Camera" parent="." unique_id=485350711 instance=ExtResource("4_tbgi4")]
 
 [node name="Gramps" parent="." unique_id=1271515021 instance=ExtResource("4_jyhfs")]
 position = Vector2(-473, -207)
