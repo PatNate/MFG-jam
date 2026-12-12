@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bhk3lbgrp0ryk" path="res://scenes/crate.tscn" id="5_wf1ps"]
 [ext_resource type="PackedScene" uid="uid://diapubf5ry704" path="res://scenes/insulin.tscn" id="6_4poig"]
 [ext_resource type="PackedScene" uid="uid://b3txwatg3fsq6" path="res://scenes/pie.tscn" id="6_slju0"]
+[ext_resource type="PackedScene" uid="uid://dvvalccbf7lhj" path="res://scenes/enemies_base_class.tscn" id="8_tagky"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_bswci"]
 resource_name = "Sweet"
@@ -36,6 +37,9 @@ scenes/1/scene = ExtResource("6_4poig")
 resource_name = "Pie"
 scenes/1/scene = ExtResource("6_slju0")
 
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_wowhw"]
+scenes/1/scene = ExtResource("8_tagky")
+
 [resource]
 sources/0 = SubResource("TileSetScenesCollectionSource_bswci")
 sources/1 = SubResource("TileSetScenesCollectionSource_y4b8a")
@@ -44,3 +48,4 @@ sources/3 = SubResource("TileSetScenesCollectionSource_wf1ps")
 sources/4 = SubResource("TileSetScenesCollectionSource_slju0")
 sources/7 = SubResource("TileSetScenesCollectionSource_4poig")
 sources/5 = SubResource("TileSetScenesCollectionSource_tagky")
+sources/8 = SubResource("TileSetScenesCollectionSource_wowhw")

@@ -17,14 +17,14 @@ tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAAADAAAAAQAAAAAAAAAEAAAAAQAAAAA
 tile_set = ExtResource("1_014kd")
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=413475971]
-tile_map_data = PackedByteArray("AAD+//z/AQAAAAAAAVD+//3/AQAAAAAAAXACAP//AgAAAAAAAVD9/wAAAgAAAAAAAXD9////AgAAAAAAAVD7//z/AQAAAAAAAVD7//3/AQAAAAAAAXD4////AAAAAAAAAQAAAP//BAAAAAAAAQAFAAMABwAAAAAAAQAEAAIAAQAAAAAAAVAEAAMAAQAAAAAAAXD///7/AwAAAAAAAQAAAP7/AwAAAAAAAQD+/wMAAAAAAAAAAQD5/wIAAAAAAAAAAQD7/wMABQAAAAAAAQAFAAAABQAAAAAAAQD9//z/AAAAAAAAAQADAPz/AwAAAAAAAQADAP3/AwAAAAAAAQAEAPz/AwAAAAAAAQAEAP3/AwAAAAAAAQAFAP3/AwAAAAAAAQAFAPz/AwAAAAAAAQAHAPz/BwAAAAAAAQA=")
+tile_map_data = PackedByteArray("AAD+//z/AQAAAAAAAVD+//3/AQAAAAAAAXACAP//AgAAAAAAAVD9/wAAAgAAAAAAAXD9////AgAAAAAAAVD7//z/AQAAAAAAAVD7//3/AQAAAAAAAXD4////AAAAAAAAAQAAAP//BAAAAAAAAQAFAAMABwAAAAAAAQAEAAIAAQAAAAAAAVAEAAMAAQAAAAAAAXD///7/AwAAAAAAAQAAAP7/AwAAAAAAAQD+/wMAAAAAAAAAAQD5/wIAAAAAAAAAAQD7/wMABQAAAAAAAQAFAAAABQAAAAAAAQD9//z/AAAAAAAAAQADAPz/AwAAAAAAAQADAP3/AwAAAAAAAQAEAPz/AwAAAAAAAQAEAP3/AwAAAAAAAQAFAP3/AwAAAAAAAQAFAPz/AwAAAAAAAQAHAPz/BwAAAAAAAQABAPz/CAAAAAAAAQA=")
 tile_set = ExtResource("2_rus8k")
 
 [connection signal="body_entered" from="TileMapLayer2/Spikes" to="TileMapLayer2/Spikes" method="_on_body_entered"]
-[connection signal="body_entered" from="TileMapLayer2/@Area2D@421507" to="TileMapLayer2/@Area2D@421507" method="_on_body_entered"]
-[connection signal="body_entered" from="TileMapLayer2/@Area2D@421512" to="TileMapLayer2/@Area2D@421512" method="_on_body_entered"]
-[connection signal="body_entered" from="TileMapLayer2/@Area2D@421513" to="TileMapLayer2/@Area2D@421513" method="_on_body_entered"]
-[connection signal="body_entered" from="TileMapLayer2/@Area2D@421514" to="TileMapLayer2/@Area2D@421514" method="_on_body_entered"]
-[connection signal="body_entered" from="TileMapLayer2/@Area2D@421515" to="TileMapLayer2/@Area2D@421515" method="_on_body_entered"]
-[connection signal="body_entered" from="TileMapLayer2/@Area2D@421516" to="TileMapLayer2/@Area2D@421516" method="_on_body_entered"]
-[connection signal="body_entered" from="TileMapLayer2/@Area2D@421517" to="TileMapLayer2/@Area2D@421517" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@416930" to="TileMapLayer2/@Area2D@416930" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@416935" to="TileMapLayer2/@Area2D@416935" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@416936" to="TileMapLayer2/@Area2D@416936" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@416937" to="TileMapLayer2/@Area2D@416937" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@416938" to="TileMapLayer2/@Area2D@416938" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@416939" to="TileMapLayer2/@Area2D@416939" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@416940" to="TileMapLayer2/@Area2D@416940" method="_on_body_entered"]

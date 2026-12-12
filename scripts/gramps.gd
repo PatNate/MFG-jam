@@ -24,6 +24,7 @@ var isSniffing :bool = false
 var isShot :bool = false
 var isDead :bool = false
 var isHurt :bool = false
+var isAngy :bool = false
 @export var isAttack :bool = false
 
 func _ready() -> void:
@@ -44,6 +45,8 @@ func _process(delta: float) -> void:
 		animation.play("shot")
 	elif isEating:
 		animation.play("eat")
+	elif isAngy:
+		animation.play("scared")
 	elif isSniffing:
 		animation.play("sniff")
 	elif velocity != Vector2(0, 0) and !isExcited:
@@ -87,12 +90,24 @@ func _physics_process(delta: float) -> void:
 		speed = 0
 		velocity = Vector2.ZERO
 		isExcited = false
+	elif isAttack:
+		speed = 0
+		velocity = Vector2.ZERO
+		isExcited = false
+	elif isAngy:
+		isSniffing = false
+		speed = runSpeed
+		if nearestFood != null:
+			$Navigation.target_position = nearestFood.global_position
+			velocity = global_position.direction_to($Navigation.get_next_path_position()) * speed
+			
 	elif isSniffing:
 		speed = 0
 		velocity = Vector2.ZERO
 		isExcited = false
 	elif threat != null:
-		velocity = runSpeed * global_position.direction_to(threat.global_position)
+		speed = runSpeed
+		velocity = speed * global_position.direction_to(threat.global_position)
 	elif isExcited:
 		speed = runSpeed
 		#isWandering = false
@@ -128,7 +143,8 @@ func _physics_process(delta: float) -> void:
 					isExcited = true
 					isWandering = false'''
 			
-	
+	if isAttack:
+		isExcited = false
 	
 	if move_and_slide():
 		resolve_collisions()
@@ -170,8 +186,9 @@ func findNearestFood():
 			if $EdiblesDetector.is_colliding():
 				if $EdiblesDetector.get_collider() != null:
 					if $EdiblesDetector.get_collider().is_in_group("Enemies"):
-						if $EdiblesDetector.get_collider().isIsolated:
+						if $EdiblesDetector.get_collider().get_parent().isIsolated:
 							visibleSurroundingEnemies.append(i)
+							isAngy = true
 						else:
 							visibleSurroundingEnemiesDanger.append(i)
 		
@@ -180,6 +197,9 @@ func findNearestFood():
 			
 		if visibleSurroundingEnemiesDanger.is_empty():
 			threat = null
+			
+		if visibleSurroundingEnemies.is_empty():
+			isAngy = false
 		
 		for i in surroundingPies:
 			if global_position.distance_squared_to(i.global_position) < currShortestDistance:
@@ -266,7 +286,7 @@ func _on_hurt_timer_timeout() -> void:
 	isHurt = false
 
 
-func _on_attack_area_area_entered(area: Area2D) -> void:
+func _on_enemy_detector_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Enemies"):
-		if area.isIsolated:
+		if area.get_parent().isIsolated:
 			isAttack = true
