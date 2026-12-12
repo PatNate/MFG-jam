@@ -3,9 +3,9 @@ extends Node2D
 func _ready() -> void:
 	$Camera/FadePlayer.play("Fade_in")
 
-func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("test button"):
-		next_level()
+#func _process(delta: float) -> void:
+	#if Input.is_action_just_pressed("test button"):
+		#next_level()
 
 func next_level():
 	var current_level: Node = get_child(-1)

@@ -36,6 +36,7 @@ GrampsNavigation=""
 UI=""
 Enemies=""
 Insulin=""
+Level=""
 
 [gui]
 

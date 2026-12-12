@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://3vmhk1qh0f6h"]
+
+[ext_resource type="Texture2D" uid="uid://bwai8unewe4yv" path="res://assets/end.png" id="1_mwn6m"]
+
+[node name="end" type="Node2D" unique_id=133112328]
+
+[node name="End" type="Sprite2D" parent="." unique_id=780338444]
+texture = ExtResource("1_mwn6m")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1029110070]
+zoom = Vector2(2, 2)

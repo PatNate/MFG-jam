@@ -292,4 +292,4 @@ func _on_enemy_detector_area_entered(area: Area2D) -> void:
 
 func level_end():
 	if nearestFood == null:
-		pass
+		get_tree().call_group("Level", "change_level")
