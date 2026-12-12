@@ -13,9 +13,10 @@ func next_level():
 	
 	var next_level_path = "res://scenes/levels/level_" + str(next_level_number) + ".tscn"
 	
-	var newLevel:PackedScene = load(next_level_path)
-	current_level.replace_by(newLevel.instantiate())
+	var newLevel = load(next_level_path).instantiate()
+	remove_child(current_level)
 	current_level.queue_free()
+	add_child(newLevel)
 	
 	print(current_level)
 	print(next_level_number)
