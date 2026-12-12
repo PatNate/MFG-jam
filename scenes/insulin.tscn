@@ -29,7 +29,7 @@ collision_layer = 8
 shape = SubResource("CircleShape2D_xjikr")
 
 [node name="DespawnTimer" type="Timer" parent="." unique_id=1721957033]
-wait_time = 3.0
+wait_time = 1.5
 one_shot = true
 
 [connection signal="body_entered" from="GrampsDetector" to="." method="_on_gramps_detector_entered"]

@@ -21,10 +21,10 @@ tile_map_data = PackedByteArray("AAD+//z/AQAAAAAAAVD+//3/AQAAAAAAAXACAP//AgAAAAA
 tile_set = ExtResource("2_rus8k")
 
 [connection signal="body_entered" from="TileMapLayer2/Spikes" to="TileMapLayer2/Spikes" method="_on_body_entered"]
-[connection signal="body_entered" from="TileMapLayer2/@Area2D@131108" to="TileMapLayer2/@Area2D@131108" method="_on_body_entered"]
-[connection signal="body_entered" from="TileMapLayer2/@Area2D@131785" to="TileMapLayer2/@Area2D@131785" method="_on_body_entered"]
-[connection signal="body_entered" from="TileMapLayer2/@Area2D@131786" to="TileMapLayer2/@Area2D@131786" method="_on_body_entered"]
-[connection signal="body_entered" from="TileMapLayer2/@Area2D@131787" to="TileMapLayer2/@Area2D@131787" method="_on_body_entered"]
-[connection signal="body_entered" from="TileMapLayer2/@Area2D@131788" to="TileMapLayer2/@Area2D@131788" method="_on_body_entered"]
-[connection signal="body_entered" from="TileMapLayer2/@Area2D@131789" to="TileMapLayer2/@Area2D@131789" method="_on_body_entered"]
-[connection signal="body_entered" from="TileMapLayer2/@Area2D@131790" to="TileMapLayer2/@Area2D@131790" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@421507" to="TileMapLayer2/@Area2D@421507" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@421512" to="TileMapLayer2/@Area2D@421512" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@421513" to="TileMapLayer2/@Area2D@421513" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@421514" to="TileMapLayer2/@Area2D@421514" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@421515" to="TileMapLayer2/@Area2D@421515" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@421516" to="TileMapLayer2/@Area2D@421516" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer2/@Area2D@421517" to="TileMapLayer2/@Area2D@421517" method="_on_body_entered"]

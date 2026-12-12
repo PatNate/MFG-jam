@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dwra83r5h8i4s" path="res://scenes/camera.tscn" id="4_tklts"]
 [ext_resource type="Texture2D" uid="uid://clxk6gql5j3c5" path="res://assets/pfps/Tetra.png" id="5_dc4i4"]
 [ext_resource type="Texture2D" uid="uid://ceqvq50hcpv51" path="res://assets/pfps/Appletar.png" id="6_cs5ya"]
+[ext_resource type="Texture2D" uid="uid://5fl07b8rvi8t" path="res://assets/logo.png" id="7_b344i"]
 [ext_resource type="Texture2D" uid="uid://qnkf73m5ecvx" path="res://assets/pfps/Twaz.png" id="7_mykxm"]
 [ext_resource type="Texture2D" uid="uid://3ueuncc53rww" path="res://assets/pfps/Neo.png" id="8_tklts"]
 [ext_resource type="Texture2D" uid="uid://bbes67s2op4bl" path="res://assets/Menu_Buttons_Sheet.png" id="9_mykxm"]
@@ -178,6 +179,11 @@ texture_pressed = SubResource("AtlasTexture_56bt2")
 z_index = -1
 position = Vector2(640, 360)
 texture = ExtResource("22_w03br")
+
+[node name="Logo" type="Sprite2D" parent="." unique_id=1522007104]
+position = Vector2(640, 183)
+scale = Vector2(4, 4)
+texture = ExtResource("7_b344i")
 
 [node name="Credits" type="Control" parent="." unique_id=1450135634]
 anchors_preset = 0

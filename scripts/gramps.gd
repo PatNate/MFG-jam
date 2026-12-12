@@ -20,15 +20,26 @@ var isWandering :bool = false
 var isExcited :bool = false
 var isEating :bool = false
 var isSniffing :bool = false
+var isShot :bool = false
+var isDead :bool = false
+var isHurt :bool = false
 
 func _ready() -> void:
 	animation.play("idle")
 
 func _process(delta: float) -> void:
-	if velocity == Vector2(0, 0) and !isEating:
+	if velocity == Vector2(0, 0) and !isEating and !isShot and !isSniffing and !isDead and !isHurt:
 		animation.play("idle")
+	elif isDead:
+		animation.play("die")
+	elif isHurt:
+		animation.play("hurt")
+	elif isShot:
+		animation.play("shot")
 	elif isEating:
 		animation.play("eat")
+	elif isSniffing:
+		animation.play("sniff")
 	elif velocity != Vector2(0, 0) and !isExcited:
 		animation.play("walk")
 	elif velocity != Vector2(0, 0) and isExcited:
@@ -49,6 +60,7 @@ func _physics_process(delta: float) -> void:
 			healthPoints -= 0.5
 			DiabetesCanHurt = false
 			$DiabetesHurt.start()
+			hurt()
 
 	if healthPoints <= 0.0:
 		die()
@@ -57,7 +69,18 @@ func _physics_process(delta: float) -> void:
 		speed = 0
 		velocity = Vector2.ZERO
 		isExcited = false
-		#$Navigation.target_position = global_position
+	elif isShot:
+		speed = 0
+		velocity = Vector2.ZERO
+		isExcited = false
+	elif isDead:
+		speed = 0
+		velocity = Vector2.ZERO
+		isExcited = false
+	elif isHurt:
+		speed = 0
+		velocity = Vector2.ZERO
+		isExcited = false
 	elif isSniffing:
 		speed = 0
 		velocity = Vector2.ZERO
@@ -80,7 +103,7 @@ func _physics_process(delta: float) -> void:
 		
 	
 	
-	if $SurroundEdiblesDetector.get_overlapping_areas().is_empty() == false and !isEating:
+	if $SurroundEdiblesDetector.get_overlapping_areas().is_empty() == false and !isEating and !isShot:
 		findNearestFood()
 		
 		if nearestFood != null:
@@ -145,7 +168,7 @@ func _on_wander_timer_timeout() -> void:
 	var randPos :Vector2
 	randPos.x = randf_range(global_position.x + 60, global_position.x - 60)
 	randPos.y = randf_range(global_position.y + 60, global_position.y - 60)
-	if !isExcited and !isEating and !isWandering:
+	if !isExcited and !isEating and !isWandering and !isShot:
 		isWandering = true
 		$WanderTimer.wait_time = randf_range(5 , 10)
 		$Navigation.target_position = randPos
@@ -163,29 +186,44 @@ func _on_collectibles_detector_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Edibles"):
 		$Navigation.target_position = global_position
 		isExcited = false
-		isEating = true
 		isSniffing = false
 		$SniffTimer.stop()
 		$StopSniffing.stop()
 		velocity = Vector2.ZERO
-		$EatingTimer.start()
+		if !area.is_in_group("Insulin"):
+			$EatingTimer.start()
+			isEating = true
+		elif area.is_in_group("Insulin"):
+			$ShotTimer.start()
+			isShot = true
 
 
 func _on_sniff_timer_timeout() -> void:
 	isSniffing = true
 	$StopSniffing.start()
 
-
 func _on_stop_sniffing_timeout() -> void:
 	isSniffing = false
 
 func step_sound():
 	$Step.play()
-	
 
 func die():
-	get_tree().reload_current_scene()
-
+	$DeathTimer.start()
+	isDead = true
 
 func _on_diabetes_hurt_timeout() -> void:
 	DiabetesCanHurt = true
+
+func hurt():
+	$HurtTimer.start()
+	isHurt = true
+
+func _on_death_timer_timeout() -> void:
+	get_tree().reload_current_scene()
+
+func _on_shot_timer_timeout() -> void:
+	isShot = false
+
+func _on_hurt_timer_timeout() -> void:
+	isHurt = false

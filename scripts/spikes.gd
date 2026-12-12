@@ -13,6 +13,7 @@ func _on_body_entered(body: Node2D) -> void:
 			$HurtCooldown.start()
 			body.healthPoints -= 1.0
 			get_tree().call_group("UI", "hurt")
+			get_tree().call_group("Gramps", "hurt")
 			print(body.healthPoints)
 			
 
