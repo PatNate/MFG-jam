@@ -10,6 +10,11 @@ var credits_counter = 0
 var default_credits_time = 120.0
 var no_more_credits_time = 19.03
 
+var pannel = 2
+
+func _ready() -> void:
+	$Intro.show()
+
 func _on_play_button_pressed() -> void:
 	$FadeWait.start()
 	fade_player.play("Fade_out")
@@ -45,3 +50,11 @@ func no_more_credits():
 	$Credits/Images.hide()
 	$Credits/Default_credits_text.hide()
 	$Credits/Credits_fake.show()
+
+func _on_button_pressed() -> void:
+	if pannel <= 3:
+		$Intro/Intro_cutscene.play("pannel " + str(pannel))
+		print("switching to pannel " + str(pannel))
+		pannel += 1
+	else:
+		$Intro.hide()

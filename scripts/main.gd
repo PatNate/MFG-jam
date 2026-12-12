@@ -8,6 +8,7 @@ func _ready() -> void:
 		#next_level()
 
 func next_level():
+	fade_out()
 	var current_level: Node = get_child(-1)
 	var next_level_number = current_level.scene_file_path.to_int() + 1
 	
@@ -22,3 +23,10 @@ func next_level():
 	print(next_level_number)
 	print(next_level_path)
 	print(newLevel)
+
+func fade_out():
+	$Camera/FadePlayer.play("Fade_out")
+	$Camera/FadePlayer/Timer.start()
+
+func _on_timer_timeout() -> void:
+	$Camera/FadePlayer.play("Fade_in")

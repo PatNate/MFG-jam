@@ -1,11 +1,34 @@
 [gd_scene format=3 uid="uid://3vmhk1qh0f6h"]
 
 [ext_resource type="Texture2D" uid="uid://bwai8unewe4yv" path="res://assets/end.png" id="1_mwn6m"]
+[ext_resource type="Script" uid="uid://nx81x1sdwf86" path="res://scripts/end.gd" id="1_p7m4f"]
+[ext_resource type="PackedScene" uid="uid://dwra83r5h8i4s" path="res://scenes/camera.tscn" id="2_3d26k"]
+[ext_resource type="Theme" uid="uid://crqbeajf1c1jk" path="res://assets/themes/Default_theme.tres" id="4_bvfni"]
 
 [node name="end" type="Node2D" unique_id=133112328]
+script = ExtResource("1_p7m4f")
 
 [node name="End" type="Sprite2D" parent="." unique_id=780338444]
 texture = ExtResource("1_mwn6m")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1029110070]
+[node name="Camera" parent="." unique_id=485350711 instance=ExtResource("2_3d26k")]
 zoom = Vector2(2, 2)
+
+[node name="Label" type="Label" parent="." unique_id=1936132361]
+offset_left = -125.0
+offset_top = -178.0
+offset_right = 124.0
+offset_bottom = -120.0
+theme = ExtResource("4_bvfni")
+theme_override_font_sizes/font_size = 128
+text = "THE END"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=1017585915]
+offset_left = -25.0
+offset_top = -126.0
+offset_right = 24.0
+offset_bottom = -110.0
+theme = ExtResource("4_bvfni")
+text = "for now"
+horizontal_alignment = 1

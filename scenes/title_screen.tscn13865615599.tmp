@@ -1,0 +1,615 @@
+[gd_scene format=3 uid="uid://b2p2nhlg8o6ro"]
+
+[ext_resource type="Theme" uid="uid://crqbeajf1c1jk" path="res://assets/themes/Default_theme.tres" id="1_fgkus"]
+[ext_resource type="Script" uid="uid://dhrg4rdt406td" path="res://scripts/title_screen.gd" id="1_s4lrb"]
+[ext_resource type="Texture2D" uid="uid://biy1bflxc2lp7" path="res://assets/pfps/PFPs.png" id="2_sa3yf"]
+[ext_resource type="Texture2D" uid="uid://ci6nhqbi4wl30" path="res://assets/pfps/PatNate.png" id="4_mgrm8"]
+[ext_resource type="PackedScene" uid="uid://dwra83r5h8i4s" path="res://scenes/camera.tscn" id="4_tklts"]
+[ext_resource type="Texture2D" uid="uid://clxk6gql5j3c5" path="res://assets/pfps/Tetra.png" id="5_dc4i4"]
+[ext_resource type="Texture2D" uid="uid://ceqvq50hcpv51" path="res://assets/pfps/Appletar.png" id="6_cs5ya"]
+[ext_resource type="Texture2D" uid="uid://5fl07b8rvi8t" path="res://assets/logo.png" id="7_b344i"]
+[ext_resource type="Texture2D" uid="uid://qnkf73m5ecvx" path="res://assets/pfps/Twaz.png" id="7_mykxm"]
+[ext_resource type="Texture2D" uid="uid://3ueuncc53rww" path="res://assets/pfps/Neo.png" id="8_tklts"]
+[ext_resource type="Texture2D" uid="uid://bbes67s2op4bl" path="res://assets/Menu_Buttons_Sheet.png" id="9_mykxm"]
+[ext_resource type="Texture2D" uid="uid://dxvl32r14tjf3" path="res://assets/server_screenshots/image.png" id="11_neciy"]
+[ext_resource type="Texture2D" uid="uid://ctsoja6mgcn02" path="res://assets/server_screenshots/IMG_3145.png" id="12_w03br"]
+[ext_resource type="Texture2D" uid="uid://c83f7nljvcfph" path="res://assets/server_screenshots/IMG_3146.png" id="13_jr68i"]
+[ext_resource type="Texture2D" uid="uid://ctschus6hugnk" path="res://assets/server_screenshots/IMG_3147.png" id="14_b344i"]
+[ext_resource type="Texture2D" uid="uid://chcecnrhg7dbs" path="res://assets/server_screenshots/IMG_3160.png" id="15_gm4k0"]
+[ext_resource type="Texture2D" uid="uid://bik51wrgmu52k" path="res://assets/server_screenshots/IMG_9819.png" id="16_mce2t"]
+[ext_resource type="Texture2D" uid="uid://cvhv6f26d0h1c" path="res://assets/server_screenshots/IMG_9826.png" id="17_htdhw"]
+[ext_resource type="Texture2D" uid="uid://b6336olvb7avt" path="res://assets/server_screenshots/IMG_9827.png" id="18_12ga3"]
+[ext_resource type="Texture2D" uid="uid://y5s188nlgl0w" path="res://assets/server_screenshots/IMG_9828.png" id="19_yrrko"]
+[ext_resource type="Texture2D" uid="uid://bpxenf4qowyu7" path="res://assets/server_screenshots/Screenshot_2026-12-10_at_12.38.01.png" id="20_aidx5"]
+[ext_resource type="Texture2D" uid="uid://blxar1wrqoeuv" path="res://assets/server_screenshots/Screenshot_2026-12-10_at_21.29.43.png" id="21_6uh13"]
+[ext_resource type="Texture2D" uid="uid://c44l2a5x8gvdf" path="res://assets/bg.png" id="22_w03br"]
+[ext_resource type="Texture2D" uid="uid://bnpvoy8sckgyc" path="res://assets/server_screenshots/image(2).png" id="23_jr68i"]
+[ext_resource type="Texture2D" uid="uid://dhjmno3iwds4d" path="res://assets/beginning_cutscene.png" id="25_gm4k0"]
+[ext_resource type="Texture2D" uid="uid://jf28uj8nq7nl" path="res://assets/next.png" id="26_mce2t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2mvqf"]
+atlas = ExtResource("9_mykxm")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_56bt2"]
+atlas = ExtResource("9_mykxm")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="Animation" id="Animation_mgrm8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(640, 360)]
+}
+
+[sub_resource type="Animation" id="Animation_s4lrb"]
+resource_name = "credits"
+length = 120.0
+step = 0.0033
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 110, 119.9967, 120),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(640, 360), Vector2(640, 9116), Vector2(640, 9116), Vector2(640, 360)]
+}
+
+[sub_resource type="Animation" id="Animation_e54dn"]
+resource_name = "no_more_credits"
+length = 19.0333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 8.55, 19, 19.033333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 1425), Vector2(0, 1425), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mgrm8"]
+_data = {
+&"RESET": SubResource("Animation_mgrm8"),
+&"credits": SubResource("Animation_s4lrb"),
+&"no_more_credits": SubResource("Animation_e54dn")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gm4k0"]
+atlas = ExtResource("25_gm4k0")
+region = Rect2(0, 0, 640, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mce2t"]
+atlas = ExtResource("25_gm4k0")
+region = Rect2(640, 0, 640, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htdhw"]
+atlas = ExtResource("25_gm4k0")
+region = Rect2(1280, 0, 640, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12ga3"]
+atlas = ExtResource("25_gm4k0")
+region = Rect2(1920, 0, 640, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yrrko"]
+atlas = ExtResource("25_gm4k0")
+region = Rect2(2560, 0, 640, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aidx5"]
+atlas = ExtResource("25_gm4k0")
+region = Rect2(3200, 0, 640, 480)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ke0wg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gm4k0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mce2t")
+}],
+"loop": 1,
+"name": &"pannel 1",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_htdhw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_12ga3")
+}],
+"loop": 1,
+"name": &"pannel 2",
+"speed": 2.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yrrko")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aidx5")
+}],
+"loop": 1,
+"name": &"pannel 3",
+"speed": 3.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6uh13"]
+atlas = ExtResource("26_mce2t")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y8m2v"]
+atlas = ExtResource("26_mce2t")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r0uj2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6uh13")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y8m2v")
+}],
+"loop": 1,
+"name": &"Button",
+"speed": 2.0
+}]
+
+[node name="Title Screen" type="Control" unique_id=773536917]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -1280.0
+offset_top = -720.0
+script = ExtResource("1_s4lrb")
+
+[node name="Playbel" type="Label" parent="." unique_id=296550827]
+z_index = 1
+layout_mode = 0
+offset_left = 564.0
+offset_top = 390.0
+offset_right = 711.0
+offset_bottom = 448.0
+theme = ExtResource("1_fgkus")
+theme_override_font_sizes/font_size = 96
+text = "PLAY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Camera" parent="." unique_id=485350711 instance=ExtResource("4_tklts")]
+position = Vector2(640, 360)
+
+[node name="FadeWait" type="Timer" parent="." unique_id=569871953]
+one_shot = true
+
+[node name="Margins" type="MarginContainer" parent="." unique_id=482035299]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 887
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Container" type="VBoxContainer" parent="Margins" unique_id=169326526]
+layout_mode = 2
+alignment = 2
+
+[node name="Credits" type="Label" parent="Margins/Container" unique_id=195854524]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("1_fgkus")
+theme_override_font_sizes/font_size = 128
+text = "CREDITS"
+horizontal_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="Margins/Container" unique_id=2121333085]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme = ExtResource("1_fgkus")
+texture_normal = ExtResource("2_sa3yf")
+
+[node name="PlayButton" type="TextureButton" parent="." unique_id=1666350967]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_right = -64.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4, 4)
+action_mode = 0
+texture_normal = SubResource("AtlasTexture_2mvqf")
+texture_pressed = SubResource("AtlasTexture_56bt2")
+
+[node name="Bg" type="Sprite2D" parent="." unique_id=373990378]
+z_index = -1
+position = Vector2(640, 360)
+texture = ExtResource("22_w03br")
+
+[node name="Logo" type="Sprite2D" parent="." unique_id=1522007104]
+position = Vector2(640, 183)
+scale = Vector2(4, 4)
+texture = ExtResource("7_b344i")
+
+[node name="Credits" type="Control" parent="." unique_id=1450135634]
+anchors_preset = 0
+offset_top = 720.0
+offset_right = 1280.0
+offset_bottom = 5720.0
+
+[node name="Default_credits_text" type="Node2D" parent="Credits" unique_id=681964873]
+
+[node name="Credits_1" type="RichTextLabel" parent="Credits/Default_credits_text" unique_id=1341522051]
+offset_top = 720.0
+offset_right = 1280.0
+offset_bottom = 1260.0
+theme = ExtResource("1_fgkus")
+theme_override_font_sizes/normal_font_size = 64
+theme_override_font_sizes/bold_font_size = 128
+bbcode_enabled = true
+text = "[font_size=512]CREDITS[/font_size]
+
+
+
+[b]Devs[/b] 
+
+
+PatNate
+
+Tetra"
+horizontal_alignment = 1
+
+[node name="Credits_2" type="RichTextLabel" parent="Credits/Default_credits_text" unique_id=136019264]
+offset_top = 1804.0
+offset_right = 1280.0
+offset_bottom = 2213.0
+theme = ExtResource("1_fgkus")
+theme_override_font_sizes/normal_font_size = 64
+theme_override_font_sizes/bold_font_size = 128
+bbcode_enabled = true
+text = "[b]Ideas[/b] 
+
+
+NeoKnight
+
+PatNate
+
+Twaz
+
+Tetra
+
+Appletar"
+horizontal_alignment = 1
+
+[node name="Credits_3" type="RichTextLabel" parent="Credits/Default_credits_text" unique_id=1492704211]
+offset_top = 3105.0
+offset_right = 1280.0
+offset_bottom = 3323.0
+theme = ExtResource("1_fgkus")
+theme_override_font_sizes/normal_font_size = 64
+theme_override_font_sizes/bold_font_size = 128
+bbcode_enabled = true
+text = "[b]Art[/b] 
+
+
+Twaz
+
+Appletar"
+horizontal_alignment = 1
+
+[node name="Credits_4" type="RichTextLabel" parent="Credits/Default_credits_text" unique_id=585380986]
+offset_top = 4132.0
+offset_right = 1280.0
+offset_bottom = 4411.0
+theme = ExtResource("1_fgkus")
+theme_override_font_sizes/normal_font_size = 64
+theme_override_font_sizes/bold_font_size = 128
+bbcode_enabled = true
+text = "[b]Testing[/b] 
+
+
+Appletar
+
+PatNate
+
+Tetra"
+horizontal_alignment = 1
+
+[node name="Credits_5" type="RichTextLabel" parent="Credits/Default_credits_text" unique_id=2111345124]
+offset_top = 5323.0
+offset_right = 1280.0
+offset_bottom = 5482.0
+theme = ExtResource("1_fgkus")
+theme_override_font_sizes/normal_font_size = 64
+theme_override_font_sizes/bold_font_size = 128
+bbcode_enabled = true
+text = "[b]SFX/Music[/b] 
+
+
+Twaz"
+horizontal_alignment = 1
+
+[node name="Credits_fake" type="RichTextLabel" parent="Credits" unique_id=1282845214]
+visible = false
+layout_mode = 0
+offset_top = 720.0
+offset_right = 1280.0
+offset_bottom = 1260.0
+theme = ExtResource("1_fgkus")
+theme_override_font_sizes/normal_font_size = 64
+theme_override_font_sizes/bold_font_size = 128
+bbcode_enabled = true
+text = "	
+	
+	
+	
+	
+	You dont need to see the credits again
+	
+	for you have already seen them 10 whole times
+	
+	you know what role PatNate played and how Tetra is to blame for the missing UI buttons
+	
+	and about the increased efficiency of our team
+	
+	
+	
+	
+	if you really want though you can watch them again i don't actually care lol
+	"
+horizontal_alignment = 1
+
+[node name="CreditsBG" type="ColorRect" parent="Credits" unique_id=899107430]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 3756.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CreditsTimer" type="Timer" parent="Credits" unique_id=384446352]
+wait_time = 60.0
+one_shot = true
+
+[node name="CreditsPlayer" type="AnimationPlayer" parent="Credits" unique_id=1013672987]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_mgrm8")
+
+[node name="BOTTOM TEXT" type="Label" parent="Credits" unique_id=1173544100]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 8648.0
+offset_right = 1281.0
+offset_bottom = 8706.0
+theme = ExtResource("1_fgkus")
+theme_override_font_sizes/font_size = 128
+text = "BOTTOM TEXT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Images" type="Node2D" parent="Credits" unique_id=428162244]
+
+[node name="PatNate" type="Sprite2D" parent="Credits/Images" unique_id=771126078]
+position = Vector2(964, 1121)
+texture = ExtResource("4_mgrm8")
+
+[node name="Label" type="Label" parent="Credits/Images/PatNate" unique_id=1260116577]
+offset_left = 17.0
+offset_top = 133.0
+offset_right = 123.0
+offset_bottom = 163.0
+theme = ExtResource("1_fgkus")
+theme_override_font_sizes/font_size = 64
+text = "PatNate"
+horizontal_alignment = 2
+
+[node name="Tetra" type="Sprite2D" parent="Credits/Images" unique_id=747969178]
+position = Vector2(1061, 2047)
+texture = ExtResource("5_dc4i4")
+
+[node name="Label" type="Label" parent="Credits/Images/Tetra" unique_id=700368493]
+offset_left = 17.0
+offset_top = 133.0
+offset_right = 123.0
+offset_bottom = 163.0
+theme = ExtResource("1_fgkus")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 64
+text = "Tetra"
+horizontal_alignment = 2
+
+[node name="Appletar" type="Sprite2D" parent="Credits/Images" unique_id=1507611080]
+position = Vector2(901, 4168)
+texture = ExtResource("6_cs5ya")
+
+[node name="Label" type="Label" parent="Credits/Images/Appletar" unique_id=1638358643]
+offset_left = 11.0
+offset_top = 133.0
+offset_right = 123.0
+offset_bottom = 163.0
+theme = ExtResource("1_fgkus")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 64
+text = "Appletar"
+horizontal_alignment = 2
+
+[node name="Twaz" type="Sprite2D" parent="Credits/Images" unique_id=2077425302]
+position = Vector2(963, 3257)
+texture = ExtResource("7_mykxm")
+
+[node name="Label" type="Label" parent="Credits/Images/Twaz" unique_id=1989086314]
+offset_left = 17.0
+offset_top = 133.0
+offset_right = 123.0
+offset_bottom = 163.0
+theme = ExtResource("1_fgkus")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 64
+text = "Twaz"
+horizontal_alignment = 2
+
+[node name="Neo" type="Sprite2D" parent="Credits/Images" unique_id=182242174]
+position = Vector2(225, 4985)
+texture = ExtResource("8_tklts")
+
+[node name="Label" type="Label" parent="Credits/Images/Neo" unique_id=1592580015]
+offset_left = -11.0
+offset_top = 133.0
+offset_right = 123.0
+offset_bottom = 163.0
+theme = ExtResource("1_fgkus")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 64
+text = "NeoKnight"
+horizontal_alignment = 2
+
+[node name="Img3146" type="Sprite2D" parent="Credits/Images" unique_id=174941329]
+position = Vector2(313, 6675)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("13_jr68i")
+region_enabled = true
+region_rect = Rect2(0, 0, 828, 887)
+
+[node name="Img9826" type="Sprite2D" parent="Credits/Images" unique_id=1164545713]
+position = Vector2(926, 4963)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("17_htdhw")
+
+[node name="Img9827" type="Sprite2D" parent="Credits/Images" unique_id=33506722]
+position = Vector2(347, 5636)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("18_12ga3")
+
+[node name="Img9828" type="Sprite2D" parent="Credits/Images" unique_id=2040556850]
+position = Vector2(452, 1496)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("19_yrrko")
+
+[node name="Screenshot20261210At12_38_01" type="Sprite2D" parent="Credits/Images" unique_id=542041595]
+position = Vector2(586, 4487)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("20_aidx5")
+
+[node name="Screenshot20261210At21_29_43" type="Sprite2D" parent="Credits/Images" unique_id=250899494]
+position = Vector2(314, 2795)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("21_6uh13")
+
+[node name="Img9819" type="Sprite2D" parent="Credits/Images" unique_id=2057549858]
+position = Vector2(941, 2626)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_mce2t")
+
+[node name="Img3147" type="Sprite2D" parent="Credits/Images" unique_id=1732394674]
+position = Vector2(904, 7900)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_b344i")
+
+[node name="Img3160" type="Sprite2D" parent="Credits/Images" unique_id=1832195452]
+position = Vector2(961, 7255)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("15_gm4k0")
+
+[node name="Img3145" type="Sprite2D" parent="Credits/Images" unique_id=84586729]
+position = Vector2(380, 3670)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("12_w03br")
+region_enabled = true
+region_rect = Rect2(0, 223, 828, 1168)
+
+[node name="Image" type="Sprite2D" parent="Credits/Images" unique_id=711092626]
+position = Vector2(901, 6122)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("11_neciy")
+
+[node name="Image(2)" type="Sprite2D" parent="Credits/Images" unique_id=216043904]
+position = Vector2(329, 7589)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("23_jr68i")
+region_enabled = true
+region_rect = Rect2(0, 0, 572, 754)
+
+[node name="Intro" type="Control" parent="." unique_id=1718993280]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="Intro" unique_id=37099005]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 1)
+
+[node name="Intro_cutscene" type="AnimatedSprite2D" parent="Intro" unique_id=1693971154]
+z_index = 10
+position = Vector2(640, 360)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_ke0wg")
+animation = &"pannel 1"
+autoplay = "pannel 1"
+frame_progress = 0.45500353
+
+[node name="Button_Sprite" type="AnimatedSprite2D" parent="Intro" unique_id=1783170867]
+z_index = 10
+position = Vector2(1205, 670)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_r0uj2")
+animation = &"Button"
+autoplay = "Button"
+frame_progress = 0.5689014
+
+[node name="Button" type="Button" parent="Intro" unique_id=592553131]
+layout_mode = 0
+offset_left = 1141.0
+offset_top = 637.0
+offset_right = 1265.0
+offset_bottom = 703.0
+flat = true
+
+[connection signal="timeout" from="FadeWait" to="." method="_on_fade_wait_timeout"]
+[connection signal="pressed" from="Margins/Container/TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="timeout" from="Credits/CreditsTimer" to="." method="_on_credits_finished"]
+[connection signal="pressed" from="Intro/Button" to="." method="_on_button_pressed"]

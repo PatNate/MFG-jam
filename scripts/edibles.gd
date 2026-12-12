@@ -10,5 +10,9 @@ func _on_edibles_body_entered(body: Node2D) -> void:
 		$DespawnTimer.start()
 
 func _on_despawn_timer_timeout() -> void:
-	get_tree().call_group("UI", "increase_diabetes")
+	if self.is_in_group("Potion"):
+		get_tree().call_group("Gramps", "de_age")
+		print("drank pot")
+	elif self.is_in_group("Sweets") or self.is_in_group("Pies"):
+		get_tree().call_group("UI", "increase_diabetes")
 	queue_free()

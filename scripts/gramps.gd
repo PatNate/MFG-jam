@@ -16,7 +16,10 @@ var healthPoints = 6.0
 var nearestFood: Node
 var threat :Node
 
+var age :int = 111
+
 #states
+var isDe_aging :bool = false
 var isWandering :bool = false
 var isExcited :bool = false
 var isEating :bool = false
@@ -31,7 +34,9 @@ func _ready() -> void:
 	animation.play("idle")
 
 func _process(delta: float) -> void:
-	if velocity == Vector2(0, 0) and !isEating and !isShot and !isSniffing and !isDead and !isHurt and !isAttack:
+	if Input.is_action_just_pressed("test button"):
+		de_age()
+	if velocity == Vector2(0, 0) and !isEating and !isShot and !isSniffing and !isDead and !isHurt and !isAttack and !isDe_aging:
 		animation.play("idle")
 	elif isDead:
 		animation.play("die")
@@ -49,6 +54,8 @@ func _process(delta: float) -> void:
 		animation.play("scared")
 	elif isSniffing:
 		animation.play("sniff")
+	elif isDe_aging:
+		animation.play("de_age")
 	elif velocity != Vector2(0, 0) and !isExcited:
 		animation.play("walk")
 	elif velocity != Vector2(0, 0) and isExcited:
@@ -232,8 +239,6 @@ func _on_wander_timer_timeout() -> void:
 		isWandering = false
 		velocity = Vector2.ZERO
 		$WanderTimer.wait_time = randf_range(1 , 3)
-	
-
 
 func _on_eating_timer_timeout() -> void:
 	isEating = false
@@ -296,6 +301,25 @@ func _on_enemy_detector_area_entered(area: Area2D) -> void:
 func level_end():
 	if nearestFood == null:
 		get_tree().call_group("Level", "change_level")
-		
+
 func diabetes() -> float:
 	return diabetesLevel
+
+func de_age():
+	$De_age/age.show()
+	velocity = Vector2.ZERO
+	isDe_aging = true
+	$De_age/de_ageTimer.start()
+
+func _on_de_age_timer_timeout() -> void:
+	if age > 11:
+		age -= 1
+		$De_age/age.text = str(age)
+		velocity = Vector2.ZERO
+	if age == 11:
+		$"..".fade_out()
+		$De_age/de_ageTimer.stop()
+		$De_age/wait.start()
+
+func _on_wait_timeout() -> void:
+	get_tree().change_scene_to_file("res://scenes/end.tscn")

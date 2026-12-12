@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://ov0y7tesx5b"]
+
+[ext_resource type="Script" uid="uid://fnekhngtpnw2" path="res://scripts/edibles.gd" id="1_le10y"]
+[ext_resource type="Texture2D" uid="uid://bhlqowb4wk7l4" path="res://assets/tiles.png" id="2_itmmj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ke0wg"]
+size = Vector2(14, 14)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cogka"]
+radius = 6.0
+
+[node name="Potion" type="CharacterBody2D" unique_id=1468038008 groups=["Edibles", "Potion", "Sweets"]]
+collision_layer = 8
+collision_mask = 18
+script = ExtResource("1_le10y")
+metadata/_custom_type_script = "uid://ca0tfcmnnfd5w"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2089746092]
+shape = SubResource("RectangleShape2D_ke0wg")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1779535429]
+texture = ExtResource("2_itmmj")
+region_enabled = true
+region_rect = Rect2(128, 128, 16, 16)
+
+[node name="GrampsDetector" type="Area2D" parent="." unique_id=1279529039 groups=["Edibles", "Sweets"]]
+z_index = 2
+collision_layer = 8
+
+[node name="Collision" type="CollisionShape2D" parent="GrampsDetector" unique_id=2073663455]
+shape = SubResource("CircleShape2D_cogka")
+
+[node name="DespawnTimer" type="Timer" parent="." unique_id=1334813929]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="body_entered" from="GrampsDetector" to="." method="_on_edibles_body_entered"]
+[connection signal="timeout" from="DespawnTimer" to="." method="_on_despawn_timer_timeout"]

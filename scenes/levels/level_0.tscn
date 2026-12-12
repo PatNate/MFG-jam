@@ -25,7 +25,7 @@ tile_map_data = PackedByteArray("AAAKAAYAAQAIAAIAAAAJAAYAAQAIAAIAAAAIAAYAAQAIAAI
 tile_set = ExtResource("2_uijja")
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=1926876918 groups=["GrampsNavigation"]]
-tile_map_data = PackedByteArray("AAD5/wMAAAAAAAAAAQAHAAMAAAAAAAAAAQADAAAABwAAAAAAAQD+////AQAAAAAAAVD+/wAAAQAAAAAAAXAHAPz/AAAAAAAAAQA=")
+tile_map_data = PackedByteArray("AAD+////AQAAAAAAAVD+/wAAAQAAAAAAAXAHAAIAAAAAAAAAAQD5/wMAAAAAAAAAAQADAAAABwAAAAAAAQAHAPz/AAAAAAAAAQA=")
 tile_set = ExtResource("3_5nv5w")
 
 [node name="Spawn" type="Marker2D" parent="." unique_id=1142878916]

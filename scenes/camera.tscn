@@ -58,6 +58,9 @@ _data = {
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_u26n3")
 
+[node name="Timer" type="Timer" parent="FadePlayer" unique_id=498723965]
+one_shot = true
+
 [node name="Blackout" type="ColorRect" parent="." unique_id=1613022815]
 z_index = 10
 offset_left = -641.0
