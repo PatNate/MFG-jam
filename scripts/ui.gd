@@ -15,7 +15,7 @@ func _process(delta: float) -> void:
 			DiabetesCanHurt = false
 			$DiabetesHurt.start()
 			
-	#diabetesLevel = get_tree().call_group("Gramps")
+	#diabetesLevel = get_tree().call_group("Gramps" , "diabetes")
 
 func _ready() -> void:
 	update_bars()

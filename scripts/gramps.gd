@@ -237,6 +237,9 @@ func _on_wander_timer_timeout() -> void:
 
 func _on_eating_timer_timeout() -> void:
 	isEating = false
+	isSniffing = false
+	$SniffTimer.stop()
+	$StopSniffing.stop()
 
 func _on_collectibles_detector_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Edibles"):
@@ -293,3 +296,6 @@ func _on_enemy_detector_area_entered(area: Area2D) -> void:
 func level_end():
 	if nearestFood == null:
 		get_tree().call_group("Level", "change_level")
+		
+func diabetes() -> float:
+	return diabetesLevel
