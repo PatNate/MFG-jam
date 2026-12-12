@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cdsh12ih1eqbp" path="res://scenes/ui.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://bvl0leycw6m0x" path="res://scenes/gramps.tscn" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://dwra83r5h8i4s" path="res://scenes/camera.tscn" id="4_tbgi4"]
-[ext_resource type="PackedScene" uid="uid://v7hir83hc4pf" path="res://scenes/test_level.tscn" id="6_tefeu"]
+[ext_resource type="PackedScene" uid="uid://7a1ashee3fdu" path="res://scenes/levels/level_0.tscn" id="6_o6xl0"]
 
 [node name="Main" type="Node2D" unique_id=1402701451]
 script = ExtResource("1_jyhfs")
@@ -32,9 +32,9 @@ offset_top = -320.0
 offset_right = 508.0
 offset_bottom = -288.0
 
-[node name="Level 1" parent="." unique_id=1858599491 instance=ExtResource("6_tefeu")]
-
 [node name="Gramps" parent="." unique_id=1271515021 instance=ExtResource("4_jyhfs")]
 position = Vector2(-473, -207)
+
+[node name="Level_0" parent="." unique_id=1704873090 instance=ExtResource("6_o6xl0")]
 
 [editable path="UI"]

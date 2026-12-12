@@ -285,7 +285,6 @@ func _on_shot_timer_timeout() -> void:
 func _on_hurt_timer_timeout() -> void:
 	isHurt = false
 
-
 func _on_enemy_detector_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Enemies"):
 		if area.get_parent().isIsolated:
