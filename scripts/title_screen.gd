@@ -1,8 +1,6 @@
 extends Control
 
 @onready var credits_player: AnimationPlayer = $Credits/CreditsPlayer
-@onready var credits_timer: Timer = $Credits/CreditsTimer
-
 @onready var fade_player: AnimationPlayer = $Camera/FadePlayer
 
 var playing_credits = false
@@ -24,6 +22,8 @@ func _on_texture_button_pressed() -> void:
 	if !playing_credits:
 		credits_counter += 1
 		playing_credits = true
+		$TitleTheme.stop()
+		$"Credits/Credits Music".play()
 		if credits_counter == 11:
 			no_more_credits()
 		else:
@@ -34,18 +34,16 @@ func _on_fade_wait_timeout() -> void:
 
 func _on_credits_finished() -> void:
 	playing_credits = false
+	$"Credits/Credits Music".stop()
+	$TitleTheme.play()
 
 func default_credits():
 	credits_player.play("credits")
-	credits_timer.wait_time == default_credits_time
-	credits_timer.start()
 	$Credits/Images.show()
 	$Credits/Default_credits_text.show()
 	$Credits/Credits_fake.hide()
 
 func no_more_credits():
-	credits_timer.wait_time == no_more_credits_time
-	credits_timer.start()
 	credits_player.play("no_more_credits")
 	$Credits/Images.hide()
 	$Credits/Default_credits_text.hide()

@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://ceqvq50hcpv51" path="res://assets/pfps/Appletar.png" id="6_cs5ya"]
 [ext_resource type="Texture2D" uid="uid://5fl07b8rvi8t" path="res://assets/logo.png" id="7_b344i"]
 [ext_resource type="Texture2D" uid="uid://qnkf73m5ecvx" path="res://assets/pfps/Twaz.png" id="7_mykxm"]
+[ext_resource type="AudioStream" uid="uid://8vaw53pxju8u" path="res://assets/music/credits.wav" id="8_htdhw"]
 [ext_resource type="Texture2D" uid="uid://3ueuncc53rww" path="res://assets/pfps/Neo.png" id="8_tklts"]
 [ext_resource type="Texture2D" uid="uid://dxvl32r14tjf3" path="res://assets/server_screenshots/image.png" id="11_neciy"]
 [ext_resource type="Texture2D" uid="uid://ctsoja6mgcn02" path="res://assets/server_screenshots/IMG_3145.png" id="12_w03br"]
@@ -26,6 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://bnpvoy8sckgyc" path="res://assets/server_screenshots/image(2).png" id="23_jr68i"]
 [ext_resource type="Texture2D" uid="uid://dhjmno3iwds4d" path="res://assets/beginning_cutscene.png" id="25_gm4k0"]
 [ext_resource type="Texture2D" uid="uid://jf28uj8nq7nl" path="res://assets/next.png" id="26_mce2t"]
+[ext_resource type="AudioStream" uid="uid://c62ls6mo2fjdh" path="res://assets/music/title.wav" id="28_12ga3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r0uj2"]
 atlas = ExtResource("5_mce2t")
@@ -91,6 +93,20 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Vector2(640, 360), Vector2(640, 9116), Vector2(640, 9116), Vector2(640, 360)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(120),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_on_credits_finished"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_e54dn"]
@@ -276,6 +292,9 @@ offset_top = 720.0
 offset_right = 1280.0
 offset_bottom = 5720.0
 
+[node name="Credits Music" type="AudioStreamPlayer" parent="Credits" unique_id=498951994]
+stream = ExtResource("8_htdhw")
+
 [node name="Default_credits_text" type="Node2D" parent="Credits" unique_id=681964873]
 
 [node name="Credits_1" type="RichTextLabel" parent="Credits/Default_credits_text" unique_id=1341522051]
@@ -408,10 +427,6 @@ offset_bottom = 3756.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
-
-[node name="CreditsTimer" type="Timer" parent="Credits" unique_id=384446352]
-wait_time = 60.0
-one_shot = true
 
 [node name="CreditsPlayer" type="AnimationPlayer" parent="Credits" unique_id=1013672987]
 root_node = NodePath("../..")
@@ -609,8 +624,11 @@ offset_right = 1265.0
 offset_bottom = 703.0
 flat = true
 
+[node name="TitleTheme" type="AudioStreamPlayer" parent="." unique_id=1090061680]
+stream = ExtResource("28_12ga3")
+autoplay = true
+
 [connection signal="timeout" from="FadeWait" to="." method="_on_fade_wait_timeout"]
 [connection signal="pressed" from="Margins/Container/TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
-[connection signal="timeout" from="Credits/CreditsTimer" to="." method="_on_credits_finished"]
 [connection signal="pressed" from="Intro/Button" to="." method="_on_button_pressed"]

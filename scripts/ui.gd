@@ -5,7 +5,7 @@ extends Control
 
 var healthPoints = 6.0
 var diabetesLevel = 0.0
-var maxDiabetes = 5.0
+var maxDiabetes = 6.0
 var DiabetesCanHurt = true
 
 func _process(delta: float) -> void:
@@ -36,7 +36,6 @@ func decrease_diabetes():
 func update_bars():
 	health_bar.value = healthPoints
 	sugar_bar.value = diabetesLevel
-
 
 func _on_diabetes_hurt_timeout() -> void:
 	DiabetesCanHurt = true

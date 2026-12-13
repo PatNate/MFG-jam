@@ -8,7 +8,7 @@ const shuffleSpeed = 20.0
 const runSpeed = 80.0
 
 var diabetesLevel = 0.0
-var maxDiabetes = 5.0
+var maxDiabetes = 6.0
 var DiabetesCanHurt = true
 
 var healthPoints = 6.0
@@ -34,8 +34,6 @@ func _ready() -> void:
 	animation.play("idle")
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("test button"):
-		de_age()
 	if velocity == Vector2(0, 0) and !isEating and !isShot and !isSniffing and !isDead and !isHurt and !isAttack and !isDe_aging:
 		animation.play("idle")
 	elif isDead:
@@ -229,10 +227,6 @@ func _on_wander_timer_timeout() -> void:
 		$WanderTimer.wait_time = randf_range(5 , 10)
 		$Navigation.target_position = randPos
 	elif isWandering:
-		if nearestFood == null:
-			print("food is null, next lvl")
-			get_tree().call_group("main", "next_level")
-		
 		isWandering = false
 		velocity = Vector2.ZERO
 		$WanderTimer.wait_time = randf_range(1 , 3)
